@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071119">
+  <meta name="description" content="CyberAlerta Guardian: projeto técnico que identifica sinais de engenharia social em mensagens de um número autorizado e organiza alertas para um contato de confiança.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CyberAlerta Guardian — antes do próximo clique">
+  <meta property="og:description" content="Uma camada de apoio para reconhecer sinais de golpes digitais e dar contexto para a família agir.">
+  <meta property="og:image" content="./assets/screenshot-analyze.png">
+  <title>CyberAlerta Guardian — antes do próximo clique</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="CyberAlerta Guardian — início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 40"><path d="M18 2.8 31 7.7v10.1c0 8.5-5.2 15-13 19.3C10.2 32.8 5 26.3 5 17.8V7.7L18 2.8Z"/><path d="m11.5 19.3 4.2 4.2 8.9-9.2"/></svg></span>
+        <span class="brand-copy"><strong>CYBERALERTA</strong><small>GUARDIAN / PROJECT</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#estado-real">Estado do MVP</a>
+        <a class="nav-cta" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian" target="_blank" rel="noreferrer">Ver código <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero section" id="inicio">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SEGURANÇA FAMILIAR · PROJETO TÉCNICO</div>
+          <h1>Golpes começam com uma mensagem.<br><em>A proteção também.</em></h1>
+          <p class="hero-lead">O Guardian procura sinais de engenharia social em mensagens de um número autorizado e organiza o contexto para que o contato de confiança possa agir com mais informação.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demonstracao">Ver demonstração <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian" target="_blank" rel="noreferrer">Explorar o repositório <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-assurances">
+            <span><i class="check">✓</i> Não responde ao remetente</span>
+            <span><i class="check">✓</i> Sinais explicáveis</span>
+            <span><i class="check">✓</i> Contato de confiança</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-label"><span>01 / FLUXO DO GUARDIAN</span><span class="status-tag"><b></b> DEMO LOCAL</span></div>
+          <div class="demo-frame">
+            <div class="demo-frame-top"><span class="window-dots"><i></i><i></i><i></i></span><span>assisted-demo · fluxo simulado</span><span class="frame-lock">◇</span></div>
+            <img src="./assets/demo.gif" alt="Demonstração local do CyberAlerta Guardian: sinais de risco, análise e alerta simulado ao contato de confiança" fetchpriority="high">
+          </div>
+          <p class="visual-caption"><span class="caption-line"></span> Demonstração autocontida. Não usa conversas ou números reais.</p>
+        </div>
+      </div>
+      <div class="hero-gridline" aria-hidden="true"></div>
+    </section>
+
+    <section class="signal-strip" aria-label="Princípios centrais">
+      <div class="container signal-inner">
+        <div><span class="signal-index">A / 01</span><strong>Detectar sinais</strong><small>Regras determinísticas</small></div>
+        <div><span class="signal-index">A / 02</span><strong>Dar contexto</strong><small>Score e motivos nomeados</small></div>
+        <div><span class="signal-index">A / 03</span><strong>Encaminhar</strong><small>Somente ao círculo de confiança</small></div>
+        <div class="signal-note"><span class="signal-pulse"></span> O julgamento final continua humano.</div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="problema">
+      <div class="container split-heading">
+        <div><div class="section-kicker">02 / O PROBLEMA</div><h2>A urgência é parte do golpe.</h2></div>
+        <div class="section-intro"><p>Golpes de engenharia social tentam acelerar decisões: um Pix “urgente”, um link que parece legítimo, um familiar com número novo ou um pedido de código. O Guardian foi pensado para criar uma pausa — não para prometer proteção absoluta.</p></div>
+      </div>
+      <div class="container problem-grid">
+        <article class="problem-card"><span class="problem-number">01</span><div class="problem-icon">↗</div><h3>Pressa fabricada</h3><p>Mensagens que pressionam a pessoa a agir antes de confirmar a história.</p></article>
+        <article class="problem-card"><span class="problem-number">02</span><div class="problem-icon">⌁</div><h3>Identidade falsa</h3><p>Golpistas imitam bancos, autoridades, empresas ou alguém da família.</p></article>
+        <article class="problem-card"><span class="problem-number">03</span><div class="problem-icon">◎</div><h3>Decisão isolada</h3><p>A vítima pode não ter tempo ou repertório para pedir uma segunda opinião.</p></article>
+      </div>
+    </section>
+
+    <section class="section process-section" id="como-funciona">
+      <div class="container">
+        <div class="section-kicker">03 / O FLUXO</div>
+        <div class="process-heading"><h2>Quatro etapas.<br><em>Nenhuma resposta ao golpista.</em></h2><p>O Guardian trabalha em silêncio no canal autorizado. A saída é informação para quem foi escolhido como contato de confiança.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-top">01 <span>ENTRADA</span></span><div class="step-visual step-qr"><div class="qr-grid" aria-hidden="true"></div><span>QR / DISPOSITIVO AUTORIZADO</span></div><h3>Conectar</h3><p>Um número autorizado é pareado pelo canal de WhatsApp configurado.</p></article>
+          <article class="step-card"><span class="step-top">02 <span>ANÁLISE</span></span><div class="step-visual"><div class="scan-lines"><i></i><i></i><i></i><i></i></div><span class="scan-score">RISK <b>72</b></span></div><h3>Identificar sinais</h3><p>O motor de regras calcula risco e aponta os motivos que sustentam a análise.</p></article>
+          <article class="step-card"><span class="step-top">03 <span>CONTEXTO</span></span><div class="step-visual step-case"><div class="case-row"><b></b><span>Pedido de transferência</span></div><div class="case-row"><b></b><span>Número não reconhecido</span></div><div class="case-row"><b></b><span>Urgência incomum</span></div></div><h3>Organizar o caso</h3><p>O painel reúne sinais, histórico e feedback para revisão do responsável.</p></article>
+          <article class="step-card"><span class="step-top">04 <span>ESCALONAMENTO</span></span><div class="step-visual step-alert"><span class="alert-ring">!</span><span>CONTATO DE CONFIANÇA</span><small>ALERTA DIRECIONADO</small></div><h3>Dar visibilidade</h3><p>O alerta é direcionado ao contato cadastrado — nunca ao remetente suspeito.</p></article>
+        </div>
+        <p class="process-footnote"><span>NOTA TÉCNICA</span> A integração com WhatsApp usa Evolution API, um canal não oficial. O fluxo de demonstração é simulado e não deve ser confundido com uma operação real.</p>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demonstracao">
+      <div class="container">
+        <div class="section-kicker">04 / INTERFACE</div>
+        <div class="demo-heading"><h2>O risco precisa ser<br><em>compreensível.</em></h2><p>Não basta mostrar um número. O responsável precisa entender quais sinais foram encontrados, o que aconteceu e qual é o próximo passo.</p></div>
+        <div class="screens-grid">
+          <figure class="screen-card screen-large"><div class="screen-image"><img src="./assets/screenshot-analyze.png" alt="Tela de análise com sinais de risco e pontuação" loading="lazy"></div><figcaption><span>01 / ANÁLISE</span><strong>Sinais com justificativa</strong><small>Score acompanhado dos motivos identificados.</small></figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./assets/screenshot-console.png" alt="Guardian Console com lista de casos" loading="lazy"></div><figcaption><span>02 / CONSOLE</span><strong>Casos em contexto</strong><small>Fila, timeline e feedback do responsável.</small></figcaption></figure>
+          <figure class="screen-card"><div class="screen-image"><img src="./assets/screenshot-alert.png" alt="Tela de alerta destinado ao contato de confiança" loading="lazy"></div><figcaption><span>03 / ALERTA</span><strong>Círculo de confiança</strong><small>O remetente suspeito não recebe respostas.</small></figcaption></figure>
+          <figure class="screen-card screen-wide"><div class="screen-image"><img src="./assets/screenshot-message.png" alt="Exemplo de mensagem suspeita usada na demonstração" loading="lazy"></div><figcaption><span>04 / ENTRADA</span><strong>Mensagem sob análise</strong><small>Exemplo sintético, criado para demonstração.</small></figcaption></figure>
+        </div>
+        <div class="demo-link-row"><span>As telas vêm do projeto. A GIF de abertura é uma simulação local.</span><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/DEMO_GUIDE.md" target="_blank" rel="noreferrer">Como a demo foi gravada ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section security-section" id="seguranca">
+      <div class="container">
+        <div class="section-kicker">05 / LIMITES DE SEGURANÇA</div>
+        <div class="security-heading"><h2>Uma ferramenta de apoio.<br><em>Não uma autoridade.</em></h2><p>As decisões de segurança precisam ser explicáveis, limitadas e auditáveis. O projeto assume explicitamente o que a automação pode — e o que não pode — fazer hoje.</p></div>
+        <div class="guardrails-grid">
+          <article class="guardrail"><div class="guardrail-icon">↗</div><h3>Sem resposta ao remetente</h3><p>O Guardian não conversa com quem enviou a mensagem suspeita.</p><span class="guardrail-tag">SAÍDA RESTRITA</span></article>
+          <article class="guardrail"><div class="guardrail-icon">⌗</div><h3>Motivos visíveis</h3><p>As regras retornam sinais nomeados para que o responsável entenda o alerta.</p><span class="guardrail-tag">EXPLICABILIDADE</span></article>
+          <article class="guardrail"><div class="guardrail-icon">◎</div><h3>Humano no controle</h3><p>O contato de confiança revisa o caso e decide como agir fora do sistema.</p><span class="guardrail-tag">REVISÃO HUMANA</span></article>
+          <article class="guardrail"><div class="guardrail-icon">⌁</div><h3>LLM sem autoridade</h3><p>A camada de LLM foi testada, mas não decide a criação de casos nem o envio de alertas.</p><span class="guardrail-tag">SHADOW / EXPERIMENTAL</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="arquitetura">
+      <div class="container architecture-grid">
+        <div><div class="section-kicker">06 / ARQUITETURA</div><h2>Peças separadas.<br><em>Responsabilidades claras.</em></h2><p>O canal recebe a mensagem, o backend normaliza e aplica as regras, o caso fica auditável e o contato autorizado recebe o contexto.</p><a class="text-link" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">Ler arquitetura completa <span>↗</span></a></div>
+        <div class="architecture-flow" role="img" aria-label="Fluxo: WhatsApp autorizado, Evolution API, webhook FastAPI, regras determinísticas, caso e auditoria, push e contato de confiança">
+          <div class="flow-node flow-source"><small>01 / CANAL</small><strong>WhatsApp autorizado</strong><span>Evolution API · não oficial</span></div>
+          <div class="flow-connector"><i></i><span>webhook</span></div>
+          <div class="flow-node flow-core"><small>02 / BACKEND</small><strong>FastAPI</strong><span>normalização + regras</span></div>
+          <div class="flow-connector"><i></i><span>score + sinais</span></div>
+          <div class="flow-row"><div class="flow-node flow-case"><small>03 / REGISTRO</small><strong>Caso + auditoria</strong><span>timeline e feedback</span></div><div class="flow-node flow-ai"><small>EXPERIMENTO</small><strong>LLM</strong><span>não decide hoje</span></div></div>
+          <div class="flow-connector"><i></i><span>push</span></div>
+          <div class="flow-node flow-destination"><small>04 / DESTINO</small><strong>Contato de confiança</strong><span>Web · Android · Windows</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack-section" id="tecnologias">
+      <div class="container stack-wrap">
+        <div><div class="section-kicker">07 / IMPLEMENTAÇÃO</div><h2>Uma base<br><em>multiplataforma.</em></h2><p>O projeto integra backend, painel web, companion Android e uma casca desktop, compartilhando o mesmo fluxo de casos.</p></div>
+        <div class="stack-list">
+          <div><span class="stack-label">BACKEND</span><strong>Python · FastAPI · SQLite</strong><small>API, regras, autenticação e auditoria.</small></div>
+          <div><span class="stack-label">WEB</span><strong>Next.js · React · TypeScript</strong><small>Guardian Console, timeline e feedback.</small></div>
+          <div><span class="stack-label">ANDROID</span><strong>Kotlin · Jetpack Compose · FCM</strong><small>Companion do contato de confiança.</small></div>
+          <div><span class="stack-label">DESKTOP</span><strong>Tauri · Rust</strong><small>Casca Windows para o painel web.</small></div>
+          <div><span class="stack-label">QUALIDADE</span><strong>pytest · Playwright · Ruff · GitHub Actions</strong><small>Testes e validações automatizadas no repositório.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section status-section" id="estado-real">
+      <div class="container">
+        <div class="section-kicker">08 / ESTADO REAL DO MVP</div>
+        <div class="status-heading"><h2>Transparência também<br><em>é uma funcionalidade.</em></h2><p>O projeto está em desenvolvimento. A página é informativa; não existe um serviço público pronto para proteger números ou receber mensagens de visitantes.</p></div>
+        <div class="status-columns">
+          <div class="status-panel status-positive"><div class="status-panel-head"><span class="status-symbol">✓</span><h3>Implementado no repositório</h3></div><ul><li>Motor de regras com score e sinais explicáveis.</li><li>Guardian Console com casos, timeline e feedback.</li><li>Autenticação local, MFA/TOTP e RBAC.</li><li>Companion Android com recebimento de push.</li><li>Shell Windows em Tauri.</li><li>CI com testes backend, frontend e E2E.</li></ul></div>
+          <div class="status-panel status-caution"><div class="status-panel-head"><span class="status-symbol">!</span><h3>Limitações conhecidas</h3></div><ul><li>Evolution API é uma integração não oficial; o número pode ser bloqueado.</li><li>Isolamento multi-tenant ainda não cobre todos os modelos.</li><li>Persistência principal em SQLite; rate limit e idempotência em memória.</li><li>Builds Android/Windows de debug, sem assinatura de distribuição.</li><li>Sem piloto com usuários nem observabilidade de produção.</li><li>LLM não participa da decisão operacional hoje.</li></ul></div>
+        </div>
+        <div class="dataset-note"><span class="dataset-mark">DATASET / 305</span><p>Os testes de detecção usam um conjunto <strong>sintético</strong> de 305 mensagens. No recorte documentado, o alerta de alta confiança identificou 16 de 150 golpes, sem falsos positivos. Isso não é uma taxa de desempenho no mundo real e mostra que muitos casos ainda exigem revisão.</p><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/metrics_v1.md" target="_blank" rel="noreferrer">Ver metodologia e métricas ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section docs-section" id="documentacao">
+      <div class="container">
+        <div class="section-kicker">09 / CONTINUE EXPLORANDO</div>
+        <div class="docs-heading"><h2>Do conceito<br><em>ao código.</em></h2><p>Documentação, decisões e limitações estão abertas para leitura. O repositório é o lugar para acompanhar o que foi implementado.</p></div>
+        <div class="docs-grid">
+          <a class="doc-card" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer"><span>01 / DESIGN</span><strong>Arquitetura</strong><small>Componentes, fronteiras e fluxo de dados.</small><b>↗</b></a>
+          <a class="doc-card" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/API.md" target="_blank" rel="noreferrer"><span>02 / BACKEND</span><strong>Referência da API</strong><small>Endpoints, contratos e autenticação.</small><b>↗</b></a>
+          <a class="doc-card" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/LOCAL_SETUP.md" target="_blank" rel="noreferrer"><span>03 / SETUP</span><strong>Executar localmente</strong><small>Ambiente, dependências e configuração.</small><b>↗</b></a>
+          <a class="doc-card" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/DEMO_GUIDE.md" target="_blank" rel="noreferrer"><span>04 / DEMO</span><strong>Guia da demonstração</strong><small>Como o fluxo simulado foi capturado.</small><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container closing-inner"><div><div class="section-kicker">CYBERALERTA GUARDIAN / GITHUB</div><h2>O código está aberto.<br><em>As limitações também.</em></h2><p>Projeto pessoal de engenharia aplicada à segurança familiar. Explore, leia as decisões e acompanhe a evolução.</p></div><div class="closing-actions"><a class="button button-primary" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian" target="_blank" rel="noreferrer">Abrir repositório <span>↗</span></a><a class="button button-quiet" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/LICENSE" target="_blank" rel="noreferrer">Elastic License 2.0</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#inicio">CYBERALERTA <span>GUARDIAN</span></a><p>Projeto técnico em evolução · Não substitui avaliação humana nem garante prevenção de golpes.</p><span class="footer-copy">© <span id="year">2026</span> Gabriel Arcanjo</span></div></footer>
+</body>
+</html>

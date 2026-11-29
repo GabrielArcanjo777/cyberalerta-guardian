@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml"><img src="https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">Página do projeto ↗</a>
 </p>
 
 ---
@@ -16,7 +17,7 @@
 
 Um projeto pessoal de estudo. Conecta um número de WhatsApp autorizado por QR code, lê as mensagens recebidas em silêncio e, quando encontra sinais de golpe (Pix suspeito, link falso, falso banco, pedido de código, urgência), registra um caso e manda alerta **apenas para o contato de confiança cadastrado**.
 
-O bot nunca responde ao remetente. Não é produto, não tem usuários, não está publicado em lugar nenhum.
+O bot nunca responde ao remetente. A página pública apresenta o projeto e a demonstração local; o backend e os aplicativos não são um serviço hospedado nem estão disponíveis para usuários externos.
 
 ## Como foi feito
 
