@@ -23,17 +23,19 @@ A [Evolution API](https://github.com/EvolutionAPI/evolution-api) não é oficial
 
 4. Rode `python iniciar.py`, abra **WhatsApp** no painel, autorize e leia o QR code. O painel cria a instância e configura o webhook sozinho.
 
-No Linux sem Docker Desktop, o contêiner não alcança a API em `127.0.0.1`. Ligue a API à mão com `--host 0.0.0.0`, com a porta 8000 fechada no firewall para a rede.
+No Linux sem Docker Desktop, o contêiner não alcança a API em `127.0.0.1`. Use `python iniciar.py --host 0.0.0.0`, com a porta 8000 fechada no firewall para a rede.
 
 ## Enviar aviso de verdade
 
 Vem desligado, e então o aviso só aparece no painel. Para ligar:
 
-1. ponha `AUTH_REQUIRE_SENSITIVE_ROUTES=true` no `.env`;
+1. no `.env`, ponha `AUTH_REQUIRE_SENSITIVE_ROUTES=true`, um valor longo em `EVOLUTION_WEBHOOK_SECRET` e outro em `AUTH_SECRET_KEY`; reinicie e clique em **Reconectar** no painel;
 2. crie um administrador com `python iniciar.py --admin`, entre e ative o código no login em **Segurança**;
 3. em **WhatsApp**, salve o número do contato e escolha **Ligar envio de verdade**.
 
-Só esse número pode receber mensagem.
+Só esse número pode receber mensagem. Com `DRY_RUN=true` no `.env`, o painel não consegue ligar o envio.
+
+Se a mensagem de golpe vier do próprio contato de confiança, como numa conta clonada, o aviso não sai: seria responder ao golpista. O caso fica no painel. Quando o WhatsApp esconde o número de quem mandou, não dá para fazer essa checagem.
 
 ## Variáveis
 

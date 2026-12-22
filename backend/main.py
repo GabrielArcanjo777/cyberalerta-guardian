@@ -2,16 +2,24 @@ import logging
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 
 from app import api
 from app.auth import create_auth_router
 from app.core.config import config
-from app.core.middleware import RequestContextHeadersMiddleware, SecurityHeadersMiddleware
+from app.core.middleware import RequestContextHeadersMiddleware, SameOriginMiddleware, SecurityHeadersMiddleware
 
 logger = logging.getLogger("uvicorn.error")
 
 app = FastAPI(title="CyberAlerta Guardian", debug=False)
+if config.is_development:
+    # Sem login obrigatório, outro site poderia apontar o próprio domínio para cá e ler os casos.
+    app.add_middleware(
+        TrustedHostMiddleware,
+        allowed_hosts=["localhost", "127.0.0.1", "host.docker.internal", "backend", "testserver"],
+    )
+app.add_middleware(SameOriginMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RequestContextHeadersMiddleware)
 app.add_middleware(

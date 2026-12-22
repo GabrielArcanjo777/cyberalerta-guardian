@@ -133,6 +133,12 @@ fun HomeScreen(
     Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 }
 
+private fun whenText(at: Long): String {
+    val now = System.currentTimeMillis()
+    if (now - at < DateUtils.MINUTE_IN_MILLIS) return "agora"
+    return DateUtils.getRelativeTimeSpanString(at, now, DateUtils.MINUTE_IN_MILLIS).toString()
+}
+
 private fun readText(read: Int) = when (read) {
     0 -> "Esperando a primeira mensagem chegar."
     1 -> "1 mensagem lida até agora."
@@ -183,7 +189,7 @@ private fun WarningRow(warning: Warning, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                "${warning.sender}, ${DateUtils.getRelativeTimeSpanString(warning.at)}",
+                "${warning.sender}, ${whenText(warning.at)}",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )

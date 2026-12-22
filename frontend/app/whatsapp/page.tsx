@@ -42,7 +42,7 @@ function Autorizacao() {
   return (
     <section className="etapa" aria-labelledby="t1">
       <h2 id="t1">1. A pessoa autoriza</h2>
-      <p>Sem a autorização dela, toda mensagem é descartada sem ser lida nem guardada.</p>
+      <p>Sem a autorização dela, o Guardian descarta toda mensagem sem ler nem guardar.</p>
       {consent && (
         <form key={consent.status} onSubmit={salvar}>
           <p className="situacao" data-ligado={ativo} data-testid="autorizacao">

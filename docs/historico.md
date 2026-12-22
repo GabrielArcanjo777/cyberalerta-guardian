@@ -102,6 +102,7 @@ Branch `demandas-003-004-e-telas`.
 Branch `simplifica-guardian`. Caminhos citados nas fases anteriores podem não existir mais.
 
 - App Android refeito: lê o WhatsApp e analisa no aparelho (ADR-013).
+- O app abre na proteção automática e tem um teste que qualquer pessoa pode fazer no próprio celular (ADR-017). Se o serviço cair, ele pede para voltar e lê o que chegou nesse meio-tempo.
 - Um arquivo de regras para Python, Kotlin e JavaScript (ADR-014).
 - `/dashboard`, `/pilot`, `/global` e `/help-network`, que tinham conteúdo fixo, viraram o `/painel`, com casos de teste fictícios que passam pelas regras.
 - Saiu o que não decidia nada (ADR-015): o backend foi de 17,6 mil linhas para 3,4 mil, sem contar testes.
@@ -109,3 +110,7 @@ Branch `simplifica-guardian`. Caminhos citados nas fases anteriores podem não e
 - O painel cria a instância da Evolution e liga o webhook. Antes nenhum guia dizia como fazer isso, e o QR code não aparecia numa instalação nova.
 - Mensagem repetida é reconhecida mesmo depois de reiniciar.
 - CI roda o app num Android emulado.
+- Revisão do próprio código por outro agente, com os defeitos provados antes do conserto: travas de envio que dava para furar sem login (ADR-018), caso perdido quando algo falhava no meio, API parada durante o envio, sessão que continuava aberta depois de sair e pontos diferentes entre as linguagens (ADR-019).
+- A Evolution guarda só a conexão. Antes ela gravava toda conversa no banco dela, o que contrariava a promessa de não guardar mensagem comum.
+- No servidor, a Evolution ganhou saída para a internet. Sem isso, o QR code nunca conectaria.
+- Dependências com falha de segurança conhecida atualizadas. `npm audit` e `pip-audit` sem avisos.

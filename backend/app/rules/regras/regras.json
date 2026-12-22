@@ -43,7 +43,7 @@
       "nome": "pedido para não ligar",
       "peso": 25,
       "padroes": [
-        "\\bnao lig\\w*\\b",
+        "\\bnao (?:me |nos )?lig\\w*\\b",
         "\\bnao telefon\\w*\\b"
       ],
       "conselho": "Quem pede para não ligar está fugindo da conferência. Ligue mesmo assim."

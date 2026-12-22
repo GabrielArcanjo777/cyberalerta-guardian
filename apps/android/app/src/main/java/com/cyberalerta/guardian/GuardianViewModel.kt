@@ -41,7 +41,13 @@ class GuardianViewModel(application: Application) : AndroidViewModel(application
 
     fun test() = app.notifier.postTest()
 
-    fun open(warning: Warning) = analyze(warning.message)
+    /** Chegou de fora, por um aviso ou por compartilhar: passa na frente da tela que estiver aberta. */
+    fun show(message: String) {
+        editingContact = false
+        analyze(message)
+    }
+
+    fun open(warning: Warning) = show(warning.message)
 
     fun openWarning(id: String) {
         warnings.value.find { it.id == id }?.let(::open)

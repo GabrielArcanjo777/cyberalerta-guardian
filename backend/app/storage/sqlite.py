@@ -89,6 +89,9 @@ class Storage:
             )
         )
 
+    def forget_message(self, message_id: str) -> None:
+        self._db.execute("DELETE FROM seen_messages WHERE message_id = ?", (message_id,))
+
     # --- configurações ---
     def get(self, key: str) -> str | None:
         rows = self._db.execute("SELECT value FROM app_settings WHERE key = ?", (key,))

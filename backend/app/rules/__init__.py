@@ -65,14 +65,25 @@ class Analysis:
         return list(_DATA["conselhos"]["jaAconteceu"])
 
 
+_INVISIBLE = {"Mn", "Mc", "Me", "Cf"}  # acentos e caracteres de largura zero
+
+
 def _normalize(text: str) -> tuple[str, list[tuple[int, int]]]:
-    """Minúsculas e sem acento, com a posição de cada letra no texto original."""
+    """Minúsculas, sem acento e só ASCII, com a posição de cada letra no texto original.
+
+    O que sobra fora do ASCII vira espaço: as classes de letra das regex mudam de sentido entre Python, JavaScript e
+    Android quando há letra de outro alfabeto.
+    """
     letters: list[str] = []
     origin: list[tuple[int, int]] = []
     position = 0
     for char in text:
         size = len(char.encode("utf-16-le")) // 2
-        plain = "".join(c for c in unicodedata.normalize("NFKD", char) if not unicodedata.combining(c)).lower()
+        plain = "".join(
+            c if " " <= c < "\x7f" else " "
+            for c in unicodedata.normalize("NFKD", char).lower()
+            if unicodedata.category(c) not in _INVISIBLE
+        )
         letters.append(plain)
         origin += [(position, position + size)] * len(plain)
         position += size

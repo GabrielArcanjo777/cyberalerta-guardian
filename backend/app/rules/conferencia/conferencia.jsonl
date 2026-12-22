@@ -309,3 +309,24 @@
 {"id": "acento-04", "golpe": null, "tipo": "acentos", "texto": "Oi, chego em casa umas 19h. Beijo!", "pontos": 0, "sinais": []}
 {"id": "acento-05", "golpe": null, "tipo": "acentos", "texto": "NÃO LIGUE AGORA, É SEGREDO", "pontos": 65, "sinais": ["urgency", "do_not_call", "secrecy_request"]}
 {"id": "acento-06", "golpe": null, "tipo": "acentos", "texto": "Seu benefício do INSS foi suspenso. Regularize com um pagamento.", "pontos": 50, "sinais": ["pix_or_payment", "government_benefit_threat"]}
+{"id": "alfabeto-01", "golpe": null, "tipo": "outros alfabetos", "texto": "faz o Pix\u0430 agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-02", "golpe": null, "tipo": "outros alfabetos", "texto": "p\ufe0fix agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-03", "golpe": null, "tipo": "outros alfabetos", "texto": "p\u200bix agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-04", "golpe": null, "tipo": "outros alfabetos", "texto": "seu benef\u00edcio\u0085bloqueado", "pontos": 25, "sinais": ["government_benefit_threat"]}
+{"id": "alfabeto-05", "golpe": null, "tipo": "outros alfabetos", "texto": "mudei de n\u00famero\nnovo n\u00famero", "pontos": 20, "sinais": ["new_number"]}
+{"id": "alfabeto-06", "golpe": null, "tipo": "outros alfabetos", "texto": "troquei\u00a0de\u00a0n\u00famero", "pontos": 20, "sinais": ["new_number"]}
+{"id": "alfabeto-07", "golpe": null, "tipo": "outros alfabetos", "texto": "URG\u00c9NTE\u202e pix", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-08", "golpe": null, "tipo": "outros alfabetos", "texto": "\uff50\uff49\uff58 urgente", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-09", "golpe": null, "tipo": "outros alfabetos", "texto": "\ud835\udc29\ud835\udc22\ud835\udc31 urgente", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-10", "golpe": null, "tipo": "outros alfabetos", "texto": "\u0440i\u0445 urgente", "pontos": 20, "sinais": ["urgency"]}
+{"id": "alfabeto-11", "golpe": null, "tipo": "outros alfabetos", "texto": "n\u00e3o\tligue", "pontos": 25, "sinais": ["do_not_call"]}
+{"id": "alfabeto-12", "golpe": null, "tipo": "outros alfabetos", "texto": "Pix\u00e9", "pontos": 0, "sinais": []}
+{"id": "alfabeto-13", "golpe": null, "tipo": "outros alfabetos", "texto": "\u00e9 segredo\u00df", "pontos": 20, "sinais": ["secrecy_request"]}
+{"id": "alfabeto-14", "golpe": null, "tipo": "outros alfabetos", "texto": "\u0130MEDIATO", "pontos": 20, "sinais": ["urgency"]}
+{"id": "alfabeto-15", "golpe": null, "tipo": "outros alfabetos", "texto": "\u2460pix", "pontos": 0, "sinais": []}
+{"id": "alfabeto-16", "golpe": null, "tipo": "outros alfabetos", "texto": "\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc67 pix \ud83d\udc4d\ud83c\udffd agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-17", "golpe": null, "tipo": "outros alfabetos", "texto": "pix\u2082", "pontos": 0, "sinais": []}
+{"id": "alfabeto-18", "golpe": null, "tipo": "outros alfabetos", "texto": "n\u00e3o_ligue", "pontos": 0, "sinais": []}
+{"id": "alfabeto-19", "golpe": null, "tipo": "outros alfabetos", "texto": "pagar\u0663", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "alfabeto-20", "golpe": null, "tipo": "outros alfabetos", "texto": "\ufb01m: pague j\u00e1", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "nao-me-liga-01", "golpe": null, "tipo": "nao ligar", "texto": "Mãe, não me liga, faz um pix", "pontos": 50, "sinais": ["pix_or_payment", "do_not_call"]}

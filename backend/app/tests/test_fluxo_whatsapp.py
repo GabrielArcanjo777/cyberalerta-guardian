@@ -1,14 +1,17 @@
 """Consentimento, caso e aviso: o caminho que uma mensagem faz."""
 import json
+import threading
 
 import pytest
 from fastapi.testclient import TestClient
 
 import main
 from app import api
+from app.cases import CaseStatus
 from app.consent import ConsentAcceptRequest
+from app.core.config import config
 from app.storage import SQLiteConnection, Storage
-from app.whatsapp.channel import InvalidPayload, WhatsAppConfig, WhatsAppSender, parse_webhook
+from app.whatsapp.channel import MAX_SENDS, InvalidPayload, WhatsAppConfig, WhatsAppSender, parse_webhook
 from app.whatsapp.service import GuardianService
 
 REMETENTE = "5511999990001"
@@ -162,7 +165,61 @@ def test_falha_no_envio_mantem_o_caso():
     assert len(service.cases.list().cases) == 1
 
 
+@pytest.mark.parametrize(
+    "chave",
+    [
+        {"remoteJid": f"{CONTATO}@s.whatsapp.net"},
+        {"remoteJid": "551188882222@s.whatsapp.net"},  # número antigo, sem o 9
+        {"remoteJid": "123@lid", "remoteJidAlt": f"{CONTATO}@s.whatsapp.net"},
+        {"remoteJid": "1203@g.us", "participant": f"{CONTATO}:7@s.whatsapp.net"},
+    ],
+)
+def test_golpe_vindo_do_numero_do_contato_nao_recebe_resposta(chave):
+    service, transporte = montar()
+    service.handle_webhook(webhook(**chave))
+    [caso] = service.cases.list().cases
+    assert transporte.enviados == []
+    assert (caso.alert.status, caso.alert.reason) == ("failed", "sender_is_contact")
+
+
+def test_rajada_de_golpes_nao_vira_rajada_de_avisos():
+    service, transporte = montar()
+    for numero in range(MAX_SENDS + 3):
+        service.handle_webhook(webhook(message_id=f"R{numero}"))
+    assert len(transporte.enviados) == MAX_SENDS
+    assert len(service.cases.list().cases) == MAX_SENDS + 3
+    assert service.cases.list().cases[0].alert.reason == "too_many"
+
+
+def test_erro_antes_do_caso_deixa_a_mensagem_tentar_de_novo(monkeypatch):
+    service, _ = montar()
+    with monkeypatch.context() as quebrado:
+        quebrado.setattr("app.whatsapp.service.analyze", lambda texto: 1 / 0)
+        with pytest.raises(ZeroDivisionError):
+            service.handle_webhook(webhook())
+    assert service.handle_webhook(webhook()).outcome == "case"
+
+
+def test_decisao_tomada_durante_o_envio_nao_se_perde_e_queda_no_meio_fica_registrada():
+    class TransporteLento(TransporteFalso):
+        def send_text(self, **kwargs):
+            [caso] = service.cases.list().cases
+            assert (caso.alert.status, caso.alert.reason) == ("failed", "interrupted")
+            service.cases.decide(caso.case_id, CaseStatus.CONFIRMED_SCAM)
+            super().send_text(**kwargs)
+
+    service, _ = montar(transporte=TransporteLento())
+    service.handle_webhook(webhook())
+    [caso] = service.cases.list().cases
+    assert (caso.status, caso.alert.status) == (CaseStatus.CONFIRMED_SCAM, "sent")
+
+
 # --- leitura do webhook ---
+def test_ignora_status_e_canal():
+    assert parse_webhook(webhook(remoteJid="status@broadcast")) is None
+    assert parse_webhook(webhook(remoteJid="1203@newsletter")) is None
+
+
 def test_ignora_mensagem_enviada_audio_e_outros_eventos():
     assert parse_webhook(webhook(fromMe=True)) is None
     assert parse_webhook({"event": "connection.update", "data": {}}) is None
@@ -189,6 +246,12 @@ def test_le_link_legenda_e_mensagem_temporaria(message):
 def test_corpo_invalido(payload):
     with pytest.raises(InvalidPayload):
         parse_webhook(payload)
+
+
+def test_sem_autorizacao_a_mensagem_nem_e_lida(monkeypatch):
+    service, _ = montar(opt_in=False)
+    monkeypatch.setattr("app.whatsapp.service.parse_webhook", lambda payload: pytest.fail("leu"))
+    assert service.handle_webhook(webhook()).outcome == "no_consent"
 
 
 # --- pela API ---
@@ -221,3 +284,62 @@ def test_analyze(client):
     assert (corpo["score"], corpo["level"]) == (65, "high")
     assert [s["label"] for s in corpo["signals"]] == ["urgência", "Pix ou pagamento", "número novo"]
     assert client.post("/analyze", json={"message": "   "}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("corpo", "codigo"),
+    [
+        (b"\xff\xfe", 422),
+        (b"[" * 200_000, 422),
+        (b'{"data": ' + b"9" * 5_000 + b"}", 422),
+        (b"[]", 422),
+        (b" " * 1_000_001, 413),
+    ],
+)
+def test_corpo_estranho_nao_derruba_o_webhook(client, corpo, codigo):
+    client.post("/consent/accept", json={"protected_person_alias": "Dona Lúcia"})
+    assert client.post("/webhook/evolution", content=corpo).status_code == codigo
+
+
+def test_emoji_cortado_ao_meio_ainda_vira_caso(client):
+    client.post("/consent/accept", json={"protected_person_alias": "Dona Lúcia"})
+    corpo = json.dumps(webhook(GOLPE + " \ud83d", message_id="METADE\ud83d"))
+    assert client.post("/webhook/evolution", content=corpo).json()["outcome"] == "case"
+    for rota, campo in (("/analyze", "message"), ("/consent/accept", "protected_person_alias"), ("/auth/login", "email")):
+        assert client.post(rota, content=json.dumps({campo: "a\ud83d"})).status_code == 422
+
+
+def test_senha_do_webhook_com_acento_e_recusada_sem_erro(client, monkeypatch):
+    monkeypatch.setattr(config, "evolution_webhook_secret", "certo")
+    resposta = client.post("/webhook/evolution", json={}, headers={"X-Evolution-Webhook-Secret": "é".encode("latin-1")})
+    assert resposta.status_code == 403
+
+
+def test_envio_lento_nao_trava_as_outras_rotas(client, monkeypatch):
+    """O /health responde enquanto a Evolution ainda não respondeu."""
+    respondeu = threading.Event()
+
+    class TransporteLento:
+        def send_text(self, **kwargs):
+            assert respondeu.wait(5), "a API ficou parada durante o envio"
+
+    monkeypatch.setattr(api.guardian, "sender", WhatsAppSender(liberado(), TransporteLento()))
+    client.post("/consent/accept", json={"protected_person_alias": "Dona Lúcia"})
+    with TestClient(main.app) as mesmo_loop:
+        resultado = {}
+        envio = threading.Thread(
+            target=lambda: resultado.update(mesmo_loop.post("/webhook/evolution", json=webhook(message_id="LENTO")).json())
+        )
+        envio.start()
+        assert mesmo_loop.get("/health").status_code == 200
+        respondeu.set()
+        envio.join()
+    assert resultado["alert"] == "sent"
+
+
+def test_outro_site_nao_muda_nada(client):
+    client.post("/consent/accept", json={"protected_person_alias": "Dona Lúcia"})
+    assert client.post("/consent/revoke", headers={"Origin": "https://golpe.exemplo"}).status_code == 403
+    assert client.get("/consent").json()["status"] == "active"
+    assert client.post("/consent/revoke", headers={"Origin": "http://localhost:3000"}).status_code == 200
+    assert client.get("/cases", headers={"Host": "golpe.exemplo"}).status_code == 400

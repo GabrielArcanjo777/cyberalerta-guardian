@@ -41,7 +41,7 @@ export type Case = {
   level: 'high' | 'medium' | 'low'
   signals: { id: string; label: string; weight: number }[]
   steps: string[]
-  alert: { body: string; to_masked: string; status: 'sent' | 'simulated' | 'failed'; at: string } | null
+  alert: { body: string; to_masked: string; status: 'sent' | 'simulated' | 'failed'; reason: string | null; at: string } | null
   history: { text: string; at: string }[]
   created_at: string
 }
@@ -76,7 +76,6 @@ export const acceptConsent = (protected_person_alias: string, guardian_alias: st
 export const revokeConsent = () => call<Consent>('POST', '/consent/revoke')
 
 export type Settings = {
-  protected_number: string
   trusted_contact: string
   dry_run: boolean
   beta_real_send_enabled: boolean

@@ -7,7 +7,7 @@
 #   * Nada de dados é publicado no host: só frontend e backend, e apenas em
 #     127.0.0.1 (o Cloudflare Tunnel conecta no localhost do servidor).
 #   * Postgres, Redis e Evolution NÃO expõem portas.
-#   * Três redes isolam as camadas: edge / backend_private / data_private.
+#   * As redes isolam as camadas: edge / backend_private / data_private / evolution_saida.
 #   * Defaults seguros: DRY_RUN=true, envio real desligado.
 #
 # Uso (ver docs/servidor.md):
@@ -211,10 +211,12 @@ services:
       DATABASE_CONNECTION_URI: postgresql://${POSTGRES_USER:-evolution}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD obrigatório}@postgres:5432/${POSTGRES_DB:-evolution}?schema=public
       DATABASE_CONNECTION_CLIENT_NAME: cyberalerta
       DATABASE_SAVE_DATA_INSTANCE: "true"
-      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
-      DATABASE_SAVE_MESSAGE_UPDATE: "true"
-      DATABASE_SAVE_DATA_CONTACTS: "true"
-      DATABASE_SAVE_DATA_CHATS: "true"
+      # A Evolution guarda só a conexão. Conversa e contato não ficam no banco dela.
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
       CACHE_REDIS_ENABLED: "true"
       CACHE_REDIS_URI: redis://default:${REDIS_PASSWORD:?REDIS_PASSWORD obrigatório}@redis:6379/6
       CACHE_REDIS_PREFIX_KEY: evolution
@@ -235,6 +237,7 @@ services:
     networks:
       - backend_private
       - data_private
+      - evolution_saida
     # Exceção de hardening: imagem não oficial (Baileys). Aplicamos
     # no-new-privileges, mas NÃO cap_drop/read_only/user para não arriscar
     # quebra da sessão pareada. Ver docs/servidor.md.
@@ -252,6 +255,7 @@ services:
 # edge            → camada voltada ao túnel (frontend + backend)
 # backend_private → app ↔ serviços internos (backend ↔ evolution)
 # data_private    → apenas dados (postgres/redis/evolution); sem saída ao edge
+# evolution_saida → só a Evolution, que precisa da internet para falar com o WhatsApp
 networks:
   edge:
     driver: bridge
@@ -261,6 +265,8 @@ networks:
   data_private:
     driver: bridge
     internal: true
+  evolution_saida:
+    driver: bridge
 
 # ---- Volumes ---------------------------------------------------------------
 # Volumes nomeados (gerenciados pelo Docker). Dados críticos devem ficar no

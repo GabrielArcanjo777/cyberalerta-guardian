@@ -77,7 +77,7 @@ class RuleEngine(json: String) {
     }
 }
 
-/** Texto sem acento e em minúsculas, lembrando de onde veio cada letra. */
+/** Texto em minúsculas, sem acento e só com ASCII, lembrando de onde veio cada letra. */
 private class NormalizedText(original: String) {
     val value: String
     private val starts = ArrayList<Int>()
@@ -89,10 +89,11 @@ private class NormalizedText(original: String) {
         while (index < original.length) {
             val size = Character.charCount(original.codePointAt(index))
             Normalizer.normalize(original.substring(index, index + size), Normalizer.Form.NFKD)
-                .filterNot { it.isCombining() }
                 .lowercase(Locale.ROOT)
-                .forEach { char ->
-                    out.append(char)
+                .codePoints().toArray()
+                .filterNot(::isInvisible)
+                .forEach { code ->
+                    out.append(if (code in 0x20..0x7E) code.toChar() else ' ')
                     starts.add(index)
                     ends.add(index + size - 1)
                 }
@@ -104,8 +105,9 @@ private class NormalizedText(original: String) {
     fun originalRange(range: IntRange): IntRange = starts[range.first]..ends[range.last]
 }
 
-private fun Char.isCombining(): Boolean = when (Character.getType(this).toByte()) {
-    Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK -> true
+/** Acentos e caracteres de largura zero. */
+private fun isInvisible(code: Int): Boolean = when (Character.getType(code).toByte()) {
+    Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK, Character.FORMAT -> true
     else -> false
 }
 

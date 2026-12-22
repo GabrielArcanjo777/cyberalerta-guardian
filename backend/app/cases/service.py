@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from threading import Lock
 
 from app.cases.models import (
     Alert,
@@ -30,6 +31,7 @@ class CaseNotFoundError(LookupError):
 class CaseService:
     def __init__(self, store: Storage = storage) -> None:
         self._store = store
+        self._lock = Lock()
 
     def open(
         self,
@@ -60,15 +62,23 @@ class CaseService:
             "simulated": f"Aviso para {case.guardian_alias} simulado. Nada saiu daqui.",
             "failed": f"O aviso para {case.guardian_alias} falhou.",
         }[alert.status]
-        history = [*case.history, HistoryEntry(text=text)]
-        return self._save(case.model_copy(update={"alert": alert, "history": history}))
+        # Relê o caso: a família pode ter decidido enquanto o aviso saía.
+        with self._lock:
+            case = self.get(case.case_id)
+            history = [*case.history, HistoryEntry(text=text)]
+            return self._save(case.model_copy(update={"alert": alert, "history": history}))
+
+    def set_alert(self, case: Case, alert: Alert) -> None:
+        with self._lock:
+            self._save(self.get(case.case_id).model_copy(update={"alert": alert}))
 
     def decide(self, case_id: str, status: CaseStatus) -> Case:
-        case = self.get(case_id)
-        if case.status == status:
-            return case
-        history = [*case.history, HistoryEntry(text=_DECISIONS[status])]
-        return self._save(case.model_copy(update={"status": status, "history": history, "updated_at": utc_now()}))
+        with self._lock:
+            case = self.get(case_id)
+            if case.status == status:
+                return case
+            history = [*case.history, HistoryEntry(text=_DECISIONS[status])]
+            return self._save(case.model_copy(update={"status": status, "history": history, "updated_at": utc_now()}))
 
     def get(self, case_id: str) -> Case:
         payload = self._store.get_case(case_id)

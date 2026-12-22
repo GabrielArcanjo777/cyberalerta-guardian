@@ -110,6 +110,23 @@ test('autorizar, receber um golpe, avisar em simulação e retirar a autorizaç�
   expect((await (await request.post(`${API}/webhook/evolution`, { data: webhook(`${id}-2`) })).json()).outcome).toBe('no_consent')
 })
 
+test('caso novo não toma o lugar do que está aberto', async ({ page, request, isMobile }, info) => {
+  test.skip(isMobile, 'no celular a lista e o caso ficam em telas separadas')
+  await criarConta(page)
+  await request.post(`${API}/consent/accept`, { data: { protected_person_alias: 'Dona Lúcia', guardian_alias: 'Gabriel' } })
+  const chega = async (id: string, texto: string) => {
+    const corpo = webhook(`${info.project.name}-${Date.now()}-${id}`)
+    corpo.data.message.conversation = texto
+    expect((await (await request.post(`${API}/webhook/evolution`, { data: corpo })).json()).outcome).toBe('case')
+  }
+  await chega('a', 'Troquei de número, faz um Pix urgente. Primeiro')
+  await page.goto('/painel')
+  await expect(page.getByRole('article').getByRole('blockquote')).toContainText('Primeiro')
+  await chega('b', 'Troquei de número, faz um Pix urgente. Segundo')
+  await expect(page.getByRole('list', { name: 'Casos' })).toContainText('Segundo', { timeout: 15_000 })
+  await expect(page.getByRole('article').getByRole('blockquote')).toContainText('Primeiro')
+})
+
 test('envio real não liga sem login obrigatório na API', async ({ page }) => {
   await criarConta(page)
   await page.goto('/whatsapp')

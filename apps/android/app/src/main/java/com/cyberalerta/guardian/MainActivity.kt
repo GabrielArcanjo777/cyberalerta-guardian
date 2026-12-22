@@ -130,7 +130,7 @@ class MainActivity : ComponentActivity() {
             Intent.ACTION_SEND -> intent.getCharSequenceExtra(Intent.EXTRA_TEXT)
             Intent.ACTION_PROCESS_TEXT -> intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
             else -> null
-        }?.let { model.analyze(it.toString()) }
+        }?.let { model.show(it.toString()) }
         intent.getStringExtra(EXTRA_WARNING)?.let(model::openWarning)
     }
 

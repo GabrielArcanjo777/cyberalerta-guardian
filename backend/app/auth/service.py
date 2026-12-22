@@ -41,6 +41,7 @@ from app.auth.models import (
 from app.auth.repository import AuthRepository, get_auth_repository
 from app.auth.schemas import LoginRequest, LoginResponse, RegisterRequest
 from app.core.config import config
+from app.core.security import same_secret
 
 INVALID_CREDENTIALS = "Invalid credentials"
 GOOGLE_PROVIDER = "google"
@@ -253,6 +254,8 @@ class AuthService:
         )
 
     def logout(self, user: AuthUser | None, request: Request | None = None) -> None:
+        if user:
+            self.repository.update_user(user.model_copy(update={"session_version": user.session_version + 1}))
         self.audit(
             AuthEventType.LOGOUT,
             user=user,
@@ -296,7 +299,7 @@ class AuthService:
         errors = validate_password_strength(new_password)
         if errors:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=errors)
-        updated = user.model_copy(update={"password_hash": hash_password(new_password)})
+        updated = user.model_copy(update={"password_hash": hash_password(new_password), "session_version": user.session_version + 1})
         self.repository.update_user(updated)
         self.audit(AuthEventType.PASSWORD_CHANGED, user=updated, email=updated.email, success=True, request=request)
 
@@ -305,13 +308,19 @@ class AuthService:
         if not payload:
             return None
         user = self.repository.get_user_by_id(str(payload.get("sub") or ""))
-        if not user or not user.is_active:
+        if not user or not user.is_active or payload.get("version", 0) != user.session_version:
             return None
         return user
 
     def create_session_token(self, user: AuthUser) -> str:
         return sign_token(
-            {"type": "session", "sub": user.id, "email": user.email, "role": user.role.value},
+            {
+                "type": "session",
+                "sub": user.id,
+                "email": user.email,
+                "role": user.role.value,
+                "version": user.session_version,
+            },
             config.auth_secret_key,
             expires_in_seconds=self.session_seconds,
         )
@@ -359,6 +368,9 @@ class AuthService:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=INVALID_CREDENTIALS)
 
     def setup_mfa(self, user: AuthUser, request: Request | None = None) -> tuple[str, str, str]:
+        if user.mfa_enabled:
+            # Gerar outra chave desligaria a proteção sem pedir senha nem código.
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="MFA already enabled")
         secret = generate_totp_secret()
         updated = user.model_copy(update={"mfa_secret": secret, "mfa_enabled": False})
         self.repository.update_user(updated)
@@ -431,7 +443,7 @@ class AuthService:
         if not code:
             self.audit(AuthEventType.GOOGLE_LOGIN_FAILED, success=False, reason="missing_code", request=request)
             raise GoogleOAuthFlowError("token", status.HTTP_400_BAD_REQUEST, "Missing Google authorization code")
-        if not cookie_state or not hmac_compare(state, cookie_state):
+        if not cookie_state or not same_secret(state, cookie_state):
             self.audit(AuthEventType.GOOGLE_LOGIN_FAILED, success=False, reason="invalid_state", request=request)
             raise GoogleOAuthFlowError("state", status.HTTP_400_BAD_REQUEST, "Invalid OAuth state")
         if not verify_token(state, config.auth_secret_key, expected_type="google_state"):
@@ -610,11 +622,3 @@ class AuthService:
             return True
         domain = email.rsplit("@", 1)[-1] if "@" in email else ""
         return bool(domain and domain in config.google_auth_allowed_domains)
-
-
-def hmac_compare(left: str, right: str) -> bool:
-    import hmac
-    return hmac.compare_digest(left, right)
-
-
-auth_service = AuthService()

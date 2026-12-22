@@ -133,6 +133,8 @@ banco/sessão. Para restaurar dados, use um backup do volume (§8). **Nunca** ro
   - `backend_private` (`internal: true`) — backend ↔ evolution.
   - `data_private` (`internal: true`) — postgres/redis/evolution; **sem** saída à
     internet nem ao `edge`.
+  - `evolution_saida` — só a Evolution, que precisa da internet para falar com o
+    WhatsApp. Não publica porta.
 
 O `backend` NÃO fica na `data_private` (usa SQLite): menor superfície possível.
 
@@ -219,7 +221,8 @@ STORE_FULL_MESSAGE=false
 ```
 
 O **envio real nunca é habilitado por default**. Ligá-lo exige múltiplas
-condições independentes: login obrigatório, administrador com MFA, `DRY_RUN=false`
+condições independentes: login obrigatório, administrador com MFA, senha do webhook,
+`DRY_RUN` e `BETA_REAL_SEND_ENABLED` fora do `.env.server` ou liberados nele
 e destino igual ao contato de confiança. Com `APP_ENV=production`, o backend recusa subir sem
 `AUTH_SECRET_KEY`, `EVOLUTION_WEBHOOK_SECRET` e `RATE_LIMIT_ENABLED=true`.
 

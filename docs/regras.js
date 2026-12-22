@@ -32,14 +32,14 @@ function analisar(mensagem, regras, dados) {
   }
 }
 
-/** Minúsculas e sem acento, lembrando de onde veio cada letra do original. */
+/** Minúsculas, sem acento e só ASCII, lembrando de onde veio cada letra do original. */
 function semAcento(original) {
   let texto = ''
   const inicio = []
   const fim = []
   let posicao = 0
   for (const letra of original) {
-    const limpa = letra.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    const limpa = letra.normalize('NFKD').toLowerCase().replace(/[\p{M}\p{Cf}]/gu, '').replace(/[^ -~]/gu, ' ')
     for (let i = 0; i < limpa.length; i += 1) {
       inicio.push(posicao)
       fim.push(posicao + letra.length)

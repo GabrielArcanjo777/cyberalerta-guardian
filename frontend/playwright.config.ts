@@ -22,9 +22,10 @@ export default defineConfig({
     {
       command: 'python -m uvicorn main:app --host 127.0.0.1 --port 8000',
       cwd: '../backend',
-      env: { CYBERALERTA_DISABLE_DOTENV: '1', STORAGE_BACKEND: 'memory', DRY_RUN: 'true', STORE_FULL_MESSAGE: 'true' },
+      env: { CYBERALERTA_DISABLE_DOTENV: '1', STORAGE_BACKEND: 'memory', STORE_FULL_MESSAGE: 'true' },
       url: 'http://127.0.0.1:8000/health',
-      reuseExistingServer: !CI,
+      // Nunca a API que já está aberta: os testes mudam consentimento, contato e casos.
+      reuseExistingServer: false,
     },
     { command: 'npm run dev -- -p 3000', url: 'http://127.0.0.1:3000/login', reuseExistingServer: !CI, timeout: 120_000 },
     { command: 'python -m http.server 8090 --bind 127.0.0.1 --directory ../docs', url: 'http://127.0.0.1:8090', reuseExistingServer: !CI },

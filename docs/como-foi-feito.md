@@ -34,7 +34,7 @@ Dirigir agentes é uma habilidade real de engenharia. Quem só sabe escrever có
 | Backend | `pytest` e `ruff`, no CI |
 | Site e painel | `npx playwright test`, em tela de computador e de celular, no CI |
 | App Android | testes de unidade e testes num Android emulado, no CI |
-| Mesmos pontos nas três linguagens | 311 mensagens conferidas em Python, Kotlin e JavaScript |
+| Mesmos pontos nas três linguagens | 332 mensagens conferidas em Python, Kotlin e JavaScript |
 
 ## O que ainda não está verificado
 
