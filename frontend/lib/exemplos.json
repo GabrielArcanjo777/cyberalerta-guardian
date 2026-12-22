@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pix",
+    "message": "Mãe, troquei de número. Preciso fazer um Pix urgente.",
+    "score": 65,
+    "level": "high",
+    "signals": [
+      {
+        "label": "urgência",
+        "weight": 20
+      },
+      {
+        "label": "Pix ou pagamento",
+        "weight": 25
+      },
+      {
+        "label": "número novo",
+        "weight": 20
+      }
+    ]
+  },
+  {
+    "id": "fake_bank",
+    "message": "Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.",
+    "score": 65,
+    "level": "high",
+    "signals": [
+      {
+        "label": "código ou token",
+        "weight": 35
+      },
+      {
+        "label": "falso banco",
+        "weight": 30
+      }
+    ]
+  },
+  {
+    "id": "fake_link",
+    "message": "Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio",
+    "score": 45,
+    "level": "medium",
+    "signals": [
+      {
+        "label": "link suspeito",
+        "weight": 20
+      },
+      {
+        "label": "promessa de prêmio",
+        "weight": 25
+      }
+    ]
+  }
+]

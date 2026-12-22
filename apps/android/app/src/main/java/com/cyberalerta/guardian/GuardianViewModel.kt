@@ -1,0 +1,62 @@
+package com.cyberalerta.guardian
+
+import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.AndroidViewModel
+import com.cyberalerta.guardian.data.Contact
+import com.cyberalerta.guardian.data.Warning
+import com.cyberalerta.guardian.data.normalizePhone
+import com.cyberalerta.guardian.rules.Analysis
+
+class GuardianViewModel(application: Application) : AndroidViewModel(application) {
+    private val app = application as GuardianApp
+
+    var draft by mutableStateOf("")
+    var analysis by mutableStateOf<Analysis?>(null)
+        private set
+    var editingContact by mutableStateOf(false)
+    var watching by mutableStateOf(false)
+        private set
+    var askedToWatch by mutableStateOf(false)
+
+    val contact = app.store.contact
+    val warnings = app.store.warnings
+    val ifAlreadyHappened: List<String> = app.engine.ifAlreadyHappened
+
+    fun refresh() {
+        watching = app.packageName in NotificationManagerCompat.getEnabledListenerPackages(app)
+    }
+
+    fun analyze(message: String) {
+        if (message.isNotBlank()) analysis = app.engine.analyze(message.trim())
+    }
+
+    fun open(warning: Warning) = analyze(warning.message)
+
+    fun openWarning(id: String) {
+        warnings.value.find { it.id == id }?.let(::open)
+    }
+
+    fun closeAnalysis() {
+        analysis = null
+        draft = ""
+    }
+
+    fun clearWarnings() = app.store.clearWarnings()
+
+    /** Devolve false se o telefone não serve. */
+    fun saveContact(name: String, phone: String): Boolean {
+        val normalized = normalizePhone(phone) ?: return false
+        app.store.saveContact(Contact(name.trim(), normalized))
+        editingContact = false
+        return true
+    }
+
+    fun removeContact() {
+        app.store.saveContact(null)
+        editingContact = false
+    }
+}

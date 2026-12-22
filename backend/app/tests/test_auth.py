@@ -29,8 +29,6 @@ def _reset_auth_state():
         "google_auto_create_users": config.google_auto_create_users,
         "google_auth_allowed_emails": list(config.google_auth_allowed_emails),
         "google_auth_allowed_domains": list(config.google_auth_allowed_domains),
-        "n8n_webhook_secret": config.n8n_webhook_secret,
-        "n8n_webhook_header": config.n8n_webhook_header,
     }
     reset_auth_repository_for_tests()
     auth_rate_limiter.reset()
@@ -269,12 +267,12 @@ def test_viewer_cannot_access_admin_users():
 def test_sensitive_routes_can_require_authenticated_admin_or_analyst():
     config.auth_require_sensitive_routes = True
     client = TestClient(app)
-    assert client.get("/guardian-console/status").status_code == 401
+    assert client.get("/cases").status_code == 401
 
     _create_user("analyst@example.com", UserRole.ANALYST)
     assert _login(client, "analyst@example.com").status_code == 200
 
-    response = client.get("/guardian-console/status")
+    response = client.get("/cases")
 
     assert response.status_code == 200
 
@@ -343,7 +341,7 @@ def test_google_callback_redirects_to_frontend_with_session_cookie(monkeypatch):
     )
 
     assert callback.status_code == 303
-    assert callback.headers["location"] == "http://localhost:3000/family-console?auth=google"
+    assert callback.headers["location"] == "http://localhost:3000/painel?auth=google"
     assert config.auth_cookie_name in callback.headers["set-cookie"]
     assert "HttpOnly" in callback.headers["set-cookie"]
 
@@ -454,31 +452,6 @@ def test_google_auto_created_user_is_viewer_never_admin():
     assert user.role == UserRole.VIEWER
     assert user.is_admin is False
     assert user.password_hash is None
-
-
-def test_n8n_inbound_still_uses_its_own_secret_header():
-    config.n8n_webhook_secret = "n8n-test-secret"
-    config.n8n_webhook_header = "X-N8N-CyberAlerta-Secret"
-    client = TestClient(app)
-
-    response = client.post(
-        "/integrations/n8n/whatsapp/inbound",
-        json={
-            "message_id": "auth-n8n-smoke-1",
-            "from": "masked-contact",
-            "to": "cyberalerta-demo",
-            "body": "Mae, troquei de numero. Preciso de Pix urgente. Nao liga agora.",
-            "channel": "whatsapp",
-            "user_name": "Dona Lucia",
-            "trusted_contact_name": "Gabriel",
-            "trusted_contact_relation": "filho",
-            "already_acted": False,
-        },
-        headers={"X-N8N-CyberAlerta-Secret": "n8n-test-secret"},
-    )
-
-    assert response.status_code == 200
-    assert response.json()["status"] == "processed"
 
 
 def test_health_stays_public_without_session():
