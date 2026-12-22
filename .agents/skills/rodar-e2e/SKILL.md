@@ -25,4 +25,4 @@ Primeiro suspeito: a página não hidratou. Procure no log `[WebServer] Blocked 
 
 ## Pronto quando
 
-`28 passed` (ou o total atual), sem `flaky`.
+`45 passed` (ou o total atual), sem `flaky`.
