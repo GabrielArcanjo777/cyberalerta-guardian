@@ -637,75 +637,12 @@ export type AnalyzePayload = {
 
 export type AgentDecisionTraceItem = {
   agent:string
-  input_summary:string
   decision:string
-  confidence:number
-  evidence:string[]
-  next_action:string
-}
-
-export type DecisionLedger = {
-  final_decision:string
-  decision_reason:string
-  safety_level:string
-  escalation_required:boolean
-  audit_summary:string
-}
-
-export type AIMode = {
-  use_llm:boolean
-  provider:string
-  fallback_enabled:boolean
-  safety_policy:string
-  llm_enrichment_applied:boolean
-}
-
-export type MLAnalysis = {
-  classe:string
-  confianca:number
-  categoria:string
-  risco:string
-  score:number
-  sinais_detectados:string[]
-  explicacao:string
-  ml_used:boolean
-  rules_used:boolean
-  url_analysis_used?:boolean
-  __mock?:boolean
-}
-
-export type BrandImpersonation = {
-  brand_impersonation_detected:boolean
-  brand:string | null
-  message:string
-  matched_term?:string | null
-}
-
-export type UrlAnalysis = {
-  url:string
-  risco:string
-  score:number
-  categoria:string
-  sinais_detectados:string[]
-  brand_impersonation:BrandImpersonation
-  explicacao:string
-  rules_used:boolean
-  external_api_used:boolean
-  __mock?:boolean
 }
 
 export type TrustedCircleAlert = {
   should_alert:boolean
   contact_name:string
-  relationship:string
-  urgency:string
-  person_at_risk:string
-  risk_summary:string
-  scam_type:string
-  recommended_action:string
-  suggested_message:string
-  status:string
-  is_simulated:boolean
   message:string
 }
 
@@ -744,17 +681,12 @@ export type AnalyzeResponse = {
   manipulations:string[]
   trust_evidence:TrustEvidence
   agent_decision_trace:AgentDecisionTraceItem[]
-  decision_ledger:DecisionLedger
-  ai_mode:AIMode
-  ml_analysis:MLAnalysis
-  url_analysis:UrlAnalysis | null
   trust_lock:TrustLock
   proof_of_trust:string[]
   intervention_playbook:InterventionPlaybook
   trusted_circle_alert:TrustedCircleAlert
   user_message:string
   report:GuardianReport
-  __mock?:boolean
 }
 
 export type RecoveryPayload = {
@@ -766,104 +698,12 @@ export type RecoveryPayload = {
   shared_sms_code:boolean
 }
 
-export type RecoveryPlanStep = {
-  priority:string
-  title:string
-  description:string
-  category:string
-}
-
 export type RecoveryResponse = {
-  severity:string
+  checklist:string[]
+  immediate_steps:string[]
+  incident_type:string | null
   summary:string
-  recovery_plan:RecoveryPlanStep[]
-  evidence_to_save:string[]
-  accounts_to_secure:string[]
-  what_not_to_do:string[]
   disclaimer:string
-  __mock?:boolean
-}
-
-export type IntakeChannel =
-  | 'manual_text'
-  | 'screenshot_upload'
-  | 'email_forward'
-  | 'browser_extension'
-  | 'share_sheet'
-  | 'whatsapp_business_opt_in'
-  | 'microsoft_graph_opt_in'
-
-export type IntakePayload = {
-  channel:IntakeChannel
-  content:string
-  user_consent:boolean
-  contains_sensitive_data:boolean
-  redaction_requested:boolean
-  metadata_minimal:boolean
-  user_name:string
-  trusted_contact_name:string
-  action_type:string
-}
-
-export type RedactPreviewPayload = {
-  content:string
-}
-
-export type RedactPreviewResponse = {
-  original_length:number
-  redacted_content:string
-  items_masked:string[]
-  __mock?:boolean
-}
-
-export type PrivacyReport = {
-  consent_verified:boolean
-  redaction_applied:boolean
-  channel:IntakeChannel
-  data_minimization:boolean
-  sensitive_items_masked:string[]
-  monitoring:boolean
-  message:string
-}
-
-export type IntakeAnalysisResponse = {
-  analysis:AnalyzeResponse
-  privacy_report:PrivacyReport
-  redacted_content:string
-  __mock?:boolean
-}
-
-export type ConnectorResult = {
-  provider:string
-  status:string
-  risk_signals:string[]
-  raw_summary:string
-  safe_to_display:boolean
-  privacy_note:string
-  confidence:number
-  metadata:Record<string,unknown>
-  __mock?:boolean
-}
-
-export type ConnectorStatus = {
-  name:string
-  provider:string
-  mode:string
-  enabled:boolean
-  privacy:string
-}
-
-export type OCRPreviewResponse = {
-  provider:string
-  status:string
-  extracted_text:string
-  risk_signals:string[]
-  raw_summary:string
-  safe_to_display:boolean
-  privacy_note:string
-  confidence:number
-  metadata:Record<string,unknown>
-  __mock?:boolean
 }
 
 export type EvolutionConnectionState = {
@@ -877,4 +717,32 @@ export type EvolutionConnectionState = {
   pairing_code:string|null
   detail:string|null
   limitation_notice:string
+}
+
+export type IntakePayload = {
+  content:string
+  user_consent:boolean
+  redaction_requested:boolean
+  user_name:string
+  trusted_contact_name:string
+  action_type:string
+}
+
+export type RedactPreviewResponse = {
+  original_length:number
+  redacted_content:string
+  items_masked:string[]
+}
+
+export type IntakeAnalysisResponse = {
+  analysis:AnalyzeResponse
+  privacy_report:{
+    consent_verified:boolean
+    redaction_applied:boolean
+    channel:string
+    sensitive_items_masked:string[]
+    monitoring:boolean
+    message:string
+  }
+  redacted_content:string
 }

@@ -76,7 +76,6 @@ export default function ImpactDashboard(){
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Impact Dashboard"
         title="Valor de intervenção pré-dano"
         description="O CyberAlerta Guardian mostra impacto antes, durante e depois da tentativa de golpe: pausa a decisão, aciona o contato de confiança e gera um plano de recuperação quando necessário."
         detail="Dados simulados para demonstração do MVP. Sem analytics real, banco de dados ou integração externa nesta sprint."

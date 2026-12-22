@@ -14,7 +14,6 @@ export default function PilotReadiness(){
   return (
     <PageShell maxWidth="6xl">
       <PageHeader
-        eyebrow="Pilot Readiness"
         title="CyberAlerta pronto para piloto pequeno"
         description="Uma camada de acessibilidade, modo demo e pacotes de validação para famílias, escolas, ONGs, condomínios, prefeituras e empresas testarem o Guardian sem coletar dados reais."
         detail="Pilotos devem usar casos simulados ou anonimizados. O objetivo é medir clareza, utilidade e tempo de resposta sem invadir privacidade."
@@ -141,7 +140,7 @@ export default function PilotReadiness(){
 function Checklist({title, items, tone='default'}:{title:string, items:string[], tone?:'default'|'risk'}){
   return (
     <div>
-      <div className={`text-xs font-bold uppercase tracking-wide ${tone === 'risk' ? 'text-red-300' : 'text-slate-400'}`}>{title}</div>
+      <div className={`text-xs font-bold  ${tone === 'risk' ? 'text-red-300' : 'text-slate-400'}`}>{title}</div>
       <ul className="mt-2 space-y-2">
         {items.map((item)=> (
           <li key={item} className="flex gap-2 text-sm font-semibold leading-6 text-slate-300">

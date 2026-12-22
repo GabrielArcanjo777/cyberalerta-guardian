@@ -11,76 +11,8 @@
   overflow: clip;
   isolation: isolate;
   border: 1px solid rgba(50, 230, 196, 0.24);
-  background:
-    linear-gradient(90deg, rgba(50, 230, 196, 0.055) 1px, transparent 1px),
-    linear-gradient(rgba(50, 230, 196, 0.045) 1px, transparent 1px),
-    var(--hero-ink);
-  background-size: 72px 72px, 72px 72px, auto;
+  background: var(--hero-ink-soft);
   color: var(--hero-paper);
-  box-shadow: inset 0 1px 0 rgba(239, 255, 249, 0.045), 0 24px 70px rgba(0, 0, 0, 0.28);
-}
-
-.hero::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(50, 230, 196, 0.2), transparent 22%, transparent 76%, rgba(50, 230, 196, 0.12)),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 24%, transparent 76%, rgba(0, 0, 0, 0.22));
-  opacity: 0.72;
-}
-
-.hero::after {
-  content: "LIVE / PRE-DAMAGE DEFENSE";
-  position: absolute;
-  z-index: 4;
-  right: clamp(18px, 2.6vw, 38px);
-  bottom: 20px;
-  color: rgba(239, 255, 249, 0.5);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  pointer-events: none;
-}
-
-.gridBg,
-.glowBg {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.gridBg {
-  background:
-    repeating-linear-gradient(116deg, transparent 0 54px, rgba(50, 230, 196, 0.035) 55px 56px, transparent 57px 112px);
-  mask-image: linear-gradient(90deg, transparent, black 30%, black 88%, transparent);
-}
-
-.glowBg {
-  background:
-    radial-gradient(circle at 76% 45%, rgba(50, 230, 196, 0.16), transparent 18rem),
-    radial-gradient(circle at 66% 55%, rgba(17, 185, 157, 0.08), transparent 30rem);
-}
-
-.watermark {
-  pointer-events: none;
-  position: absolute;
-  z-index: 1;
-  left: 48%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  color: rgba(239, 255, 249, 0.026);
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  font-size: clamp(7rem, 15vw, 15rem);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: 0;
-  white-space: nowrap;
-  user-select: none;
 }
 
 .inner {
@@ -103,41 +35,19 @@
   max-width: 650px;
 }
 
-.badge {
-  display: inline-flex;
-  width: fit-content;
-  min-height: 28px;
-  align-items: center;
-  margin-bottom: 26px;
-  border: 1px solid rgba(50, 230, 196, 0.48);
-  background: rgba(4, 18, 15, 0.9);
-  color: var(--hero-signal);
-  padding: 5px 10px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  box-shadow: 5px 5px 0 rgba(50, 230, 196, 0.08);
-}
-
 .title {
   margin: 0 0 24px;
   color: var(--hero-paper);
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  font-size: 5.5rem;
-  font-weight: 400;
-  line-height: 0.82;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.7rem, 5.6vw, 5rem);
+  line-height: 1.06;
   letter-spacing: 0;
   text-wrap: balance;
 }
 
 .title > span {
   display: block;
-}
-
-.title > span:last-child {
-  color: var(--hero-signal);
 }
 
 /* Masked line reveal: cada linha sobe de trás da própria máscara.
@@ -149,10 +59,6 @@
   overflow: hidden;
   padding-bottom: 0.18em;
   margin-bottom: -0.18em;
-}
-
-.title .titleLine:last-child {
-  color: var(--hero-signal);
 }
 
 .titleLineInner {
@@ -217,7 +123,6 @@
   justify-content: center;
   border-radius: var(--guardian-radius-sm, 4px);
   padding: 0 20px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -260,66 +165,24 @@
   color: var(--hero-signal);
 }
 
-.trustStrip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px 20px;
-  max-width: 610px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(50, 230, 196, 0.2);
-}
-
-.trustStrip span {
-  position: relative;
-  flex: 0 0 auto;
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 9px;
-  color: rgba(239, 255, 249, 0.66);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  line-height: 1.45;
-  letter-spacing: 0.03em;
-}
-
-.trustStrip span::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: 0 0 auto;
-  border: 1px solid var(--hero-signal);
-  background: rgba(50, 230, 196, 0.16);
-  box-shadow: 0 0 10px rgba(50, 230, 196, 0.42);
-}
-
-.badge,
 .subtitle,
-.actions,
-.trustStrip {
+.actions {
   animation: heroIntroUp 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
 }
-
-.badge { animation-delay: 60ms; }
 .subtitle { animation-delay: 480ms; }
 .actions { animation-delay: 580ms; }
-.trustStrip { animation-delay: 680ms; }
 
 /* reduced: never animate */
-[data-motion="reduced"] .badge,
 [data-motion="reduced"] .subtitle,
-[data-motion="reduced"] .actions,
-[data-motion="reduced"] .trustStrip {
+[data-motion="reduced"] .actions {
   animation: none;
 }
 
 /* system: delegate to OS media query */
 @media (prefers-reduced-motion: reduce) {
-  [data-motion="system"] .badge,
   [data-motion="system"] .subtitle,
-  [data-motion="system"] .actions,
-  [data-motion="system"] .trustStrip {
+  [data-motion="system"] .actions {
     animation: none;
   }
 }
@@ -385,96 +248,6 @@
   height: 100%;
 }
 
-.hudPanel {
-  position: absolute;
-  z-index: 12;
-  top: 24%;
-  right: 18px;
-  width: 236px;
-  border: 1px solid rgba(50, 230, 196, 0.38);
-  border-left: 4px solid var(--hero-signal);
-  border-radius: var(--guardian-radius-sm, 4px);
-  background:
-    linear-gradient(180deg, rgba(3, 18, 15, 0.94), rgba(3, 8, 7, 0.94)),
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(50, 230, 196, 0.025) 24px 25px);
-  color: var(--hero-paper);
-  padding: 15px 16px;
-  box-shadow:
-    8px 8px 0 rgba(50, 230, 196, 0.08),
-    0 22px 60px rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(10px);
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  animation: heroHudIn 820ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
-}
-
-.hudHeader {
-  margin-bottom: 12px;
-  border-bottom: 1px solid rgba(50, 230, 196, 0.22);
-  padding-bottom: 8px;
-  color: var(--hero-signal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.hudRow {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  align-items: start;
-  gap: 9px;
-  margin-bottom: 9px;
-  font-size: 9px;
-  line-height: 1.35;
-}
-
-.hudRow:last-child {
-  margin-bottom: 0;
-}
-
-.hudLabel {
-  color: rgba(239, 255, 249, 0.58);
-}
-
-.hudValueAlert,
-.hudValueSafe,
-.hudValueWarn {
-  min-width: 0;
-  text-align: right;
-  font-weight: 800;
-}
-
-.hudValueAlert { color: var(--hero-risk); animation: hudAlertBlink 2s ease-in-out infinite; }
-.hudValueSafe { color: var(--hero-signal); }
-.hudValueWarn { color: #ffd166; }
-
-@keyframes hudAlertBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-.connectionLines {
-  position: absolute;
-  z-index: 3;
-  top: 14%;
-  right: 4%;
-  width: 62%;
-  height: 62%;
-  animation: heroHudIn 760ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
-}
-
-.animatedLine {
-  stroke: var(--hero-signal);
-  stroke-dashoffset: 100;
-  opacity: 0.72;
-  animation: dashAnim 4s linear infinite;
-}
-
-.nodeBreathe {
-  fill: var(--hero-signal);
-  animation: heroNodeBreathe 3s ease-in-out infinite;
-}
-
 .phoneFrame {
   --phone-x: 0px;
   --phone-rotate: 0deg;
@@ -535,19 +308,6 @@
   background: rgba(239, 255, 249, 0.88);
 }
 
-.chatAvatar {
-  width: 29px;
-  height: 29px;
-  flex: 0 0 auto;
-  margin-right: 10px;
-  border: 1px solid #0f9f87;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 38%, #0f9f87 0 4px, transparent 4.5px),
-    radial-gradient(ellipse at 50% 82%, #0f9f87 0 8px, transparent 8.5px),
-    rgba(50, 230, 196, 0.22);
-}
-
 .chatName {
   color: #071411;
   font-size: 13px;
@@ -566,31 +326,6 @@
   padding: 14px 12px;
   min-height: 0;
   overflow: hidden;
-}
-
-.chatBubbleRecv {
-  position: relative;
-  max-width: 86%;
-  align-self: flex-start;
-  border: 1px solid rgba(7, 20, 17, 0.18);
-  border-radius: 3px 13px 13px 13px;
-  background: #fff;
-  color: #071411;
-  padding: 10px 12px;
-  font-size: 11.5px;
-  font-weight: 550;
-  line-height: 1.45;
-  box-shadow: 4px 4px 0 rgba(7, 20, 17, 0.055);
-}
-
-.chatTime {
-  float: right;
-  margin-left: 8px;
-  margin-top: 2px;
-  color: #6b7d78;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 8px;
-  font-weight: 600;
 }
 
 .systemIntervention {
@@ -633,11 +368,6 @@
   opacity: 0.7;
 }
 
-@keyframes heroNodeBreathe {
-  0%, 100% { opacity: 0.35; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.12); }
-}
-
 @keyframes heroScanRotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -646,10 +376,6 @@
 @keyframes heroLineOrbit {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
-}
-
-@keyframes dashAnim {
-  to { stroke-dashoffset: 0; }
 }
 
 @keyframes fadeIn {
@@ -672,15 +398,7 @@
   to { opacity: 1; transform: translateY(0) translateX(var(--phone-x)) rotate(var(--phone-rotate)) scale(var(--phone-scale)); }
 }
 
-@keyframes heroHudIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @media (max-width: 1280px) {
-  .title {
-    font-size: 4.8rem;
-  }
 
   .visual {
     height: 560px;
@@ -694,19 +412,10 @@
     padding-inline: 28px;
   }
 
-  .hudPanel {
-    right: 4px;
-    width: 204px;
-  }
-
   .phoneFrame {
     width: 270px;
     height: 540px;
     --phone-scale: 1.02;
-  }
-
-  .title {
-    font-size: 4.2rem;
   }
 
   .visual {
@@ -729,10 +438,6 @@
     max-width: 680px;
   }
 
-  .title {
-    font-size: 4.6rem;
-  }
-
   .visual {
     height: 570px;
     margin-top: 4px;
@@ -741,24 +446,11 @@
   .mockupContainer {
     max-width: 620px;
   }
-
-  .hudPanel {
-    right: 3%;
-  }
 }
 
 @media (max-width: 560px) {
-  .hero::after {
-    display: none;
-  }
-
-  .inner {
+    .inner {
     padding: 52px 18px 42px;
-  }
-
-  .title {
-    font-size: 2.7rem;
-    line-height: 0.88;
   }
 
   .subtitle {
@@ -774,14 +466,6 @@
   .primaryCta,
   .secondaryCta {
     width: 100%;
-  }
-
-  .trustStrip {
-    gap: 9px 14px;
-  }
-
-  .trustStrip span {
-    font-size: 9px;
   }
 
   .visual {
@@ -801,72 +485,34 @@
     --phone-scale: 1.02;
   }
 
-  .hudPanel {
-    top: 20%;
-    right: 0;
-    width: 164px;
-    padding: 11px;
-  }
-
-  .hudRow {
-    grid-template-columns: 55px minmax(0, 1fr);
-    gap: 6px;
-    font-size: 7px;
-  }
-
-  .hudHeader {
-    font-size: 8px;
-  }
-
-  .connectionLines {
-    right: -4%;
-    width: 70%;
-  }
-
-  .chatBubbleRecv {
-    font-size: 10px;
-  }
-
   .systemIntervention {
     padding: 9px;
   }
 }
 
 /* reduced: never animate */
-:global([data-motion="reduced"]) .nodeBreathe,
-:global([data-motion="reduced"]) .animatedLine,
 :global([data-motion="reduced"]) .scanSweep,
 :global([data-motion="reduced"]) .systemIntervention,
 :global([data-motion="reduced"]) .chatCycle,
-:global([data-motion="reduced"]) .badge,
 :global([data-motion="reduced"]) .title,
 :global([data-motion="reduced"]) .subtitle,
 :global([data-motion="reduced"]) .actions,
-:global([data-motion="reduced"]) .trustStrip,
 :global([data-motion="reduced"]) .visual,
 :global([data-motion="reduced"]) .visual::before,
-:global([data-motion="reduced"]) .hudPanel,
-:global([data-motion="reduced"]) .connectionLines,
 :global([data-motion="reduced"]) .phoneFrame {
   animation: none !important;
 }
 
 /* system: delegate to OS media query */
 @media (prefers-reduced-motion: reduce) {
-  :global([data-motion="system"]) .nodeBreathe,
-  :global([data-motion="system"]) .animatedLine,
   :global([data-motion="system"]) .scanSweep,
   :global([data-motion="system"]) .systemIntervention,
   :global([data-motion="system"]) .chatCycle,
-  :global([data-motion="system"]) .badge,
   :global([data-motion="system"]) .title,
   :global([data-motion="system"]) .subtitle,
   :global([data-motion="system"]) .actions,
-  :global([data-motion="system"]) .trustStrip,
   :global([data-motion="system"]) .visual,
   :global([data-motion="system"]) .visual::before,
-  :global([data-motion="system"]) .hudPanel,
-  :global([data-motion="system"]) .connectionLines,
   :global([data-motion="system"]) .phoneFrame {
     animation: none !important;
   }
@@ -878,7 +524,6 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px 16px 4px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 9px;
   color: #071411;
   font-weight: 700;
@@ -909,7 +554,6 @@
   border-radius: 9px;
   background: linear-gradient(145deg, rgba(50, 230, 196, 0.28), rgba(15, 159, 135, 0.12));
   color: #087b69;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 13px;
   font-weight: 900;
 }
@@ -935,22 +579,6 @@
   flex: 0 0 auto;
 }
 
-.chatBubbleSent {
-  align-self: flex-end;
-  max-width: 85%;
-  padding: 8px 10px;
-  border-radius: 12px 12px 3px 12px;
-  background: rgba(50, 230, 196, 0.12);
-  border: 1px solid rgba(50, 230, 196, 0.18);
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: #071411;
-}
-
-.chatBubbleSentText {
-  display: block;
-}
-
 .inboundMessageCard {
   align-self: stretch;
   display: grid;
@@ -965,11 +593,9 @@
 
 .inboundLabel {
   color: #087b69;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 8px;
   font-weight: 900;
   letter-spacing: 0.09em;
-  text-transform: uppercase;
 }
 
 .inboundMessageText {
@@ -980,34 +606,8 @@
 
 .inboundMeta {
   color: #6b7d78;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 8px;
   font-weight: 600;
-}
-
-.phoneKeyboard {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 0 4px;
-  border-top: 1px solid rgba(3, 8, 7, 0.08);
-  background: rgba(239, 255, 249, 0.5);
-}
-
-.phoneKeyboardDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(3, 8, 7, 0.15);
-}
-
-.phoneKeyboardHint {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 8px;
-  color: rgba(7, 20, 17, 0.35);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 6px 0 4px;
 }
 
 .monitorFooter {
@@ -1020,16 +620,10 @@
   background: rgba(239, 255, 249, 0.82);
   padding: 7px 12px;
   color: #0f5147;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 8px;
   font-weight: 800;
   line-height: 1.3;
   text-align: center;
-  text-transform: uppercase;
-}
-
-.chatBubbleRecvText {
-  display: block;
 }
 
 .chatRiskTag {
@@ -1038,11 +632,9 @@
   border: 1px solid;
   border-radius: 999px;
   padding: 2px 9px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   background: rgba(3, 8, 7, 0.04);
 }
 

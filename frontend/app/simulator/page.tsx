@@ -79,7 +79,7 @@ function ScenarioCard({scenario,featured=false}:{scenario:GlobalScenario,feature
           <div className="guardian-panel-eyebrow">{scenario.region} / {scenario.channel}</div>
           <h3 className="mt-2 text-xl font-semibold leading-7 text-slate-800">{scenario.title}</h3>
         </div>
-        <span className={`rounded border px-3 py-1 text-xs font-bold uppercase tracking-wide ${riskClass(scenario.expected_risk_level)}`}>
+        <span className={`rounded border px-3 py-1 text-xs font-bold  ${riskClass(scenario.expected_risk_level)}`}>
           {riskLabel(scenario.expected_risk_level)}
         </span>
       </div>
@@ -137,7 +137,6 @@ export default function Simulator(){
   return (
     <PageShell maxWidth="7xl" className="guardian-light-page">
       <PageHeader
-        eyebrow="Simulação defensiva"
         title="Laboratório de cenários globais"
         description="Teste padrões simulados de fraude por região, canal e ação perigosa para validar o comportamento defensivo do Guardian."
         detail="O laboratório demonstra como a mesma camada de pausa protetiva se adapta a Pix, links, senhas, documentos, códigos e apps remotos em mercados diferentes."
@@ -166,7 +165,6 @@ export default function Simulator(){
       </div>
 
       <CommandPanel
-        eyebrow="Filtro de cenários"
         title="Selecionar superfície de risco"
         description="Filtre a biblioteca por região, risco e canal para montar uma demo defensiva sem depender de dados reais."
       >
@@ -197,7 +195,6 @@ export default function Simulator(){
 
       <div className="grid items-start gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <EvidencePanel
-          eyebrow="Cenário recomendado"
           title="Demo crítica para avaliação"
           description="Use este caso para demonstrar decisão rastreável, pausa protetiva e ponte com contato seguro."
         >
@@ -205,7 +202,6 @@ export default function Simulator(){
         </EvidencePanel>
 
         <ActionPanel
-          eyebrow="Como interpretar"
           title="Como interpretar a simulação"
           description="Cada cenário testa uma combinação defensiva: canal, ação sensível, identidade não verificada e próxima ação segura."
         >
@@ -227,7 +223,6 @@ export default function Simulator(){
 
       <CommandPanel>
         <SectionHeader
-          eyebrow="Biblioteca de cenários"
           title="Cenários simulados defensivos"
           description="Cards com barra de status, contexto e ação clara para abrir a análise do Guardian."
         />
