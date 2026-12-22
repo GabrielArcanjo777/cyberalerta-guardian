@@ -30,6 +30,12 @@ def _password_from_env() -> str | None:
 
 
 def main() -> int:
+    if config.storage_backend != "sqlite":
+        # Em memória a conta sumiria quando este script terminasse, sem chegar na API.
+        print("Nada foi criado: a conta precisa do SQLite para chegar na API.")
+        print("Use 'python iniciar.py --admin' na raiz do projeto, ou STORAGE_BACKEND=sqlite nos dois processos.")
+        return 1
+
     repository = get_auth_repository()
     service = AuthService(repository)
 
@@ -37,27 +43,27 @@ def main() -> int:
     name = os.getenv("INITIAL_ADMIN_NAME") if config.is_development else None
     password = _password_from_env()
 
-    email = (email or _prompt("Admin email")).strip().lower()
-    name = (name or _prompt("Admin name", "CyberAlerta Admin")).strip()
+    email = (email or _prompt("Email do admin")).strip().lower()
+    name = (name or _prompt("Nome do admin", "CyberAlerta Admin")).strip()
 
     existing = repository.get_user_by_email(email)
     if existing:
-        print("Admin user already exists for this email.")
-        confirmation = input("Type OVERWRITE to replace password/role, or press Enter to abort: ").strip()
-        if confirmation != "OVERWRITE":
-            print("Aborted.")
+        print("Já existe uma conta com esse email.")
+        confirmation = input("Digite TROCAR para mudar a senha e virar admin, ou Enter para deixar como está: ").strip()
+        if confirmation != "TROCAR":
+            print("Nada mudou.")
             return 1
 
     if not password:
-        password = getpass.getpass("Admin password: ")
-        confirm = getpass.getpass("Confirm password: ")
+        password = getpass.getpass("Senha: ")
+        confirm = getpass.getpass("Repita a senha: ")
         if password != confirm:
-            print("Passwords do not match.")
+            print("As senhas são diferentes.")
             return 1
 
     errors = validate_password_strength(password)
     if errors:
-        print("Password is not strong enough:")
+        print("Senha fraca:")
         for error in errors:
             print(f"- {error}")
         return 1
@@ -73,13 +79,11 @@ def main() -> int:
             }
         )
         repository.update_user(updated)
-        print("Admin user updated.")
+        print("Conta de admin atualizada.")
         return 0
 
     service.create_user(email=email, full_name=name, password=password, role=UserRole.ADMIN, is_admin=True)
-    print("Admin user created.")
-    if config.storage_backend != "sqlite":
-        print("Warning: STORAGE_BACKEND is not sqlite; this admin exists only in the current in-memory runtime.")
+    print("Conta de admin criada.")
     return 0
 
 

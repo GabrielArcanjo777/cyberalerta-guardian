@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.channel_adapters import ChannelProvider, DeliveryStatus
@@ -13,6 +14,8 @@ from app.event_model import BotEventType, EventModelService
 from app.evolution_demo import EvolutionDemoService
 from main import app
 
+
+pytestmark = pytest.mark.usefixtures("consentimento_ativo")
 
 class FakeEvolutionTransport:
     def __init__(self) -> None:

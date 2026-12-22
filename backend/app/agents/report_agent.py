@@ -4,13 +4,17 @@ from app.schemas.report import ReportResponse
 
 class ReportAgent:
     def analyze(self, risk_level: str, scam_type: str, should_alert: bool) -> ReportModel:
-        title = "Relatorio CyberAlerta Guardian"
-        summary = f"Possivel golpe do {scam_type} com pedido urgente de Pix."
+        title = "Relatório CyberAlerta Guardian"
+        summary = (
+            "Nenhum sinal forte de golpe no texto."
+            if risk_level == "low"
+            else f"Possível golpe: {scam_type}."
+        )
         if should_alert:
-            agent_decision = "Trust Lock ativado e contato de confianca alertado."
+            agent_decision = "Pausar e avisar o contato de confiança."
         else:
-            agent_decision = "Recomendacao de monitoramento e verificacao adicional."
-        recommended_next_step = "Confirmar por ligacao no numero antigo antes de qualquer pagamento."
+            agent_decision = "Recomendação de monitoramento e verificação adicional."
+        recommended_next_step = "Confirmar por ligação no número antigo antes de qualquer pagamento."
         return ReportModel(
             title=title,
             summary=summary,
@@ -24,9 +28,9 @@ class ReportAgent:
     def generate_from_summary(self) -> ReportResponse:
         return ReportResponse(
             report=ReportModel(
-                title="Relatorio CyberAlerta Guardian",
-                summary="Analise nao fornecida. Nenhuma decisao adicional gerada.",
-                agent_decision="Relatorio padrao gerado.",
-                recommended_next_step="Forneca um payload de analise para obter relatorio estruturado.",
+                title="Relatório CyberAlerta Guardian",
+                summary="Análise não fornecida. Nenhuma decisão adicional gerada.",
+                agent_decision="Relatório padrão gerado.",
+                recommended_next_step="Forneca um payload de análise para obter relatório estruturado.",
             )
         )

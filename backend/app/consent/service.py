@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from typing import Any
+
 from app.consent.models import (
     DEFAULT_CONSENT_SCOPES,
+    DEFAULT_PROTECTED_PERSON_ID,
     ConsentAcceptRequest,
     ConsentBotActivationRequest,
     ConsentEvent,
@@ -32,12 +35,22 @@ class ConsentActivationError(ValueError):
 
 
 class ConsentService:
-    def __init__(self, event_bus: LocalEventBus | None = None) -> None:
+    def __init__(self, event_bus: LocalEventBus | None = None, *, store: Any = None) -> None:
         self._event_bus = event_bus
+        self._store = store if store is not None else consent_store
 
-    def get_status(self, protected_person_id: str = "demo-protected-person") -> ConsentStatusResponse:
+    def active_record(
+        self, protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID
+    ) -> ConsentRecord | None:
+        """Registro com opt-in aceito e bot ligado, ou None se nada pode ser analisado."""
         record = self._get_or_create_record(protected_person_id=protected_person_id)
-        events = consent_store.list_events(record.consent_id)
+        if record.status != OptInStatus.ACTIVE or not record.bot_active:
+            return None
+        return record.model_copy(deep=True)
+
+    def get_status(self, protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID) -> ConsentStatusResponse:
+        record = self._get_or_create_record(protected_person_id=protected_person_id)
+        events = self._store.list_events(record.consent_id)
         return ConsentStatusResponse(
             record=record.model_copy(deep=True),
             latest_event=events[-1].model_copy(deep=True) if events else None,
@@ -46,7 +59,7 @@ class ConsentService:
         )
 
     def accept(self, request: ConsentAcceptRequest) -> ConsentStatusResponse:
-        record = consent_store.get_or_create_record(
+        record = self._store.get_or_create_record(
             protected_person_id=request.protected_person_id,
             protected_person_alias=request.protected_person_alias,
             guardian_id=request.guardian_id,
@@ -64,7 +77,7 @@ class ConsentService:
         record.accepted_at = record.accepted_at or now
         record.revoked_at = None
         record.updated_at = now
-        consent_store.save_record(record)
+        self._store.save_record(record)
         self._record_event(
             record=record,
             event_type=ConsentEventType.ACCEPTED,
@@ -88,7 +101,7 @@ class ConsentService:
         record.bot_active = False
         record.revoked_at = now
         record.updated_at = now
-        consent_store.save_record(record)
+        self._store.save_record(record)
         self._record_event(
             record=record,
             event_type=ConsentEventType.REVOKED,
@@ -112,7 +125,7 @@ class ConsentService:
         record.status = OptInStatus.ACTIVE
         record.bot_active = True
         record.updated_at = utc_now()
-        consent_store.save_record(record)
+        self._store.save_record(record)
         self._record_event(
             record=record,
             event_type=ConsentEventType.BOT_ACTIVATED,
@@ -128,7 +141,7 @@ class ConsentService:
             record.status = OptInStatus.BOT_DISABLED
         record.bot_active = False
         record.updated_at = utc_now()
-        consent_store.save_record(record)
+        self._store.save_record(record)
         self._record_event(
             record=record,
             event_type=ConsentEventType.BOT_DEACTIVATED,
@@ -142,7 +155,7 @@ class ConsentService:
         record = self._get_or_create_record(protected_person_id=request.protected_person_id)
         record.scopes = request.scopes
         record.updated_at = utc_now()
-        consent_store.save_record(record)
+        self._store.save_record(record)
         self._record_event(
             record=record,
             event_type=ConsentEventType.SCOPE_CHANGED,
@@ -161,7 +174,7 @@ class ConsentService:
         guardian_alias: str | None = None,
         channel_provider: str = "mock",
     ) -> ConsentRecord:
-        return consent_store.get_or_create_record(
+        return self._store.get_or_create_record(
             protected_person_id=protected_person_id,
             protected_person_alias=protected_person_alias,
             guardian_id=guardian_id,
@@ -185,7 +198,7 @@ class ConsentService:
             scopes=scopes,
             reason=reason,
         )
-        consent_store.append_event(event)
+        self._store.append_event(event)
         if self._event_bus is not None:
             self._event_bus.publish_type(
                 CONSENT_EVENT_MAP[event_type],

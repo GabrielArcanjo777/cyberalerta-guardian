@@ -6,6 +6,7 @@ import React, {FormEvent, useEffect, useState} from 'react'
 import Button from '@/components/Button'
 import {
   getAuthMe,
+  getGoogleAuthStatus,
   getGoogleLoginUrl,
   postLogin,
   postMfaVerify,
@@ -29,11 +30,11 @@ function authErrorMessage(error: unknown, fallback: string){
 }
 
 const googleFailureMessages: Record<string, string> = {
-  config: 'Google OAuth nao esta configurado corretamente no backend.',
-  state: 'Sessao de autenticacao expirada. Tente novamente.',
+  config: 'Google OAuth não está configurado corretamente no backend.',
+  state: 'Sessão expirada. Tente novamente.',
   token: 'Falha ao validar resposta do Google.',
-  user: 'Conta Google nao autorizada para este ambiente.',
-  unknown: 'Nao foi possivel concluir o login com Google. Tente novamente.',
+  user: 'Conta Google não autorizada para este ambiente.',
+  unknown: 'Não foi possível concluir o login com Google. Tente novamente.',
 }
 
 export default function LoginPage(){
@@ -49,6 +50,16 @@ export default function LoginPage(){
   const [error,setError] = useState<string | null>(null)
   const [notice,setNotice] = useState<string | null>(null)
 
+  const [googleEnabled,setGoogleEnabled] = useState(false)
+
+  useEffect(()=>{
+    let active = true
+    getGoogleAuthStatus()
+      .then(status=>{ if(active) setGoogleEnabled(status.enabled) })
+      .catch(()=>{})
+    return ()=>{ active = false }
+  },[])
+
   const redirect = typeof window !== 'undefined'
     ? new URLSearchParams(window.location.search).get('redirect')
     : null
@@ -59,23 +70,23 @@ export default function LoginPage(){
     const reason = query.get('reason')
     const auth = query.get('auth')
     if(auth === 'google'){
-      setNotice('Login com Google concluido.')
+      setNotice('Login com Google concluído.')
     }
     if(google === 'disabled'){
-      setError('Google OAuth esta desabilitado no backend. Use login local ou configure as variaveis GOOGLE_* no .env.')
+      setError('Google OAuth está desabilitado no backend. Use login local ou configure as variáveis GOOGLE_* no .env.')
     }
     if(google === 'not_configured'){
-      setError('Google OAuth esta quase pronto, mas ainda falta GOOGLE_CLIENT_SECRET no .env local. O client ID ja pode ficar salvo com seguranca fora do Git.')
+      setError('Google OAuth ainda precisa do GOOGLE_CLIENT_SECRET no .env.')
     }
     if(google === 'failed'){
       setError(
         reason && googleFailureMessages[reason]
           ? googleFailureMessages[reason]
-          : 'Nao foi possivel concluir o login com Google. Verifique credenciais, redirect URI e dominio permitido.'
+          : 'Não foi possível concluir o login com Google. Verifique credenciais, redirect URI e domínio permitido.'
       )
     }
     if(google === 'mfa_required'){
-      setError('Esta conta Google exige MFA local. Entre com email e senha para concluir a verificacao.')
+      setError('Esta conta Google exige MFA local. Entre com email e senha para concluir a verificação.')
     }
   },[])
 
@@ -107,7 +118,7 @@ export default function LoginPage(){
       }
       router.push(nextRouteFor(result, redirect))
     }catch(error){
-      setError(authErrorMessage(error, 'Credenciais invalidas.'))
+      setError(authErrorMessage(error, 'E-mail ou senha não conferem.'))
     }finally{
       setLoading(false)
     }
@@ -120,12 +131,12 @@ export default function LoginPage(){
     setNotice(null)
     try{
       if(password !== passwordConfirm){
-        throw new Error('As senhas nao conferem.')
+        throw new Error('As senhas não são iguais.')
       }
       const result = await postRegister({email, full_name: fullName, password})
       router.push(nextRouteFor(result, redirect))
     }catch(error){
-      setError(authErrorMessage(error, 'Nao foi possivel criar a conta.'))
+      setError(authErrorMessage(error, 'Não foi possível criar a conta.'))
     }finally{
       setLoading(false)
     }
@@ -141,7 +152,7 @@ export default function LoginPage(){
       const result = await postMfaVerify(pendingMfa.temporary_token, mfaCode)
       router.push(nextRouteFor(result, redirect))
     }catch(error){
-      setError(authErrorMessage(error, 'Codigo MFA invalido.'))
+      setError(authErrorMessage(error, 'Código inválido. Digite o que aparece agora no aplicativo.'))
     }finally{
       setLoading(false)
     }
@@ -153,10 +164,8 @@ export default function LoginPage(){
 
   return (
     <div className="guardian-auth-page">
-      <div className="guardian-auth-grid" aria-hidden="true" />
       <div className="guardian-auth-glow guardian-auth-glow-a" aria-hidden="true" />
       <div className="guardian-auth-glow guardian-auth-glow-b" aria-hidden="true" />
-      <div className="guardian-auth-scanline" aria-hidden="true" />
 
       <section className="guardian-auth-shell">
         <div className="guardian-auth-left">
@@ -164,50 +173,16 @@ export default function LoginPage(){
             <span className="guardian-auth-brand-mark">
               <span className="guardian-auth-brand-dot" />
             </span>
-            <span className="guardian-auth-brand-name">CYBERALERTA GUARDIAN</span>
+            <span className="guardian-auth-brand-name">CyberAlerta Guardian</span>
           </div>
 
           <div className="guardian-auth-left-content">
-            <span className="guardian-auth-eyebrow">
-              <span className="guardian-auth-eyebrow-dot" />
-              ACESSO SEGURO
-            </span>
             <h1 className="guardian-auth-title">
               Entre no painel do Guardian.
             </h1>
             <p className="guardian-auth-subtitle">
-              Acesse para revisar alertas, decisoes de risco e trilhas de auditoria. Toda sessao e protegida em cookie HttpOnly, com MFA disponivel para contas administrativas.
+              A conta fica só no seu computador. Use para autorizar a análise e rever os casos.
             </p>
-
-            <div className="guardian-auth-trace" aria-hidden="true">
-              <div className="guardian-auth-trace-row">
-                <span className="guardian-auth-trace-label">SYS_AUTH</span>
-                <span className="guardian-auth-trace-value">ready</span>
-              </div>
-              <div className="guardian-auth-trace-row">
-                <span className="guardian-auth-trace-label">TRUST_LOCK</span>
-                <span className="guardian-auth-trace-value guardian-auth-trace-value-ok">active</span>
-              </div>
-              <div className="guardian-auth-trace-row">
-                <span className="guardian-auth-trace-label">CHANNEL</span>
-                <span className="guardian-auth-trace-value">http_cookie</span>
-              </div>
-              <div className="guardian-auth-trace-row">
-                <span className="guardian-auth-trace-label">OAUTH</span>
-                <span className="guardian-auth-trace-value">controlled</span>
-              </div>
-              <div className="guardian-auth-trace-line" />
-              <div className="guardian-auth-trace-prompt">
-                <span className="guardian-auth-trace-cursor">$</span>
-                <span className="guardian-auth-trace-cursor-blink">_</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="guardian-auth-left-footer">
-            <span>Beta Tecnico Local</span>
-            <span className="guardian-auth-left-footer-dot" />
-            <span>Demo Local</span>
           </div>
         </div>
 
@@ -239,12 +214,12 @@ export default function LoginPage(){
             </div>
 
             {notice && <div className="guardian-auth-notice guardian-auth-notice-ok">{notice}</div>}
-            {error && <div className="guardian-auth-notice guardian-auth-notice-error">{error}</div>}
+            {error && <div role="alert" className="guardian-auth-notice guardian-auth-notice-error">{error}</div>}
 
             {!pendingMfa && mode === 'login' && (
               <form className="guardian-auth-form" onSubmit={onSubmit}>
                 <label className="guardian-auth-label">
-                  Email
+                  E-mail
                   <input
                     type="email"
                     value={email}
@@ -270,13 +245,15 @@ export default function LoginPage(){
                   {loading ? 'Entrando...' : 'Entrar'}
                 </Button>
 
-                <button
-                  type="button"
-                  onClick={startGoogleLogin}
-                  className="guardian-auth-button-google"
-                >
-                  Entrar com Google
-                </button>
+                {googleEnabled && (
+                  <button
+                    type="button"
+                    onClick={startGoogleLogin}
+                    className="guardian-auth-button-google"
+                  >
+                    Entrar com Google
+                  </button>
+                )}
               </form>
             )}
 
@@ -294,7 +271,7 @@ export default function LoginPage(){
                   />
                 </label>
                 <label className="guardian-auth-label">
-                  Email
+                  E-mail
                   <input
                     type="email"
                     value={email}
@@ -312,9 +289,13 @@ export default function LoginPage(){
                     onChange={event=>setPassword(event.target.value)}
                     className="guardian-auth-input"
                     autoComplete="new-password"
+                    aria-describedby="password-rule"
                     required
                   />
                 </label>
+                <p id="password-rule" className="guardian-auth-hint">
+                  Pelo menos 12 caracteres, com maiúscula, minúscula, número e símbolo.
+                </p>
                 <label className="guardian-auth-label">
                   Confirmar senha
                   <input
@@ -328,10 +309,10 @@ export default function LoginPage(){
                 </label>
 
                 <Button type="submit" className="guardian-auth-button-primary" disabled={loading}>
-                  {loading ? 'Criando conta...' : 'Criar conta segura'}
+                  {loading ? 'Criando conta...' : 'Criar conta'}
                 </Button>
                 <p className="guardian-auth-hint">
-                  Cadastros pela interface entram como viewer. Perfis admin devem ser criados por fluxo administrativo.
+                  Esta conta autoriza a análise e revê casos. Administrador é criado com python iniciar.py --admin.
                 </p>
               </form>
             )}
@@ -339,8 +320,8 @@ export default function LoginPage(){
             {pendingMfa && (
               <form className="guardian-auth-form" onSubmit={onMfaSubmit}>
                 <div className="guardian-auth-mfa-header">
-                  <p className="guardian-auth-mfa-title">Verificacao MFA</p>
-                  <p className="guardian-auth-mfa-subtitle">Digite o codigo de 6 digitos do seu autenticador.</p>
+                  <p className="guardian-auth-mfa-title">Código do autenticador</p>
+                  <p className="guardian-auth-mfa-subtitle">Digite os 6 dígitos que aparecem no aplicativo.</p>
                 </div>
                 <input
                   inputMode="numeric"
@@ -361,16 +342,8 @@ export default function LoginPage(){
               </form>
             )}
 
-            <div className="guardian-auth-panel-footer">
-              <span>Sessao protegida por cookie HttpOnly</span>
-              <span className="guardian-auth-sep">·</span>
-              <span>Google OAuth controlado</span>
-              <span className="guardian-auth-sep">·</span>
-              <span>MFA para contas administrativas</span>
-            </div>
-
             <div className="guardian-auth-panel-link">
-              Precisa configurar MFA? <Link href="/mfa" className="guardian-auth-link">Abrir configuracao</Link>
+              Quer pedir um código no login? <Link href="/mfa" className="guardian-auth-link">Configurar autenticador</Link>
             </div>
           </div>
         </div>

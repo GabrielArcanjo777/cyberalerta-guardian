@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function NotFound(){
   return (
     <section className="mx-auto max-w-3xl rounded-lg border border-slate-200 bg-white p-8 text-center shadow-[0_14px_36px_rgba(15,23,42,0.07)]">
-      <div className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">404</div>
+      <div className="text-xs font-bold text-slate-500">404</div>
       <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950">Pagina nao encontrada</h1>
       <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600">
         A rota solicitada nao existe nesta demo do CyberAlerta Guardian.

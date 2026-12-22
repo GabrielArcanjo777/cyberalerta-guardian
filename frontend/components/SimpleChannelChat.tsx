@@ -130,7 +130,7 @@ export default function SimpleChannelChat(){
               }
             >
               {message.role === 'submitted' && (
-                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-300/80">
+                <div className="mb-1 text-[10px] font-semibold text-emerald-300/80">
                   Trecho encaminhado por {alias}
                 </div>
               )}

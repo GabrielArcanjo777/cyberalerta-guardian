@@ -9,6 +9,7 @@ from fastapi import HTTPException
 from app.agents.intent_detection_agent import IntentDetectionAgent
 from app.agents.manipulation_analysis_agent import ManipulationAnalysisAgent
 from app.agents.risk_scoring_agent import RiskScoringAgent
+from app.event_model.risk_assessment_service import CASE_CREATION_THRESHOLD, HIGH_RISK_THRESHOLD
 from app.channels.protected_person_response import risk_level_to_pt
 from app.channels.simple_channel_models import (
     SimpleChannelStatusResponse,
@@ -23,14 +24,12 @@ from app.protected_response.response_service import (
     map_manipulations_to_signals,
 )
 from app.guardian_console.admin_case_service import AdminCaseService
-from app.services.safety_policy import SafetyPolicyService
 
 _CASE_STORE: Dict[str, Dict[str, Any]] = {}
 
 
 class SimpleChannelService:
     def __init__(self) -> None:
-        self.policy = SafetyPolicyService()
         self.whatsapp_mock = WhatsAppMockChannel()
         self.intent_agent = IntentDetectionAgent()
         self.manipulation_agent = ManipulationAnalysisAgent()
@@ -63,16 +62,15 @@ class SimpleChannelService:
 
         self.whatsapp_mock.validate(payload)
         content = self.whatsapp_mock.normalize_content(payload.content)
-        self.policy.check_text(content)
 
         action_type = self.whatsapp_mock.infer_action_type(content)
         dangerous_action = self.intent_agent.analyze(action_type, content)
         manipulations = self.manipulation_agent.analyze(content)
-        risk_score = self.risk_agent.analyze(action_type, manipulations, "whatsapp", False)
+        risk_score = self.risk_agent.analyze(content)
         risk_level = self.risk_agent.determine_level(risk_score)
         risk_level_pt = risk_level_to_pt(risk_level)
-        trust_lock_recommended = risk_score >= 81
-        admin_case_created = payload.consent and risk_score >= 41
+        trust_lock_recommended = risk_score >= HIGH_RISK_THRESHOLD
+        admin_case_created = payload.consent and risk_score >= CASE_CREATION_THRESHOLD
 
         category = infer_category(
             dangerous_action=dangerous_action,

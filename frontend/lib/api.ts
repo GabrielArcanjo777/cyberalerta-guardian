@@ -25,9 +25,11 @@ import {
   ConsentActionPayload,
   ConsentScope,
   ConsentStatusResponse,
+  IntakeAnalysisResponse,
   IntakePayload,
   RecoveryPayload,
-  RedactPreviewPayload,
+  RecoveryResponse,
+  RedactPreviewResponse,
   ProtectedResponseGeneratePayload,
   ProtectedResponseGenerateResponse,
   SimpleChannelStatusResponse,
@@ -45,17 +47,15 @@ import {
   EvolutionConnectionState,
 } from './types'
 import { apiFetch } from './platformFetch'
-import { createMockOCRPreview, createMockURLCheck, mockConnectorStatuses } from './connectorMockData'
-import {
-  createMockIntakeAnalyze,
-  createMockRedactPreview,
-  mockAnalyzeResult,
-  mockMLTextResult,
-  mockMLUrlResult,
-  mockRecoveryResult,
-} from './mockData'
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+// O cookie de sessão só volta para a API se ela estiver no mesmo host da página.
+// Quem abre o painel em 127.0.0.1 precisa da API em 127.0.0.1, não em localhost.
+function localApiUrl(){
+  const host = typeof window !== 'undefined' && window.location.hostname === '127.0.0.1' ? '127.0.0.1' : 'localhost'
+  return `http://${host}:8000`
+}
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || localApiUrl()
 
 const API = API_URL
 
@@ -168,92 +168,79 @@ export async function getN8nHealth(){
   return await res.json() as Record<string, unknown>
 }
 
-export async function analyzeMessage(payload: AnalyzePayload): Promise<AnalyzeResponse>{
+async function postJson<T>(path:string, payload:unknown): Promise<T>{
+  const res = await apiFetch(`${API}${path}`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+  })
+  if(!res.ok) throw new Error(`api-error ${path} ${res.status}`)
+  return await res.json() as T
+}
+
+export function analyzeMessage(payload:AnalyzePayload){
+  return postJson<AnalyzeResponse>('/analyze', payload)
+}
+
+export function postRecovery(payload:RecoveryPayload){
+  return postJson<RecoveryResponse>('/recovery', payload)
+}
+
+export function postRedactPreview(content:string){
+  return postJson<RedactPreviewResponse>('/intake/redact-preview', {content})
+}
+
+export function postIntakeAnalyze(payload:IntakePayload){
+  return postJson<IntakeAnalysisResponse>('/intake/analyze', payload)
+}
+
+export type ChannelHealth = {
+  id:'evolution' | 'n8n' | 'simulator'
+  name:string
+  state:'ready' | 'not_configured' | 'offline'
+  detail:string
+}
+
+type EvolutionHealth = {
+  api_url_configured:boolean
+  api_key_configured:boolean
+  instance_name_configured:boolean
+}
+
+async function readChannel<T>(
+  path:string,
+  id:ChannelHealth['id'],
+  name:string,
+  describe:(body:T)=>Pick<ChannelHealth, 'state' | 'detail'>,
+): Promise<ChannelHealth>{
   try{
-    const res = await apiFetch(`${API}/analyze`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
+    const res = await apiFetch(`${API}${path}`, {credentials: 'include'})
+    if(!res.ok) throw new Error('channel-health-error')
+    return {id, name, ...describe(await res.json() as T)}
   }catch{
-    return {...mockAnalyzeResult, __mock: true}
+    return {id, name, state: 'offline', detail: 'O backend não respondeu. Confirme se a API está no ar e consulte de novo.'}
   }
 }
 
-export async function postRecovery(payload: RecoveryPayload){
-  try{
-    const res = await apiFetch(`${API}/recovery`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...mockRecoveryResult, __mock: true}
-  }
-}
-
-export async function analyzeTextML(texto:string){
-  try{
-    const res = await apiFetch(`${API}/analisar`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({texto})})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...mockMLTextResult, __mock: true}
-  }
-}
-
-export async function analyzeURLML(url:string){
-  try{
-    const res = await apiFetch(`${API}/analisar-url`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({url})})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...mockMLUrlResult, url, __mock: true}
-  }
-}
-
-export async function postRedactPreview(payload: RedactPreviewPayload){
-  try{
-    const res = await apiFetch(`${API}/intake/redact-preview`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...createMockRedactPreview(payload.content), __mock: true}
-  }
-}
-
-export async function postIntakeAnalyze(payload: IntakePayload){
-  try{
-    const res = await apiFetch(`${API}/intake/analyze`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...createMockIntakeAnalyze(payload.content, payload.channel), __mock: true}
-  }
-}
-
-export async function getConnectorsStatus(){
-  try{
-    const res = await apiFetch(`${API}/connectors/status`)
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {connectors: mockConnectorStatuses, __mock: true}
-  }
-}
-
-export async function postURLCheck(url:string){
-  try{
-    const res = await apiFetch(`${API}/connectors/url-check`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({url})})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...createMockURLCheck(url), __mock: true}
-  }
+export function getChannelHealth(): Promise<ChannelHealth[]>{
+  return Promise.all([
+    readChannel<EvolutionHealth>('/webhook/evolution/health', 'evolution', 'WhatsApp (Evolution API)', body=>{
+      const configured = body.api_url_configured && body.api_key_configured && body.instance_name_configured
+      return configured
+        ? {state: 'ready', detail: 'Configurado. O pareamento fica em Conectar WhatsApp.'}
+        : {state: 'not_configured', detail: 'Faltam as variáveis EVOLUTION_* no backend. O passo a passo está em docs/LOCAL_SETUP.md.'}
+    }),
+    readChannel<{real_whatsapp_send_enabled:boolean}>('/integrations/n8n/health', 'n8n', 'n8n', body=>({
+      state: 'ready',
+      detail: body.real_whatsapp_send_enabled
+        ? 'Webhook no ar. Envio real autorizado.'
+        : 'Webhook no ar. Envio real desligado.',
+    })),
+    readChannel<{active_provider:string}>('/dual-bot/status', 'simulator', 'Fluxo pessoa protegida e contato', body=>({
+      state: 'ready',
+      detail: `No ar com o adaptador ${body.active_provider}.`,
+    })),
+  ])
 }
 
 function createMockProtectedResponse(payload: ProtectedResponseGeneratePayload): ProtectedResponseGenerateResponse {
@@ -914,13 +901,3 @@ export async function putTrustedContactSettings(
   return await res.json() as TrustedContactSettings
 }
 
-export async function postOCRPreview(source:string, content:string){
-  try{
-    const res = await apiFetch(`${API}/connectors/ocr-preview`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({source, content})})
-    if(!res.ok) throw new Error('api-error')
-    const data = await res.json()
-    return {...data, __mock: false}
-  }catch{
-    return {...createMockOCRPreview(content), __mock: true}
-  }
-}

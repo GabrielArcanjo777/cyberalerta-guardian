@@ -1,28 +1,27 @@
 import React from 'react'
 
+const levels:Record<string, {label:string; text:string; bar:string}> = {
+  critical: {label: 'Crítico', text: 'text-red-300', bar: 'bg-red-500'},
+  high: {label: 'Alto', text: 'text-amber-300', bar: 'bg-amber-500'},
+  medium: {label: 'Médio', text: 'text-yellow-200', bar: 'bg-yellow-400'},
+  low: {label: 'Baixo', text: 'text-emerald-300', bar: 'bg-emerald-500'},
+}
+
 export default function RiskScore({score,level}:{score:number,level:string}){
-  const normalized = Math.max(0, Math.min(Number(score) || 0, 100))
-  const tone = level === 'critical'
-    ? 'border-red-200 bg-red-50 text-red-700'
-    : level === 'high'
-      ? 'border-amber-200 bg-amber-50 text-amber-700'
-      : 'border-emerald-200 bg-emerald-50 text-emerald-700'
-  const bar = level === 'critical' ? 'bg-red-600' : level === 'high' ? 'bg-amber-500' : 'bg-emerald-500'
+  const value = Math.max(0, Math.min(Number(score) || 0, 100))
+  const {label, text, bar} = levels[level] ?? levels.medium
 
   return (
-    <div className={`rounded-lg border p-5 shadow-[0_12px_32px_rgba(15,23,42,0.06)] ${tone}`}>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Risk Score</div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-5xl font-black tracking-tight text-slate-950">{normalized}</span>
-            <span className="text-sm font-bold text-slate-500">/100</span>
-          </div>
-        </div>
-        <span className="rounded border border-current px-3 py-1 text-xs font-bold uppercase">{level}</span>
+    <div className="rounded-lg border border-white/15 bg-black/40 p-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="text-base font-semibold text-white">Risco</span>
+        <span className={`text-lg font-bold ${text}`}>{label}</span>
       </div>
-      <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/80">
-        <div className={`h-full rounded-full ${bar}`} style={{width: `${normalized}%`}} />
+      <p className="mt-2 text-white">
+        <span className="text-5xl font-black tracking-tight">{value}</span> de 100
+      </p>
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15">
+        <div className={`h-full rounded-full ${bar}`} style={{width: `${value}%`}} />
       </div>
     </div>
   )

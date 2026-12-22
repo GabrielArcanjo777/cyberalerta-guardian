@@ -24,8 +24,6 @@ const channelPolicies = [
   ['Canal simples / chatbot', 'Trecho encaminhado voluntariamente', 'Mock no MVP'],
   ['Texto manual (intake)', 'Colagem consciente com consentimento', 'Disponível'],
   ['WhatsApp real', 'Somente com opt-in explícito futuro', 'Não conectado'],
-  ['Verificação de URL', 'Link enviado manualmente', 'Mock/local'],
-  ['Print / OCR', 'Conteúdo voluntário com redaction', 'Simulado'],
   ['Notificações', 'Alertas ao responsável', 'Simuladas no MVP'],
 ]
 
@@ -33,7 +31,6 @@ export default function TrustCenterPage(){
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Privacidade e consentimento"
         title="Trust Center"
         description="Como o CyberAlerta Guardian protege por consentimento, minimização de dados e humano no loop — sem monitoramento automático de conversas."
         detail="Proteção assistida para famílias, cuidadores e instituições. Prevenção pré-dano, não vigilância. MVP com dados simulados e canais mock."
@@ -66,7 +63,6 @@ export default function TrustCenterPage(){
       />
 
       <EvidencePanel
-        eyebrow="Princípios"
         title="Checklist de privacidade"
         description="Cinco pilares que orientam o fluxo assistido em todas as telas do produto."
       >
@@ -75,7 +71,6 @@ export default function TrustCenterPage(){
 
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <DecisionPanel
-          eyebrow="Seção A"
           title="O que o Guardian faz"
           description="Capacidades defensivas quando há conteúdo compartilhado com consentimento."
         >
@@ -90,7 +85,6 @@ export default function TrustCenterPage(){
         </DecisionPanel>
 
         <EvidencePanel
-          eyebrow="Seção B"
           title="O que o Guardian não faz"
           description="Limites explícitos para evitar narrativa de espionagem ou coleta invasiva."
         >
@@ -107,7 +101,6 @@ export default function TrustCenterPage(){
 
       <CommandPanel>
         <SectionHeader
-          eyebrow="Seção C"
           title="Como protegemos por design"
           description="Fluxo assistido: voluntário → minimização → análise → responsável → ação humana → relatório controlado."
         />
@@ -116,7 +109,6 @@ export default function TrustCenterPage(){
 
       <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <ActionPanel
-          eyebrow="Seção D"
           title="MVP e limitações"
           description="Transparência para hackathon, pilotos e avaliação institucional."
         >
@@ -137,7 +129,6 @@ export default function TrustCenterPage(){
         </ActionPanel>
 
         <CommandPanel
-          eyebrow="Privacidade por canal"
           title="Matriz de consentimento e integrações futuras"
           description="Cada canal tem escopo, permissão e status. Integrações reais exigiriam opt-in, termos e configuração."
         >
@@ -157,7 +148,6 @@ export default function TrustCenterPage(){
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <EvidencePanel
-          eyebrow="Redaction e dados sensíveis"
           title="Minimização na prática"
           description="Quando aplicável, mascaramos CPF, telefone, e-mail e chaves antes da análise."
         >
@@ -172,7 +162,6 @@ export default function TrustCenterPage(){
         </EvidencePanel>
 
         <ActionPanel
-          eyebrow="Humano no loop"
           title="Prevenção pré-dano"
           description="O sistema recomenda pausa e verificação; decisões críticas ficam com pessoas de confiança."
         >

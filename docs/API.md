@@ -23,7 +23,7 @@ TRUSTED_CONTACT=                 # único número que o bot pode contatar
 | `GET` | `/api/channels/evolution/status` | Estado da conexão (open/connecting/close). Aceita `?auto_reconnect=true`. | Sessão sensível |
 | `GET` | `/api/channels/evolution/qr` | QR code (base64) para parear o número. | Sessão sensível |
 | `POST` | `/api/channels/evolution/reconnect` | Força reconexão se a sessão cair. | Sessão sensível |
-| `POST` | `/webhook/evolution` | Recebe mensagens inbound, normaliza e analisa; só pode alertar o contato de confiança após os gates. | `EVOLUTION_WEBHOOK_SECRET` (opcional em dev, obrigatório em produção) |
+| `POST` | `/webhook/evolution` | Recebe mensagens inbound, normaliza e analisa; sem consentimento ativo a mensagem é descartada (`ignored: true`); só pode alertar o contato de confiança após os gates. | `EVOLUTION_WEBHOOK_SECRET` (opcional em dev, obrigatório em produção) |
 
 Fluxo de pareamento: abra `http://localhost:3000/whatsapp-setup` (requer login), escaneie o QR com o WhatsApp (**Aparelhos conectados > Conectar aparelho**) e envie uma mensagem suspeita para o número pareado.
 
@@ -48,6 +48,8 @@ Fluxo de pareamento: abra `http://localhost:3000/whatsapp-setup` (requer login),
 | `GET` | `/admin/audit-logs` | Lista auditoria de autenticação. | Admin com MFA | Implementado. |
 | `GET` | `/examples` | Cenários de golpe de exemplo. | Público local | Implementado. |
 | `POST` | `/analyze` | Analisa mensagem suspeita e retorna risco, decisão, Trust Lock e relatório parcial. | Local; API key opcional | Implementado. |
+| `POST` | `/intake/redact-preview` | Esconde CPF, telefone, e-mail, cartão e números de um trecho. | Público local; rate limit | Implementado, não grava nada. |
+| `POST` | `/intake/analyze` | Analisa um trecho colado, com consentimento obrigatório. | Público local; rate limit | Implementado, não grava nada. |
 | `POST` | `/recovery` | Gera checklist de recuperação. | Local; API key opcional | Implementado. |
 | `POST` | `/report` | Gera relatório estruturado. | Local; API key opcional | Implementado. |
 | `GET` | `/simple-channel/status` | Status do canal simples. | Público local | Demo. |

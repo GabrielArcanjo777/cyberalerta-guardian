@@ -79,11 +79,11 @@ from app.evolution_demo import (
     EvolutionDemoWebhookResponse,
 )
 from app.channel_adapters import EvolutionDemoPayloadError
+from app.channel_adapters.channel_ingress_service import SIMULATED_PROVIDERS
 from app.schemas.analysis import AnalysisRequest, AnalysisResponse
 from app.schemas.recovery import RecoveryRequest, RecoveryResponse
 from app.schemas.report import ReportRequest, ReportResponse
 from app.services.examples import get_example_scenarios
-from app.services.safety_policy import SafetyPolicyService
 from app.event_model import EventModelService
 from app.core.config import config
 from app.core.logging import get_logger, structured_log
@@ -94,6 +94,7 @@ from app.core.security import check_rate_limit, require_api_key, validate_messag
 from app.auth import create_auth_router, require_sensitive_access
 from app.devices import create_devices_router
 from app.notifications import create_notifications_router
+from app.intake import create_intake_router
 from app.integrations.n8n import N8nIntegrationService, create_n8n_router
 from app.integrations.evolution import create_evolution_router
 
@@ -118,9 +119,9 @@ assisted_proof_trust_service = AssistedProofTrustService()
 # channel writes to one persisted store and the Guardian Console sees all cases.
 event_model = EventModelService.from_config()
 mock_whatsapp_service = MockWhatsAppSimulatorService(event_model=event_model)
-evolution_demo_service = EvolutionDemoService(event_model=event_model)
 dual_bot_service = DualBotFlowService(event_model=event_model)
-consent_service = ConsentService(dual_bot_service.event_model.event_bus)
+consent_service = ConsentService(event_model.event_bus)
+evolution_demo_service = EvolutionDemoService(event_model=event_model, consent_service=consent_service)
 guardian_console_real_flow_service = GuardianConsoleRealFlowService(dual_bot_service, consent_service)
 n8n_integration_service = N8nIntegrationService(orchestrator=orchestrator)
 
@@ -171,6 +172,7 @@ _apply_runtime_safety(
 app.include_router(create_auth_router())
 app.include_router(create_devices_router())
 app.include_router(create_notifications_router())
+app.include_router(create_intake_router(orchestrator))
 app.include_router(create_n8n_router(n8n_integration_service))
 app.include_router(create_evolution_router(), prefix="/api/channels/evolution")
 
@@ -235,20 +237,16 @@ def examples():
 def analyze(request: Request, payload: AnalysisRequest):
     check_rate_limit(request, bucket="analyze")
     _validate_analysis_payload(payload)
-    SafetyPolicyService().check_text(payload.message)
     return orchestrator.run_analysis(payload)
 
 @app.post("/recovery", response_model=RecoveryResponse)
 def recovery(request: Request, payload: RecoveryRequest):
     check_rate_limit(request, bucket="recovery")
-    SafetyPolicyService().check_text(" ")
     return orchestrator.run_recovery(payload)
 
 @app.post("/report", response_model=ReportResponse)
 def report(request: Request, payload: ReportRequest):
     check_rate_limit(request, bucket="report")
-    if payload.analysis is not None:
-        SafetyPolicyService().check_text(payload.analysis.user_message)
     return orchestrator.generate_report(payload)
 
 
@@ -291,7 +289,14 @@ def dual_bot_status():
 @app.post("/dual-bot/provider/protected-message", response_model=DualBotFlowResponse)
 async def dual_bot_provider_protected_message(request: Request, api_key: None = Depends(require_api_key)):
     payload = await _json_payload_from_request(request)
-    return dual_bot_service.receive_provider_message(payload=payload)
+    if dual_bot_service.adapter.provider in SIMULATED_PROVIDERS:
+        return dual_bot_service.receive_provider_message(payload=payload)
+    consent = consent_service.active_record()
+    if consent is None:
+        raise HTTPException(status_code=409, detail="Sem consentimento ativo: mensagem descartada.")
+    return dual_bot_service.receive_provider_message(
+        payload=payload, protected_person_alias=consent.protected_person_alias
+    )
 
 
 @app.get("/dual-bot/cases/{case_id}/context", response_model=DualBotCaseContextResponse)

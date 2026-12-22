@@ -80,6 +80,10 @@ def _safe_signal_text(signals: list[str]) -> str:
         "emotional_pressure": "pressao emocional",
         "password_or_code": "codigo ou token",
         "code_token": "codigo ou token",
+        "government_benefit_threat": "ameaca com INSS ou beneficio",
+        "fake_legal_threat": "ameaca judicial",
+        "fake_bank": "falso banco",
+        "prize_lure": "promessa de premio",
     }
     return ", ".join(labels.get(signal, signal.replace("_", " ")) for signal in signals) if signals else "sem sinais fortes"
 
