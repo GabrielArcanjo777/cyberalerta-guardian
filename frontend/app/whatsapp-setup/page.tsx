@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import React, {useCallback, useEffect, useRef, useState} from 'react'
 import Button from '@/components/Button'
+import ConsentSection from '@/components/ConsentSection'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import {getEvolutionStatus, getEvolutionQr, postEvolutionReconnect, getTrustedContactSettings, putTrustedContactSettings, type TrustedContactSettings} from '@/lib/api'
 import {EvolutionConnectionState} from '@/lib/types'
@@ -372,6 +373,7 @@ export default function WhatsAppSetupPage(){
           </Button>
         </div>
 
+        <ConsentSection />
         <TrustedContactSection />
 
         <p style={{marginTop:24, fontSize:13, color: MUTED, borderTop:'1px dashed rgba(255,255,255,0.16)', paddingTop:16}}>

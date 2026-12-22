@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
+import pytest
 from app.channel_adapters import ChannelProvider, DeliveryStatus, OutboundMessage, OutboundMessageKind
 from app.channel_adapters.evolution_demo_adapter import (
     EvolutionDemoAdapter,
@@ -14,6 +15,8 @@ from app.channel_adapters.evolution_demo_adapter import (
 )
 from app.event_model import BotEventType, EventModelService
 from app.evolution_demo import EvolutionDemoService
+
+pytestmark = pytest.mark.usefixtures("consentimento_ativo")
 
 SENDER = "5511999990001"
 TRUSTED = "5511888882222"
