@@ -37,7 +37,7 @@ def parar(mensagem: str) -> None:
 
 
 def rodar(comando: list[str], pasta: Path) -> None:
-    if subprocess.run(comando, cwd=pasta).returncode != 0:
+    if subprocess.run(comando, cwd=pasta, check=False).returncode != 0:
         parar(f"Não deu certo: {' '.join(map(str, comando))}\nVeja o erro acima e rode de novo.")
 
 
@@ -80,7 +80,7 @@ def desligar(processo: subprocess.Popen) -> None:
     if processo.poll() is not None:
         return
     if WINDOWS:
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(processo.pid)], capture_output=True)
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(processo.pid)], capture_output=True, check=False)
     else:
         os.killpg(processo.pid, signal.SIGTERM)
     processo.wait(timeout=15)
@@ -119,7 +119,8 @@ def main() -> int:
     if args.admin:
         subprocess.run([str(PYTHON), str(RAIZ / "scripts" / "create_admin.py")], cwd=BACKEND, env=ambiente, check=False)
 
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    for sinal in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sinal, signal.default_int_handler)
     processos: list[subprocess.Popen] = []
     try:
         api = ligar([str(PYTHON), "-m", "uvicorn", "main:app", "--port", "8000", "--log-level", "warning"], BACKEND, ambiente)
