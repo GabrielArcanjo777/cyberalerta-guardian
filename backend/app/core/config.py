@@ -65,6 +65,10 @@ class AppConfig:
         self.rate_limit_enabled = _env_bool("RATE_LIMIT_ENABLED", False)
         self.rate_limit_per_minute = max(1, _env_int("RATE_LIMIT_PER_MINUTE", 60))
         self.evolution_webhook_secret = os.getenv("EVOLUTION_WEBHOOK_SECRET", "")
+        # Endereço desta API visto de dentro do contêiner da Evolution.
+        self.evolution_webhook_url = os.getenv(
+            "EVOLUTION_WEBHOOK_URL", "http://host.docker.internal:8000/webhook/evolution"
+        ).strip()
         if self.is_production and not self.rate_limit_enabled:
             raise RuntimeError(
                 "RATE_LIMIT_ENABLED must be true in production. "

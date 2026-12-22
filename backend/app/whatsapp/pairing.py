@@ -1,149 +1,113 @@
-"""Pareamento por QR code na Evolution API: estado da sessão, QR e reconexão."""
-
+"""Pareamento por QR code na Evolution API 2.3: cria a instância, liga o webhook e busca o QR."""
 from __future__ import annotations
 
-from typing import Any, Mapping, Protocol, Tuple
+from collections.abc import Mapping
+from typing import Any
 
+import httpx
 from pydantic import BaseModel
 
+from app.core.config import config as app_config
 from app.core.logging import get_logger
 from app.whatsapp.channel import WhatsAppConfig
 
-logger = get_logger("evolution_instance")
+logger = get_logger("pairing")
 
-_DEFAULT_TIMEOUT = 10.0
+TIMEOUT_SECONDS = 15
 
 
-class EvolutionConnectionState(BaseModel):
-    """Normalized view of the Evolution instance status for the setup UI."""
-
-    provider: str = "evolution"
-    official: bool = False
-    configured: bool
-    instance: str | None = None
+class Connection(BaseModel):
+    configured: bool = True
     state: str  # not_configured | unreachable | close | connecting | open
-    connected: bool
     qr_base64: str | None = None
-    pairing_code: str | None = None
-    detail: str | None = None
-    limitation_notice: str = (
-        "Canal não-oficial (WhatsApp Web/Baileys). Risco de bloqueio do número e de "
-        "queda de sessão exigindo novo pareamento. Uso de portfólio/demo, não produção."
-    )
+
+    @property
+    def is_open(self) -> bool:
+        return self.state == "open"
 
 
-class EvolutionInstanceTransport(Protocol):
-    def request(
-        self, *, method: str, url: str, api_key: str, timeout: float
-    ) -> Tuple[int, Mapping[str, Any]]: ...
+class Pairing:
+    def __init__(self, config: WhatsAppConfig | None = None, transport: httpx.BaseTransport | None = None) -> None:
+        self._config = config or WhatsAppConfig.from_env()
+        self._transport = transport
+        self._webhook_ready = False
 
+    def state(self) -> Connection:
+        if not self._config.configured:
+            return Connection(configured=False, state="not_configured")
+        response = self._call("GET", "/instance/connectionState/{name}")
+        if response is None:
+            return Connection(state="unreachable")
+        if response.status_code == 404:  # ainda não existe: nasce quando pedirem o QR
+            return Connection(state="close")
+        if response.is_error:
+            return Connection(state="unreachable")
+        instance = _json(response).get("instance") or {}
+        return Connection(state=str(instance.get("state") or "close").lower())
 
-class HttpxInstanceTransport:
-    """Default transport using httpx. Kept behind a Protocol so tests inject a fake."""
+    def qr(self) -> Connection:
+        current = self.state()
+        if current.state in ("not_configured", "unreachable"):
+            return current
+        self._prepare()
+        if current.is_open:
+            return current
+        response = self._call("GET", "/instance/connect/{name}")
+        if response is None or response.is_error:
+            return Connection(state="unreachable")
+        return Connection(state="connecting", qr_base64=_json(response).get("base64"))
 
-    def request(
-        self, *, method: str, url: str, api_key: str, timeout: float
-    ) -> Tuple[int, Mapping[str, Any]]:
-        import httpx
+    def reconnect(self) -> Connection:
+        if not self._config.configured:
+            return self.state()
+        self._webhook_ready = False
+        self._call("POST", "/instance/restart/{name}")
+        return self.qr()
 
-        response = httpx.request(method, url, headers={"apikey": api_key}, timeout=timeout)
-        try:
-            data = response.json()
-        except Exception:
-            data = {}
-        return response.status_code, data if isinstance(data, Mapping) else {"raw": data}
-
-
-def _parse_state(data: Mapping[str, Any]) -> str:
-    instance = data.get("instance")
-    if isinstance(instance, Mapping) and instance.get("state"):
-        return str(instance["state"]).strip().lower()
-    if data.get("state"):
-        return str(data["state"]).strip().lower()
-    return "unknown"
-
-
-class EvolutionInstanceClient:
-    def __init__(
-        self,
-        config: WhatsAppConfig | None = None,
-        *,
-        transport: EvolutionInstanceTransport | None = None,
-        timeout: float = _DEFAULT_TIMEOUT,
-    ) -> None:
-        self._cfg = config or WhatsAppConfig.from_env()
-        self._transport = transport or HttpxInstanceTransport()
-        self._timeout = timeout
-
-    def _url(self, path: str) -> str:
-        return f"{str(self._cfg.api_url).rstrip('/')}{path}"
-
-    def _not_configured(self) -> EvolutionConnectionState:
-        return EvolutionConnectionState(
-            configured=False,
-            instance=self._cfg.instance_name,
-            state="not_configured",
-            connected=False,
-            detail="Configure EVOLUTION_API_URL, EVOLUTION_API_KEY e EVOLUTION_INSTANCE_NAME no .env.",
-        )
-
-    def _call(self, method: str, path: str) -> Tuple[int, Mapping[str, Any]] | None:
-        try:
-            return self._transport.request(
-                method=method,
-                url=self._url(path),
-                api_key=str(self._cfg.api_key),
-                timeout=self._timeout,
+    def _prepare(self) -> None:
+        """Garante que a instância existe e entrega as mensagens no nosso webhook."""
+        if self._webhook_ready:
+            return
+        webhook = {
+            "enabled": True,
+            "url": app_config.evolution_webhook_url,
+            "byEvents": False,
+            "base64": False,
+            "events": ["MESSAGES_UPSERT"],
+        }
+        if app_config.evolution_webhook_secret:
+            webhook["headers"] = {"X-Evolution-Webhook-Secret": app_config.evolution_webhook_secret}
+        response = self._call("POST", "/webhook/set/{name}", {"webhook": webhook})
+        if response is not None and response.status_code == 404:
+            response = self._call(
+                "POST",
+                "/instance/create",
+                {
+                    "instanceName": self._config.instance_name,
+                    "integration": "WHATSAPP-BAILEYS",
+                    "qrcode": True,
+                    "webhook": webhook,
+                },
             )
-        except Exception as exc:  # connection refused, timeout, DNS, etc.
-            logger.warning("Evolution instance request failed: %s", exc.__class__.__name__)
+        self._webhook_ready = response is not None and response.is_success
+
+    def _call(self, method: str, path: str, body: Mapping[str, Any] | None = None) -> httpx.Response | None:
+        try:
+            with httpx.Client(
+                base_url=str(self._config.api_url).rstrip("/"),
+                headers={"apikey": str(self._config.api_key)},
+                timeout=TIMEOUT_SECONDS,
+                transport=self._transport,
+            ) as client:
+                return client.request(method, path.format(name=self._config.instance_name), json=body)
+        except httpx.HTTPError as exc:
+            logger.warning("Evolution API não respondeu: %s", exc.__class__.__name__)
             return None
 
-    def connection_state(self) -> EvolutionConnectionState:
-        if not self._cfg.configured:
-            return self._not_configured()
-        result = self._call("GET", f"/instance/connectionState/{self._cfg.instance_name}")
-        if result is None:
-            return EvolutionConnectionState(
-                configured=True,
-                instance=self._cfg.instance_name,
-                state="unreachable",
-                connected=False,
-                detail="Evolution API não respondeu. Confirme se o serviço está no ar (Docker).",
-            )
-        _, data = result
-        state = _parse_state(data)
-        return EvolutionConnectionState(
-            configured=True,
-            instance=self._cfg.instance_name,
-            state=state,
-            connected=state == "open",
-        )
 
-    def get_qr(self) -> EvolutionConnectionState:
-        base = self.connection_state()
-        if not base.configured or base.connected or base.state == "unreachable":
-            return base
-        result = self._call("GET", f"/instance/connect/{self._cfg.instance_name}")
-        if result is None:
-            return base.model_copy(update={"state": "unreachable"})
-        _, data = result
-        qrcode = data.get("qrcode") if isinstance(data.get("qrcode"), Mapping) else {}
-        qr_base64 = data.get("base64") or (qrcode or {}).get("base64")
-        pairing_code = data.get("pairingCode") or (qrcode or {}).get("pairingCode") or data.get("code")
-        return EvolutionConnectionState(
-            configured=True,
-            instance=self._cfg.instance_name,
-            state="connecting",
-            connected=False,
-            qr_base64=qr_base64,
-            pairing_code=pairing_code,
-            detail="Abra o WhatsApp > Aparelhos conectados > Conectar aparelho e escaneie o QR.",
-        )
-
-    def reconnect(self) -> EvolutionConnectionState:
-        """Force a reconnect (restart), then return the fresh QR/status."""
-        if not self._cfg.configured:
-            return self._not_configured()
-        self._call("POST", f"/instance/restart/{self._cfg.instance_name}")
-        return self.get_qr()
+def _json(response: httpx.Response) -> dict[str, Any]:
+    try:
+        data = response.json()
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}

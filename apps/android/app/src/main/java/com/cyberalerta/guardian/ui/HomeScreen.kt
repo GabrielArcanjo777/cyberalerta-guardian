@@ -26,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,7 +91,7 @@ fun HomeScreen(
     Section("Vigiar o WhatsApp") {
         Text(
             if (watching) {
-                "Ligado. O Guardian lê as mensagens que chegam no WhatsApp e avisa quando vê sinais de golpe."
+                "Ativo. O Guardian lê as mensagens que chegam no WhatsApp e avisa quando vê sinais de golpe."
             } else {
                 "O Guardian pode ler as notificações do WhatsApp e avisar você na hora. Nada sai do celular: " +
                     "o app não tem acesso à internet."
@@ -100,7 +99,7 @@ fun HomeScreen(
             style = MaterialTheme.typography.bodyMedium,
         )
         if (!watching) {
-            SecondaryButton("Ligar", onWatch, Modifier.padding(top = 12.dp))
+            SecondaryButton("Ativar", onWatch, Modifier.padding(top = 12.dp))
         }
         if (showBlockedHelp) {
             Text(
@@ -128,7 +127,7 @@ fun HomeScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                TextButton(onEditContact) { Text("Trocar") }
+                LinkButton("Trocar", onEditContact)
             }
         }
     }
@@ -137,7 +136,7 @@ fun HomeScreen(
         HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
         Section("Mensagens suspeitas") {
             warnings.forEach { WarningRow(it) { onOpenWarning(it) } }
-            TextButton(onClearWarnings, Modifier.padding(top = 4.dp)) { Text("Apagar todas") }
+            LinkButton("Apagar todas", onClearWarnings)
         }
     }
     Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))

@@ -21,12 +21,12 @@ from app.core.security import check_rate_limit, validate_message_text
 from app.rules import analyze
 from app.storage import storage
 from app.whatsapp.channel import InvalidPayload
-from app.whatsapp.pairing import EvolutionConnectionState, EvolutionInstanceClient
+from app.whatsapp.pairing import Connection, Pairing
 from app.whatsapp.service import GuardianService, WebhookResult
 
 logger = get_logger("api")
 guardian = GuardianService()
-pairing = EvolutionInstanceClient()
+pairing = Pairing()
 _TEST_CASES = json.loads((Path(__file__).parent / "cases" / "casos_teste.json").read_text(encoding="utf-8"))
 
 public = APIRouter()
@@ -48,6 +48,7 @@ class AnalyzeResponse(BaseModel):
     score: int
     level: str
     signals: list[AnalyzedSignal]
+    marks: list[tuple[int, int]]
     steps: list[str]
     if_already_happened: list[str]
 
@@ -60,6 +61,7 @@ def analyze_message(request: Request, payload: AnalyzeRequest):
         score=result.score,
         level=result.level,
         signals=[AnalyzedSignal(id=rule.id, label=rule.label, weight=rule.weight) for rule in result.rules],
+        marks=result.marks,
         steps=result.steps,
         if_already_happened=result.if_already_happened,
     )
@@ -112,17 +114,17 @@ def revoke_consent():
 
 
 # --- WhatsApp ---
-@private.get("/whatsapp/status", response_model=EvolutionConnectionState)
+@private.get("/whatsapp/status", response_model=Connection)
 def whatsapp_status():
-    return pairing.connection_state()
+    return pairing.state()
 
 
-@private.get("/whatsapp/qr", response_model=EvolutionConnectionState)
+@private.get("/whatsapp/qr", response_model=Connection)
 def whatsapp_qr():
-    return pairing.get_qr()
+    return pairing.qr()
 
 
-@private.post("/whatsapp/reconnect", response_model=EvolutionConnectionState)
+@private.post("/whatsapp/reconnect", response_model=Connection)
 def whatsapp_reconnect():
     return pairing.reconnect()
 

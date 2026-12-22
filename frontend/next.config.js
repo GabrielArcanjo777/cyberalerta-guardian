@@ -1,28 +1,18 @@
-/** @type {import('next').NextConfig} */
-// BUILD_TARGET=tauri produces a static export bundled into the Windows
-// shell (Sprint 4) — the hosted web deployment keeps the normal SSR build.
-// Frontend has no middleware/API routes and every data fetch already goes
-// through lib/api.ts against NEXT_PUBLIC_API_URL with credentials:'include',
-// so static export needs no auth/routing rework.
-const isTauriBuild = process.env.BUILD_TARGET === 'tauri'
+// Telas antigas que viraram uma só.
+const NO_PAINEL = [
+  'admin', 'assisted-demo', 'before-pix', 'chatbot-demo', 'dashboard', 'family-console', 'global',
+  'help-network', 'intake', 'integrations', 'ml-lab', 'pilot', 'recovery', 'simulator', 'trust-center',
+]
 
-const nextConfig = {
+/** @type {import('next').NextConfig} */
+module.exports = {
   reactStrictMode: true,
   devIndicators: false,
-  // Next 16 bloqueia recursos de dev (/_next/*) pedidos de outra origem.
-  // O Playwright abre o painel em 127.0.0.1; sem isso a página não hidrata
-  // e todo teste e2e que depende de JS no cliente falha.
+  // Sem isto o Next 16 bloqueia /_next/* quando o painel é aberto em 127.0.0.1.
   allowedDevOrigins: ['127.0.0.1'],
-  ...(isTauriBuild
-    ? {
-        output: 'export',
-        images: { unoptimized: true },
-      }
-    : {
-        // /ml-lab saiu: anunciava um modelo que não existe. A análise real é /before-pix.
-        redirects: async () => [
-          { source: '/ml-lab', destination: '/before-pix', permanent: true },
-        ],
-      }),
+  redirects: async () => [
+    { source: '/', destination: '/painel', permanent: false },
+    { source: '/whatsapp-setup', destination: '/whatsapp', permanent: true },
+    ...NO_PAINEL.map((tela) => ({ source: `/${tela}`, destination: '/painel', permanent: true })),
+  ],
 }
-module.exports = nextConfig

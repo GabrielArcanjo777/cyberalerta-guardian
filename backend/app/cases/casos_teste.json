@@ -1,9 +1,9 @@
 [
-  {"pessoa": "Dona Lúcia", "contato": "Gabriel, neto", "mensagem": "Vó, troquei de número, salva esse. Preciso fazer um Pix urgente e o app do banco travou. Não liga agora que estou em reunião.", "decisao": "confirmed_scam"},
-  {"pessoa": "Seu Antônio", "contato": "Marta, filha", "mensagem": "Banco XYZ: seu cartão foi clonado. Envie agora o código que chegou por SMS para cancelar a compra de R$ 2.450."},
-  {"pessoa": "Dona Neide", "contato": "Paulo, sobrinho", "mensagem": "INSS: seu benefício foi suspenso. Faça a prova de vida hoje no link http://prova-de-vida.exemplo e confirme sua senha.", "decisao": "confirmed_scam"},
-  {"pessoa": "Dona Lúcia", "contato": "Gabriel, neto", "mensagem": "Parabéns! Você ganhou um prêmio de R$ 5.000. Resgate aqui: bit.ly/premio-exemplo"},
-  {"pessoa": "Seu Osvaldo", "contato": "Renata, filha", "mensagem": "Oficial de justiça: há um processo judicial em seu nome. Pague a guia agora para evitar o bloqueio dos bens."},
-  {"pessoa": "Dona Neide", "contato": "Paulo, sobrinho", "mensagem": "Tia, estou desesperado, me ajuda com um Pix de 400? Não conta pra minha mãe."},
-  {"pessoa": "Seu Antônio", "contato": "Marta, filha", "mensagem": "Pai, o boleto do condomínio vence hoje, paga aí que é urgente? Beijo, Marta.", "decisao": "false_alarm"}
+  {"pessoa": "Dona Lúcia", "contato": "Gabriel", "mensagem": "Vó, troquei de número, salva esse. Preciso fazer um Pix urgente e o app do banco travou. Não liga agora que estou em reunião.", "decisao": "confirmed_scam"},
+  {"pessoa": "Seu Antônio", "contato": "Marta", "mensagem": "Banco XYZ: seu cartão foi clonado. Envie agora o código que chegou por SMS para cancelar a compra de R$ 2.450."},
+  {"pessoa": "Dona Neide", "contato": "Paulo", "mensagem": "INSS: seu benefício foi suspenso. Faça a prova de vida hoje no link http://prova-de-vida.exemplo e confirme sua senha.", "decisao": "confirmed_scam"},
+  {"pessoa": "Dona Lúcia", "contato": "Gabriel", "mensagem": "Parabéns! Você ganhou um prêmio de R$ 5.000. Resgate aqui: bit.ly/premio-exemplo"},
+  {"pessoa": "Seu Osvaldo", "contato": "Renata", "mensagem": "Oficial de justiça: há um processo judicial em seu nome. Pague a guia agora para evitar o bloqueio dos bens."},
+  {"pessoa": "Dona Neide", "contato": "Paulo", "mensagem": "Tia, estou desesperado, me ajuda com um Pix de 400? Não conta pra minha mãe."},
+  {"pessoa": "Seu Antônio", "contato": "Marta", "mensagem": "Pai, o boleto do condomínio vence hoje, paga aí que é urgente? Beijo, Marta.", "decisao": "false_alarm"}
 ]

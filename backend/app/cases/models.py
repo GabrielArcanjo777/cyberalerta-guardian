@@ -46,6 +46,7 @@ class Case(BaseModel):
     guardian_alias: str
     # None quando STORE_FULL_MESSAGE=false: o caso existe, o texto não é guardado.
     message: str | None
+    marks: list[tuple[int, int]] = Field(default_factory=list)
     score: int
     level: str
     signals: list[Signal]

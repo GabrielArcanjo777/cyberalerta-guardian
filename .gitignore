@@ -20,7 +20,6 @@ __pycache__/
 !.env.example
 !.env.*.example
 frontend/.env.local
-.n8n_cookie.txt
 
 # Secret material — never commit
 *.pem
@@ -33,12 +32,10 @@ backups/
 logs/
 
 # Runtime data (containers) — bind mounts if used; keep out of Git.
-# NÃO ignorar backend/data inteiro: backend/data/scam_dataset_v1.jsonl é versionado.
 runtime-data/
 data/postgres/
 data/redis/
 data/evolution/
-data/n8n/
 
 # Local scratch / debug scripts — never commit
 backend/debug_*.py
@@ -67,23 +64,15 @@ coverage/
 pre_codex_*.patch
 pre_codex_*.txt
 
-# Android Companion (apps/android-companion) — local/generated, never commit
-apps/android-companion/**/build/
-apps/android-companion/.gradle/
-apps/android-companion/local.properties
-apps/android-companion/**/google-services.json
+# Android
+apps/android/**/build/
+apps/android/.gradle/
+apps/android/.kotlin/
+apps/android/local.properties
 *.jks
 *.keystore
 *.apk
 *.aab
-
-# Windows Shell (apps/windows-shell) — local/generated, never commit
-frontend/out/
-apps/windows-shell/src-tauri/target/
-apps/windows-shell/src-tauri/gen/
-*.pfx
-*.p12
-*.msix
 
 # Session handoff notes (local only — may contain test credentials/paths)
 HANDOFF_STATUS.md

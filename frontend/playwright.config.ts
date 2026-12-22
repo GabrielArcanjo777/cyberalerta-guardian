@@ -1,47 +1,32 @@
-import {defineConfig, devices} from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test'
 
 const CI = !!process.env.CI
-const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:3000'
-const API_URL = process.env.PLAYWRIGHT_API_URL ?? 'http://127.0.0.1:8000'
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 30_000,
-  expect: {timeout: 5_000},
-  fullyParallel: true,
   forbidOnly: CI,
-  retries: CI ? 2 : 0,
-  workers: CI ? 2 : undefined,
-  reporter: CI
-    ? [['github'], ['html', {open: 'never'}]]
-    : [['list'], ['html', {open: 'never'}]],
+  retries: CI ? 1 : 0,
+  // Os testes usam a mesma API de verdade, com o mesmo banco: um por vez.
+  workers: 1,
+  reporter: CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: BASE_URL,
+    baseURL: 'http://127.0.0.1:3000',
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    launchOptions: { executablePath: process.env.CHROME_BIN },
   },
   projects: [
-    {
-      name: 'chromium',
-      use: {...devices['Desktop Chrome']},
-    },
+    { name: 'computador', use: devices['Desktop Chrome'] },
+    { name: 'celular', use: devices['Pixel 7'] },
   ],
   webServer: [
     {
-      // `python -m uvicorn` funciona em Windows e Linux; o caminho antigo
-      // (./venv/Scripts/python) só existia no Windows e quebrava no CI.
       command: 'python -m uvicorn main:app --host 127.0.0.1 --port 8000',
       cwd: '../backend',
-      url: `${API_URL}/health`,
+      env: { CYBERALERTA_DISABLE_DOTENV: '1', STORAGE_BACKEND: 'memory', DRY_RUN: 'true', STORE_FULL_MESSAGE: 'true' },
+      url: 'http://127.0.0.1:8000/health',
       reuseExistingServer: !CI,
-      timeout: 60_000,
     },
-    {
-      command: 'npm run dev -- -p 3000',
-      url: BASE_URL,
-      reuseExistingServer: !CI,
-      timeout: 120_000,
-    },
+    { command: 'npm run dev -- -p 3000', url: 'http://127.0.0.1:3000/login', reuseExistingServer: !CI, timeout: 120_000 },
+    { command: 'python -m http.server 8090 --bind 127.0.0.1 --directory ../docs', url: 'http://127.0.0.1:8090', reuseExistingServer: !CI },
   ],
 })

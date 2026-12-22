@@ -116,9 +116,44 @@ Registro curto do que foi decidido e por quê. Ordem cronológica. Não reescrev
 
 ---
 
+## ADR-013 — O app Android funciona sozinho
+
+**Decisão:** o app passa a ler as notificações do WhatsApp e analisar no próprio aparelho, sem permissão de internet. Saem o Firebase, o pareamento e o backend de dispositivos.
+
+**Por quê:** o app só recebia push. Dependia de projeto no Firebase, servidor no ar e de um IP fixo no código, então nunca funcionou fora do emulador.
+
+**Consequência:** ele vê o que está na notificação e nada além disso. O app não envia mensagem: abre o WhatsApp com o texto pronto.
+
+---
+
+## ADR-014 — Um arquivo de regras para três linguagens
+
+**Decisão:** sinais, pesos, limites e conselhos ficam em `regras.json`. Python, Kotlin e JavaScript só fazem a conta. `conferencia.jsonl` guarda 311 mensagens com os pontos esperados, e cada linguagem tem um teste que passa por todas.
+
+**Por quê:** a mesma mensagem não pode ser golpe no celular e normal no site.
+
+---
+
+## ADR-015 — Sai o que não decidia nada
+
+**Decisão:** saem o pipeline com LLM, a Policy Engine, os agentes controlados, a inteligência de padrões, o n8n, a casca Windows, 14 telas e o modelo de eventos. Substitui a ADR-002 na parte da LLM.
+
+**Por quê:** a LLM rodava desligada e em sombra. As telas mostravam conteúdo fixo. Era muito código para ler e manter que não mudava o que acontecia com uma mensagem.
+
+**Consequência:** o caso passou a ser um registro só. Casos de instalações antigas não aparecem no painel novo, e a autorização precisa ser dada de novo. O código antigo continua no git, em `git show 520747e`.
+
+---
+
+## ADR-016 — O site é a ferramenta
+
+**Decisão:** a página pública analisa a mensagem no navegador. A home do Next, que repetia a apresentação, saiu.
+
+**Por quê:** quem chega pelo link quer testar, não ler sobre. E assim funciona em qualquer celular sem instalar nada.
+
+---
+
 ## Em aberto
 
-- Migrar de Evolution API (não oficial) para WhatsApp Cloud API (Meta).
-- Persistência: SQLite → Postgres com migrações.
-- Rate limit e idempotência: memória → Redis.
-- Observabilidade: logging estruturado + tracing.
+- Trocar a Evolution API pela API oficial do WhatsApp.
+- Testar as regras com golpes reais, com autorização de quem recebeu.
+- Assinar o APK e publicar uma versão.
