@@ -12,7 +12,16 @@ Guia completo de instalação e execução. Para o caminho mais rápido (só rod
 
 No Windows, se `python` não estiver no PATH, use `py` ou crie/ative uma venv explicitamente.
 
-## Setup rápido (dois terminais)
+## Um comando
+
+```bash
+python iniciar.py            # instala o que falta, liga a API e o painel
+python iniciar.py --admin    # cria antes a conta de administrador
+```
+
+Usa SQLite, então contas e casos continuam lá depois de desligar. Os passos abaixo fazem o mesmo à mão.
+
+## Setup em dois terminais
 
 Terminal 1, API:
 
@@ -72,23 +81,23 @@ Swagger/OpenAPI: `http://localhost:8000/docs`
 
 O backend possui autenticação local, Google OAuth opcional, MFA/TOTP, RBAC e auditoria. O estado padrão continua seguro para demo local: Google fica desativado e nenhum segredo real deve ser commitado.
 
-Para criar o primeiro administrador local, rode com a venv ativa:
+Para criar o primeiro administrador local:
 
 ```powershell
 cd cyberalerta-guardian
-.\backend\.venv\Scripts\python.exe scripts\create_admin.py
+python iniciar.py --admin
 ```
 
 O script pede email, nome e senha, valida força mínima (12 caracteres, maiúscula, minúscula, número e símbolo) e não imprime a senha. Em desenvolvimento, também é possível usar `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_NAME` e `INITIAL_ADMIN_PASSWORD` — nunca coloque esses valores no Git.
 
-**Persistência do admin:** o padrão `STORAGE_BACKEND=memory` é volátil — o admin criado some ao reiniciar. Para persistir localmente:
+**Persistência:** `iniciar.py` já usa SQLite. Ligando a API à mão, o padrão é `STORAGE_BACKEND=memory`, em que nada sobrevive ao desligar e o admin não pode ser criado. Para persistir:
 
 ```env
 STORAGE_BACKEND=sqlite
 SQLITE_DATABASE_URL=sqlite:///./cyberalerta_guardian.db
 ```
 
-Fluxo recomendado: suba o backend → crie o admin (`scripts/create_admin.py`) → `http://localhost:3000/login` → entre com email/senha → `http://localhost:3000/mfa` e habilite TOTP → `http://localhost:3000/admin`.
+Fluxo recomendado: `python iniciar.py --admin` → `http://localhost:3000/login` → entre com email/senha → `http://localhost:3000/mfa` e habilite TOTP → `http://localhost:3000/admin`.
 
 Administradores sem MFA conseguem entrar apenas para configurar MFA, mas não acessam `/admin/users` nem `/admin/audit-logs`. O token de sessão fica em cookie HttpOnly com SameSite=Lax; o frontend não usa `localStorage` para token.
 
@@ -120,18 +129,17 @@ Abra `http://localhost:3000`. Se o backend estiver em outra porta, ajuste `NEXT_
 
 | Rota | Objetivo |
 | --- | --- |
-| `/` | Home premium do produto. |
-| `/assisted-demo` | Demo guiada recomendada. |
+| `/` | Home. |
+| `/assisted-demo` | Demo: três mensagens, os sinais e a soma de cada uma. |
 | `/before-pix` | Análise antes de uma ação de risco. |
 | `/chatbot-demo` | Ingresso mock para análise local; orientação aparece apenas na tela, sem resposta ao remetente. |
 | `/family-console` | Guardian Console para responsável. |
-| `/intake` | Intake técnico com privacidade/redaction. |
-| `/integrations` | Demos de conectores e integrações. |
+| `/intake` | Cola um trecho, esconde os dados pessoais e analisa (`POST /intake/*`). |
+| `/integrations` | Estado real de cada canal, lido do backend. |
 | `/login` | Login local e entrada via Google OAuth opcional. |
 | `/mfa` | Setup e verificação MFA/TOTP. |
 | `/admin` | Painel administrativo de sessão, usuários, auditoria e status. |
-| `/whatsapp-setup` | Pareia o número de WhatsApp (Evolution) via QR code. |
-| `/ml-lab` | Laboratório rule-based/ML realista. |
+| `/whatsapp-setup` | Pareia o WhatsApp por QR code e registra o consentimento, sem o qual nada é analisado. |
 | `/recovery` | Fluxo de recuperação. |
 | `/trust-center` | Privacidade, limites e confiança. |
 

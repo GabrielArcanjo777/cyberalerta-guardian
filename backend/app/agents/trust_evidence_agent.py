@@ -1,17 +1,19 @@
-from app.schemas.analysis import TrustEvidence
 from typing import List
+
+from app.schemas.analysis import TrustEvidence
+
+_EVIDENCE_BY_MANIPULATION = (
+    ("urgencia", "Urgência emocional"),
+    ("pedido para nao ligar", "Pedido para não ligar"),
+    ("vinculo familiar", "Alegação de parentesco"),
+    ("numero novo", "Número novo ou identidade não verificada"),
+)
 
 
 class TrustEvidenceAgent:
-    def analyze(self, action_type: str, manipulations: List[str]) -> TrustEvidence:
-        evidence = [
-            "Pedido de Pix" if action_type.lower() == "pix" else "Acao suspeita",
-        ]
-        evidence.extend([
-            "Urgencia emocional" if "urgencia" in manipulations else "Pressao de tempo",
-            "Pedido para nao ligar" if "pedido para nao ligar" in manipulations else "Instrucao a evitar contato",
-            "Alegacao de parentesco" if "vinculo familiar" in manipulations else "Falha de verificacao de rede",
-        ])
-        if "numero novo" in manipulations:
-            evidence.append("Numero novo ou identidade nao verificada")
-        return TrustEvidence(confidence=94, evidence=evidence)
+    """Lista so o que foi encontrado no texto; a confianca e o proprio score."""
+
+    def analyze(self, action_type: str, manipulations: List[str], risk_score: int) -> TrustEvidence:
+        evidence = ["Pedido de Pix"] if action_type.lower() == "pix" else []
+        evidence.extend(text for key, text in _EVIDENCE_BY_MANIPULATION if key in manipulations)
+        return TrustEvidence(confidence=risk_score, evidence=evidence)

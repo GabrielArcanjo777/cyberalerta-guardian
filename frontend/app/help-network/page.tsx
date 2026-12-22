@@ -10,7 +10,6 @@ export default function HelpNetworkPage(){
   return (
     <PageShell maxWidth="6xl">
       <PageHeader
-        eyebrow="Help Network Mode"
         title="Rede de Ajuda Guardian"
         description="Proteção comunitária contra golpes digitais com consentimento, orientação mínima e privacidade por design."
         detail="Esta versão não envia alertas reais. Ela gera playbooks, mensagens sugeridas e próximos passos para quem protege."
@@ -88,7 +87,7 @@ export default function HelpNetworkPage(){
 
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wide text-red-600">O que não fazer</div>
+                  <div className="text-xs font-bold text-red-600">O que não fazer</div>
                   <ul className="mt-2 space-y-2">
                     {playbook.what_not_to_do.map((item)=> (
                       <li key={item} className="app-body-text text-sm font-semibold">{item}</li>
@@ -96,7 +95,7 @@ export default function HelpNetworkPage(){
                   </ul>
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wide text-teal-700">Próximos passos</div>
+                  <div className="text-xs font-bold text-teal-700">Próximos passos</div>
                   <ul className="mt-2 space-y-2">
                     {playbook.next_steps.map((item)=> (
                       <li key={item} className="app-body-text text-sm font-semibold">{item}</li>

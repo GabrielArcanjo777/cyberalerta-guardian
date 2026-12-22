@@ -25,6 +25,8 @@ from app.guardian_console import GuardianConsoleRealFlowService
 from app.storage.sqlite import SQLiteConnection
 
 
+pytestmark = pytest.mark.usefixtures("consentimento_ativo")
+
 def _repos(db_path: str):
     return create_sqlite_repositories(SQLiteConnection(db_path))
 

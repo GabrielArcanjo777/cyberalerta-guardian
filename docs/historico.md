@@ -82,3 +82,17 @@ Branch `melhorias-auditoria`. Auditoria completa (ruff, pytest, tsc, eslint, Pla
 - Regra `unknown_link` não reconhecia link encurtado sem `http(s)://` (ex.: `bit.ly/xz9-premio`, exemplo usado na própria home): score 0. Agora reconhece encurtadores comuns. `evaluate_dataset.py` rodado: métricas do dataset v1 idênticas (16/0/134/155 no alerta; 87/3/63/152 no caso) — o dataset não tem link sem esquema. Teste: `backend/app/tests/test_regra_link_encurtado.py`.
 - `backend/scripts/demo_fluxo.py`: o fluxo principal (mensagem → sinais → caso → alerta simulado ao contato de confiança) num comando, em memória, sem `.env` e sem rede. Teste: `backend/app/tests/test_script_demo_fluxo.py`. README, `LOCAL_SETUP.md` e índice de skills atualizados (contagens: 371 testes backend, 28 e2e; `create_admin.py` fica na raiz, não em `backend/`).
 - Achados que dependem de decisão humana viraram demandas, sem mudança de código: [`003`](../demandas/003-home-promete-mais-que-o-detector/README.md) (home promete detecção que o motor não faz; dois motores de risco) e [`004`](../demandas/004-nome-do-remetente-no-alerta-e-consentimento/README.md) (nome do remetente entra no alerta; webhook não checa consentimento).
+
+## Fase 8 — Demandas 003 e 004, telas ligadas ao backend e visual novo (22/dez/2026)
+
+Branch `demandas-003-004-e-telas`.
+
+- Demanda [`004`](../demandas/004-nome-do-remetente-no-alerta-e-consentimento/README.md): consentimento obrigatório no webhook e nome do remetente fora do alerta (ADR-011).
+- Demanda [`003`](../demandas/003-home-promete-mais-que-o-detector/README.md): sinais `fake_bank` e `prize_lure`, e um motor de risco só (ADR-012).
+- `/before-pix` e `/recovery` quebravam quando o backend respondia: a tela esperava campos que só existiam no resultado simulado. Agora mostram o que a API devolve e avisam quando ela não responde.
+- Mensagem com a palavra "fraude" ou "phishing" derrubava a análise com erro 500, por causa de um filtro de palavras. Filtro removido.
+- `/intake` ganhou backend (`/intake/redact-preview` e `/intake/analyze`), `/integrations` lê o estado real dos canais e `/ml-lab` saiu (redireciona para `/before-pix`).
+- Home, demo e página pública refeitas com exemplos reais. Fonte de títulos própria, a Pausa (`scripts/fonte/gerar_pausa.py`).
+- Saíram o `framer-motion`, os resultados simulados sem uso e cerca de 2 mil linhas de CSS.
+- `python iniciar.py` instala e liga tudo. Antes eram dois terminais, e o login do admin nunca funcionava seguindo o guia: a conta era criada na memória de outro processo.
+- Teste de ponta a ponta sem simular login nem API: conta nova, consentimento, golpe pelo webhook, caso no console e decisão (`frontend/e2e/consentimento.spec.ts`).

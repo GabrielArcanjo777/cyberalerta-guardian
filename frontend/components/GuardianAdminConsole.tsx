@@ -460,7 +460,7 @@ export default function GuardianAdminConsole({operatorName}:{operatorName?:strin
                         type="button"
                         disabled={updating}
                         onClick={()=>submitFeedback(action)}
-                        className={`h-9 px-3 text-xs font-medium transition hover:bg-white/5 disabled:opacity-50 ${
+                        className={`min-h-11 px-3 text-sm font-medium transition hover:bg-white/5 disabled:opacity-50 ${
                           index > 0 ? 'border-l border-white/10' : ''
                         } ${actionAccents[action]}`}
                       >
@@ -470,7 +470,7 @@ export default function GuardianAdminConsole({operatorName}:{operatorName?:strin
                   </div>
                   <p className="text-xs text-slate-500">
                     {selected.feedback?.latest_action
-                      ? `Último: ${selected.feedback.latest_action} por ${selected.feedback.latest_actor || 'responsável'}`
+                      ? `Último: ${actionLabels[selected.feedback.latest_action as keyof typeof actionLabels] ?? selected.feedback.latest_action} por ${selected.feedback.latest_actor || 'responsável'}`
                       : 'Nenhum feedback ainda'}
                   </p>
                 </div>

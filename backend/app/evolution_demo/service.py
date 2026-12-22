@@ -18,8 +18,9 @@ from app.channel_adapters.evolution_demo_adapter import (
     EvolutionDemoIgnoredEvent,
     EvolutionDemoPayloadError,
 )
+from app.consent import ConsentService
 from app.dual_bot.messages import responsible_alert_for
-from app.event_model import BotEventType, EventModelService
+from app.event_model import AuditLog, BotEventType, EventModelService
 from app.event_model.models import RiskLevel
 from app.hybrid.events import emit_hybrid_events
 from app.hybrid.models import HybridAction
@@ -50,8 +51,10 @@ class EvolutionDemoService:
         event_model: EventModelService | None = None,
         guardian_address: str | None = None,
         hybrid_service: HybridAnalysisService | None = None,
+        consent_service: ConsentService | None = None,
     ) -> None:
         self.event_model = event_model or EventModelService.in_memory()
+        self.consent_service = consent_service or ConsentService(self.event_model.event_bus)
         self.adapter = adapter or EvolutionDemoAdapter()
         self.config: EvolutionDemoConfig = self.adapter.config
         self.guardian_address = (
@@ -100,16 +103,25 @@ class EvolutionDemoService:
         except EvolutionDemoPayloadError:
             raise
 
+        consent = self.consent_service.active_record()
+        if consent is None:
+            self._audit_ignored_without_consent(inbound.provider.value)
+            return self._ignored_response("Sem consentimento ativo: mensagem descartada sem analise.")
+
+        # O apelido vem do cadastro do consentimento. O pushName e escrito por quem
+        # mandou a mensagem e nao pode chegar ao caso nem ao texto do alerta.
+        protected_person_alias = consent.protected_person_alias
         ingress_result = self.ingress.ingest_normalized(
-            inbound=inbound,
-            protected_person_alias=inbound.profile_name or inbound.from_address,
-            guardian_alias=guardian_alias or "Evolution Demo Guardian",
+            inbound=inbound.model_copy(
+                update={"protected_person_id": consent.protected_person_id, "profile_name": None}
+            ),
+            protected_person_alias=protected_person_alias,
+            guardian_alias=guardian_alias or consent.guardian_alias or "Contato de confianca",
         )
 
         outbound_messages: list[EvolutionDemoOutboundRecord] = []
         assessment = None
         case = None
-        protected_person_alias = inbound.profile_name or inbound.from_address
         if ingress_result.risk_assessment_id:
             assessment = self.event_model.repositories.risk_assessments.get(
                 ingress_result.risk_assessment_id
@@ -209,6 +221,18 @@ class EvolutionDemoService:
             ),
             outbound_messages=outbound_messages,
             events=[event.event_type.value for event in events],
+        )
+
+    def _audit_ignored_without_consent(self, provider: str) -> None:
+        """Registra so que houve um descarte: sem texto, numero ou nome do remetente."""
+        self.event_model.repositories.audit_logs.save(
+            AuditLog(
+                actor="channel_adapter",
+                action="ChannelInboundIgnoredWithoutConsent",
+                target_type="channel_message",
+                target_id="not_stored",
+                payload={"provider": provider},
+            )
         )
 
     def _ignored_response(self, message: str) -> EvolutionDemoWebhookResponse:

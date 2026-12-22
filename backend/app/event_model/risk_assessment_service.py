@@ -126,6 +126,26 @@ RISK_RULES = (
             r"\bcadastro\s+unico\b",
         ),
     ),
+    # Falso banco: "seu cartao/sua conta" + bloqueio. Exige o possessivo de quem
+    # fala com o cliente; "meu cartao bloqueou" (a propria pessoa contando) nao pega.
+    RiskRule(
+        signal="fake_bank",
+        weight=30,
+        patterns=_patterns(
+            r"\b(?:seu|sua) (?:cartao|conta)\b[^.!?]{0,30}"
+            r"\b(?:bloquead|clonad|suspens|cancelad|desativad)\w*",
+        ),
+    ),
+    # Premio ou sorteio que a pessoa "ganhou".
+    RiskRule(
+        signal="prize_lure",
+        weight=25,
+        patterns=_patterns(
+            r"\bvoce (?:ganhou|foi (?:sortead|premiad|contemplad)\w*)\b",
+            r"\b(?:seu|receba|resgate)(?: o| seu)? premio\b",
+            r"\bfoi (?:sortead|premiad)\w*\b",
+        ),
+    ),
     # Ameaca judicial falsa: mandado/intimacao/processo usados pra assustar e
     # extorquir pagamento imediato — outro alvo classico de idosos.
     RiskRule(
@@ -139,6 +159,16 @@ RISK_RULES = (
         ),
     ),
 )
+
+
+def matched_rules_for(text: str) -> list[RiskRule]:
+    normalized_text = _normalize(text)
+    return [rule for rule in RISK_RULES if rule.matches(normalized_text)]
+
+
+def score_text(text: str) -> int:
+    """Score das regras para um texto, o mesmo usado no webhook e no /analyze."""
+    return min(100, sum(rule.weight for rule in matched_rules_for(text)))
 
 
 def risk_level_for_score(score: int) -> RiskLevel:
@@ -159,8 +189,7 @@ class RiskAssessmentService:
         self._event_bus = event_bus
 
     def assess(self, message: Message) -> RiskAssessment:
-        normalized_text = _normalize(message.body)
-        matched_rules = [rule for rule in RISK_RULES if rule.matches(normalized_text)]
+        matched_rules = matched_rules_for(message.body)
         raw_score = sum(rule.weight for rule in matched_rules)
         score = min(100, raw_score)
         assessment = RiskAssessment(

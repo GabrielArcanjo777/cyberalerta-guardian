@@ -6,7 +6,6 @@ import {postRecovery} from '@/lib/api'
 import Card from '@/components/Card'
 import Button from '@/components/Button'
 import RecoveryPlan from '@/components/RecoveryPlan'
-import PrivacyConsentChecklist from '@/components/PrivacyConsentChecklist'
 import {recoveryPrivacyNotice} from '@/lib/privacyConsent'
 import {PageHeader, PageShell, StatusRail} from '@/components/CommandCenter'
 import type {RecoveryPayload, RecoveryResponse} from '@/lib/types'
@@ -21,7 +20,7 @@ const initialState: RecoveryPayload = {
 }
 
 const options: {key:keyof RecoveryPayload,label:string,description:string}[] = [
-  {key:'paid', label:'Fiz Pix ou transferência', description:'Houve pagamento para contato suspeito — registre apenas na demo.'},
+  {key:'paid', label:'Fiz Pix ou transferência', description:'Houve pagamento para um contato suspeito.'},
   {key:'clicked_link', label:'Cliquei em um link', description:'Abri página enviada por mensagem, SMS ou e-mail.'},
   {key:'shared_documents', label:'Enviei documento', description:'Marque se houve envio — não cole documentos reais aqui.'},
   {key:'shared_password', label:'Passei senha', description:'Indique o tipo de ocorrência; não digite senhas reais.'},
@@ -33,19 +32,25 @@ export default function Recovery(){
   const [state,setState]=useState<RecoveryPayload>(initialState)
   const [result,setResult]=useState<RecoveryResponse | null>(null)
   const [loading,setLoading]=useState(false)
+  const [error,setError]=useState('')
 
   async function onSubmit(){
     setLoading(true)
-    const res = await postRecovery(state)
-    setResult(res)
-    setLoading(false)
+    setError('')
+    try{
+      setResult(await postRecovery(state))
+    }catch{
+      setResult(null)
+      setError('O backend não respondeu, então o plano não foi gerado. Confirme se a API está no ar e tente de novo.')
+    }finally{
+      setLoading(false)
+    }
   }
 
   return (
     <PageShell maxWidth="6xl" className="guardian-light-page">
       <PageHeader
-        eyebrow="Após o incidente"
-        title="Recovery — orientação organizada"
+        title="Já aconteceu, e agora?"
         description="Plano educativo por prioridade quando algo já aconteceu. Não substitui banco, polícia, advogado ou canal oficial."
         detail={recoveryPrivacyNotice}
         actions={
@@ -64,11 +69,9 @@ export default function Recovery(){
         }
       />
 
-      <PrivacyConsentChecklist compact />
-
       <Card className="overflow-hidden p-0">
         <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
-          <div className="app-label">Checklist de ocorrência (demo)</div>
+          <div className="app-label">Marque o que aconteceu</div>
           <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-800">O que aconteceu?</h2>
         </div>
 
@@ -79,7 +82,7 @@ export default function Recovery(){
                 key={option.key}
                 className={`cursor-pointer rounded-md border p-4 transition ${
                   state[option.key]
-                    ? 'border-teal-300 bg-teal-50'
+                    ? 'border-teal-300 bg-teal-900/40'
                     : 'border-slate-200 bg-slate-50 hover:border-slate-300'
                 }`}
               >
@@ -100,7 +103,7 @@ export default function Recovery(){
           </div>
 
           <Button onClick={onSubmit} disabled={loading} className="h-14 w-full text-base">
-            {loading ? 'Gerando plano...' : 'Gerar plano de recuperação (demo)'}
+            {loading ? 'Gerando plano...' : 'Gerar plano de recuperação'}
           </Button>
         </div>
       </Card>
@@ -112,6 +115,8 @@ export default function Recovery(){
           banco, a polícia (ex.: DEIC) ou suporte oficial. Não compartilhe senhas, códigos ou documentos neste formulário.
         </p>
       </Card>
+
+      {error && <p role="alert" className="rounded-md border border-red-400/50 bg-red-950/50 p-3 text-sm font-semibold text-red-200">{error}</p>}
 
       {result && <RecoveryPlan result={result} />}
     </PageShell>

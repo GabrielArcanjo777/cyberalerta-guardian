@@ -8,7 +8,6 @@ export default function ChatbotDemoPage(){
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Canal simples · Sprint 18B"
         title="Encaminhar mensagem pelo WhatsApp mock"
         description="A pessoa protegida compartilha apenas o trecho suspeito. O Guardian analisa em silêncio, mostra a orientação nesta tela e abre um caso para revisão quando necessário."
         detail="Nenhuma resposta é enviada ao remetente. Sem tokens, sem monitoramento invisível de conversas privadas e sem envio real nesta simulação."

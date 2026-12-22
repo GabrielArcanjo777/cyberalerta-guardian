@@ -15,14 +15,15 @@ def _carregar():
     return modulo
 
 
-def test_demo_fluxo_registra_caso_e_simula_um_unico_alerta(capsys):
+def test_demo_fluxo_registra_caso_e_simula_alertas_so_de_risco_alto(capsys):
     modulo = _carregar()
 
     assert modulo.main() == 0
 
     saida = capsys.readouterr().out
+    assert "sem consentimento: mensagem descartada" in saida
     assert "alerta ao contato de confiança: SIMULADO" in saida
-    assert "Casos no console: 1 · alertas simulados: 1" in saida
+    assert "Casos no console: 3 · alertas simulados: 2" in saida
     assert modulo.REMETENTE[-4:] not in saida.split("SIMULADO para", 1)[1].splitlines()[0]
 
 

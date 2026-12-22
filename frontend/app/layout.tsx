@@ -1,8 +1,17 @@
 import './globals.css'
 import React from 'react'
+import localFont from 'next/font/local'
 import Header from '@/components/Header'
 import GlobalAmbientBackground from '@/components/GlobalAmbientBackground'
 import TauriDeepLinkBridge from '@/components/TauriDeepLinkBridge'
+
+// Fonte de títulos desenhada para o projeto: scripts/fonte/gerar_pausa.py
+const pausa = localFont({
+  src: './fonts/pausa.woff2',
+  weight: '700',
+  variable: '--font-pausa',
+  display: 'swap',
+})
 
 const antiFlashScript = `
 (function(){
@@ -19,12 +28,12 @@ const antiFlashScript = `
 
 export const metadata = {
   title: 'CyberAlerta Guardian',
-  description: 'Antes do Pix. Antes do clique. Antes do prejuízo.'
+  description: 'Lê mensagens de um WhatsApp autorizado, aponta sinais de golpe e avisa um contato de confiança.'
 }
 
 export default function RootLayout({children}:{children:React.ReactNode}){
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className={pausa.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html: antiFlashScript}} />
       </head>

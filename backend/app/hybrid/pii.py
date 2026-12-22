@@ -22,6 +22,7 @@ _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _CARD_RE = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 _CPF_RE = re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b")
 _PHONE_RE = re.compile(r"\+?\d{0,3}[\s-]?\(?\d{2,3}\)?[\s-]?\d{4,5}[\s-]?\d{4}\b")
+_EMAIL_RE = re.compile(r"\b[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
 _CODE_RE = re.compile(r"\b\d{4,8}\b")
 
 
@@ -60,6 +61,7 @@ def sanitize_for_llm(
                 return f"[{tag}]"
             return repl
 
+        cleaned = _EMAIL_RE.sub(_mark("EMAIL"), cleaned)
         cleaned = _CARD_RE.sub(_mark("CARTAO"), cleaned)
         cleaned = _CPF_RE.sub(_mark("CPF"), cleaned)
         cleaned = _PHONE_RE.sub(_mark("TELEFONE"), cleaned)

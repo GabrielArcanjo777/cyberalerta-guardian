@@ -1,12 +1,13 @@
+from app.event_model.risk_assessment_service import HIGH_RISK_THRESHOLD
 from app.schemas.analysis import TrustLock
 
 
 class TrustLockAgent:
     def analyze(self, risk_score: int, scam_type: str) -> TrustLock:
-        activated = risk_score >= 81
+        activated = risk_score >= HIGH_RISK_THRESHOLD
         if activated:
-            reason = "Pedido urgente de Pix vindo de numero nao verificado se passando por familiar."
-            message = "Essa acao esta em quarentena ate confirmacao por outro canal."
+            reason = f"Sinais fortes de golpe: {scam_type}."
+            message = "Essa ação está em quarentena até confirmação por outro canal."
         else:
             reason = "Risco moderado ou baixo detectado."
             message = "Monitore e confirme antes de prosseguir."
