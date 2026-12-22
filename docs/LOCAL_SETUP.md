@@ -120,18 +120,17 @@ Abra `http://localhost:3000`. Se o backend estiver em outra porta, ajuste `NEXT_
 
 | Rota | Objetivo |
 | --- | --- |
-| `/` | Home premium do produto. |
-| `/assisted-demo` | Demo guiada recomendada. |
+| `/` | Home. |
+| `/assisted-demo` | Demo: três mensagens, os sinais e a soma de cada uma. |
 | `/before-pix` | Análise antes de uma ação de risco. |
 | `/chatbot-demo` | Ingresso mock para análise local; orientação aparece apenas na tela, sem resposta ao remetente. |
 | `/family-console` | Guardian Console para responsável. |
-| `/intake` | Intake técnico com privacidade/redaction. |
-| `/integrations` | Demos de conectores e integrações. |
+| `/intake` | Cola um trecho, esconde os dados pessoais e analisa (`POST /intake/*`). |
+| `/integrations` | Estado real de cada canal, lido do backend. |
 | `/login` | Login local e entrada via Google OAuth opcional. |
 | `/mfa` | Setup e verificação MFA/TOTP. |
 | `/admin` | Painel administrativo de sessão, usuários, auditoria e status. |
-| `/whatsapp-setup` | Pareia o número de WhatsApp (Evolution) via QR code. |
-| `/ml-lab` | Laboratório rule-based/ML realista. |
+| `/whatsapp-setup` | Pareia o WhatsApp por QR code e registra o consentimento, sem o qual nada é analisado. |
 | `/recovery` | Fluxo de recuperação. |
 | `/trust-center` | Privacidade, limites e confiança. |
 

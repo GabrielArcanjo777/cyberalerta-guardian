@@ -1,29 +1,18 @@
 # Guia de demonstração — CyberAlerta Guardian
 
-## Status atual
+## O que existe hoje
 
-O README já embute uma demonstração real: [`docs/assets/demo.gif`](./assets/demo.gif) (~26s), gravada automatizando um navegador real (Playwright, gravação nativa de vídeo) contra a rota **`/assisted-demo`** rodando localmente — sem dados fabricados, sem screenshot fake. Screenshots individuais também disponíveis: [`screenshot-message.png`](./assets/screenshot-message.png), [`screenshot-analyze.png`](./assets/screenshot-analyze.png), [`screenshot-alert.png`](./assets/screenshot-alert.png), [`screenshot-console.png`](./assets/screenshot-console.png).
+`/assisted-demo` mostra três mensagens de exemplo, os sinais que contaram, os pontos e o destino de cada uma. A tela não chama o backend: os dados vêm de `frontend/lib/heroScenarios.json`, e o teste `backend/app/tests/test_home_cumpre_o_que_promete.py` falha se eles deixarem de bater com o motor de regras.
 
-**Limitação conhecida desta gravação:** `/assisted-demo` é uma simulação **self-contained** do frontend (dados fixos em `components/AssistedProtectionDemo.tsx`, sem chamar o backend) — é a rota oficialmente recomendada para demo (ver `assisted-protection-demo-script.md`), mas não mostra o backend real decidindo, nem login, nem o Guardian Console autenticado com um caso persistido, nem um push chegando de fato no Android Companion. Isso continua pendente — roteiro abaixo, ainda válido para quem quiser gravar essa versão mais completa.
+| Arquivo em `docs/assets/` | O que mostra |
+| --- | --- |
+| `demo.gif` | `/assisted-demo` com as três mensagens |
+| `screenshot-message.png` | `/assisted-demo`, golpe do Pix |
+| `screenshot-alert.png` | `/assisted-demo`, falso banco e o texto do alerta |
+| `screenshot-analyze.png` | `/before-pix` com resultado do backend |
+| `screenshot-console.png` | `/family-console` com casos criados pelo webhook, em memória e com `DRY_RUN` |
 
-## Onde salvar (gravações futuras)
-
-Nomes padronizados em `docs/assets/`:
-
-| Arquivo | Conteúdo | Status |
-| --- | --- | --- |
-| `docs/assets/demo.gif` | Vídeo/GIF principal — `/assisted-demo` local | ✅ Gravado |
-| `docs/assets/screenshot-message.png` / `screenshot-analyze.png` / `screenshot-alert.png` | Etapas 1–3 de `/assisted-demo` | ✅ Gravados |
-| `docs/assets/screenshot-console.png` | Troca de cenário em `/assisted-demo` (não é o Guardian Console autenticado real) | ✅ Gravado, mas é uma versão simplificada |
-| `docs/assets/demo-e2e.gif` ou `.mp4` | Fluxo completo com backend real: login → `/analyze` ou webhook → caso no Guardian Console autenticado → push real no Android Companion | 📋 Pendente |
-
-## Como foi gravada a versão atual (reproduzível)
-
-1. `cd frontend && npm run dev` (não precisa do backend — a rota é self-contained).
-2. Script Playwright (Node, usa `frontend/node_modules/playwright`) abre `http://localhost:3000/assisted-demo` em `1280×800`, navega pelas 3 etapas com pausas, troca de cenário (Pix urgente → Falso banco) e grava vídeo nativo do Chromium.
-3. Conversão para GIF com `ffmpeg` (paleta otimizada, 640px, 7fps, ~3MB) para ficar leve no README.
-
-Nenhum arquivo de script foi commitado neste repositório — é um script de captura pontual, não parte da suíte de testes do projeto.
+Foram tiradas com Playwright em 1280×800. Falta gravar o push chegando no app Android.
 
 ## Roteiro sugerido para a versão completa (30–60 segundos, ainda pendente)
 
@@ -41,4 +30,4 @@ Requer backend rodando local (`DRY_RUN=true`), login e um contato de confiança 
 - Use dados fictícios (ex.: "Dona Lúcia" e "Gabriel", já usados na demo) — nunca números reais.
 - Rode com `DRY_RUN=true`: nenhuma mensagem real deve ser enviada durante a gravação.
 - Não exponha `.env`, chaves, tokens ou IPs de rede local na tela.
-- GIF com no máximo ~8 MB para não pesar o README (a versão atual tem ~3,1 MB).
+- GIF com no máximo ~8 MB para não pesar o README.

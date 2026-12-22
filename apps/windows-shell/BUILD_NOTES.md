@@ -51,7 +51,7 @@ plugin (Tauri) em runtime.
 
 **Correção de escopo pedida durante a sessão:** a primeira versão exportava
 literalmente todas as 20 rotas do Next (landing page, `/before-pix`,
-`/chatbot-demo`, `/simulator`, `/ml-lab`, `/trust-center`, `/pilot`, etc.) —
+`/chatbot-demo`, `/simulator`, `/trust-center`, `/pilot`, etc.) —
 uma cópia inteira do site de marketing dentro do `.exe`. Isso está errado:
 o Plano Mestre (Secao 3.4) descreve o app Windows como casca de
 autenticação + Console/Admin, não o site público.
