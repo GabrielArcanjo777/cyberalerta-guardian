@@ -20,7 +20,7 @@ As três usam o mesmo arquivo de regras, [`regras.json`](backend/app/rules/regra
 
 ## No celular
 
-<img src="docs/assets/app-inicio.webp" width="240" alt="Tela inicial do app: vigiando o WhatsApp, com o botão de teste"> <img src="docs/assets/app-golpe.webp" width="240" alt="Resultado: tem cara de golpe, com os trechos marcados">
+<img src="docs/assets/app-inicio.webp" width="240" alt="Tela inicial do app: vigiando o WhatsApp, com o botão de teste e uma mensagem suspeita"> <img src="docs/assets/app-golpe.webp" width="240" alt="Resultado: tem cara de golpe, com os trechos marcados">
 
 1. Entre no GitHub. Na aba [Actions](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml), abra a última execução verde e baixe `guardian-apk`.
 2. Instale o APK no celular. Para trocar por uma versão nova, desinstale a antiga antes: cada versão de teste tem uma assinatura diferente.

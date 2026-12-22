@@ -91,16 +91,19 @@ class WatchTest {
     @Test
     fun tocarNoAvisoMostraOGolpeMesmoComOCadastroAberto() {
         app.store.saveContact(null)
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        lateinit var activity: MainActivity
+        // Sem use: o cenário perde a tela de vista quando ela recebe outro Intent.
+        ActivityScenario.launch(MainActivity::class.java).onActivity { activity = it }
+        try {
             compose.onNodeWithText("Cadastrar").performScrollTo().performClick()
             compose.onNodeWithText("Nome").assertIsDisplayed()
             post("golpe", "Troquei de numero, faz um Pix urgente")
             waitUntil("o aviso não apareceu") { app.store.warnings.value.isNotEmpty() }
             val id = app.store.warnings.value.first().id
-            scenario.onActivity {
-                it.startActivity(Intent(it, MainActivity::class.java).putExtra(MainActivity.EXTRA_WARNING, id))
-            }
+            activity.startActivity(Intent(activity, MainActivity::class.java).putExtra(MainActivity.EXTRA_WARNING, id))
             compose.waitUntil(5_000) { compose.onAllNodesWithText("Tem cara de golpe").fetchSemanticsNodes().isNotEmpty() }
+        } finally {
+            activity.finish()
         }
     }
 
