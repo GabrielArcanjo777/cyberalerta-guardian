@@ -106,7 +106,9 @@ jobs:
   android:
     name: Android (testes unitários)
     runs-on: ubuntu-latest
-    continue-on-error: true
+    # Bloqueante (ADR-008): verde na main desde a demanda 002. Com
+    # continue-on-error, PRs do Dependabot que quebravam o Android
+    # (Kotlin 2.4.21, Compose BOM 2026.09.00) apareciam verdes.
     defaults:
       run:
         working-directory: apps/android-companion
