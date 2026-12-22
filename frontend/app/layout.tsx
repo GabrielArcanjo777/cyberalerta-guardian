@@ -8,9 +8,10 @@ const antiFlashScript = `
 (function(){
   try{
     var v=window.localStorage.getItem('cyberalerta-motion-preference')||window.localStorage.getItem('cyberalerta:a11y:reduced-motion');
-    // In development, default to 'enabled' so animations always run.
-    // Production should use 'system' as default.
-    if(!v||v==='system') v='enabled';
+    // Sem preferência salva: 'enabled' (mesmo padrão do usePrefersReducedMotion).
+    // 'system' precisa ser mantido aqui; trocar por 'enabled' fazia a animação
+    // rodar até a hidratação mesmo com o SO pedindo movimento reduzido.
+    if(!v) v='enabled';
     document.documentElement.setAttribute('data-motion',v);
   }catch(e){}
 })();
