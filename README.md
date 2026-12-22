@@ -40,7 +40,7 @@ A divisão real do trabalho, o que está verificado e o que não está: [`docs/c
 - Login local com Argon2id, MFA/TOTP e RBAC.
 - App Android (Kotlin/Compose) que recebe push pelo contato de confiança.
 - Casca Windows em Tauri reaproveitando o painel.
-- CI no GitHub Actions: `ruff` + `pytest` (411 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (46 testes) e testes unitários do Android.
+- CI no GitHub Actions: `ruff` + `pytest` (416 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (46 testes) e testes unitários do Android.
 
 ## O que não funciona
 

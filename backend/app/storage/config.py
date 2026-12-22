@@ -12,11 +12,10 @@ def _resolve_sqlite_url(url: str) -> str:
     if parsed.path == ":memory:" or url == "sqlite:///:memory:":
         return ":memory:"
     if parsed.scheme == "sqlite":
-        path = parsed.path or parsed.netloc
+        # sqlite:///arquivo.db é relativo ao projeto; sqlite:////pasta/arquivo.db é absoluto.
+        path = (parsed.path or parsed.netloc).removeprefix("/")
     else:
         path = url
-    if path.startswith("/") and os.name == "nt":
-        path = path[1:]
     path = path or "cyberalerta_guardian.db"
     p = Path(path)
     if not p.is_absolute():

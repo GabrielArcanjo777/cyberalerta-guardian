@@ -4,7 +4,7 @@
     python iniciar.py --admin    cria a conta de administrador antes de ligar
     python iniciar.py --sem-abrir
 
-Os dados ficam em backend/cyberalerta_guardian.db. Se existir um .env, ele vale mais
+Os dados ficam em cyberalerta_guardian.db, nesta pasta. Se existir um .env, ele vale mais
 que os padrões daqui. O envio real de mensagem continua desligado.
 """
 from __future__ import annotations
