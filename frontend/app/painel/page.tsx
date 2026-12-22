@@ -20,12 +20,18 @@ function Painel() {
   const [autorizado, setAutorizado] = useState(true)
   const { ocupado, erro, rodar } = useAcao()
 
+  // Fixa o primeiro caso: se chegar outro, o que está aberto não muda debaixo do clique.
+  function mostrar(nova: CaseList) {
+    setLista(nova)
+    setAberto((atual) => atual ?? nova.cases[0]?.case_id ?? null)
+  }
+
   useEffect(() => {
     void rodar(async () => {
-      setLista(await getCases())
+      mostrar(await getCases())
       setAutorizado((await getConsent()).status === 'active')
     })
-    const relogio = setInterval(() => getCases().then(setLista, () => {}), ATUALIZAR_A_CADA)
+    const relogio = setInterval(() => getCases().then(mostrar, () => {}), ATUALIZAR_A_CADA)
     return () => clearInterval(relogio)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao abrir a tela
   }, [])
@@ -44,8 +50,9 @@ function Painel() {
     setLista(await getCases())
   })
   const trocarTestes = (acao: () => Promise<CaseList>) => rodar(async () => {
-    setLista(await acao())
-    setAberto(null)
+    const nova = await acao()
+    setLista(nova)
+    setAberto(nova.cases[0]?.case_id ?? null)
     setVendoCaso(false)
   })
 

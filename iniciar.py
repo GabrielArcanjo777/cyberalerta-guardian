@@ -3,9 +3,10 @@
     python iniciar.py            instala o que falta, liga a API e o painel e abre o navegador
     python iniciar.py --admin    cria a conta de administrador antes de ligar
     python iniciar.py --sem-abrir
+    python iniciar.py --host 0.0.0.0    deixa o Docker do Linux alcançar a API
 
 Os dados ficam em cyberalerta_guardian.db, nesta pasta. Se existir um .env, ele vale mais
-que os padrões daqui. O envio real de mensagem continua desligado.
+que os padrões daqui. O envio real de mensagem vem desligado e só se liga no painel.
 """
 from __future__ import annotations
 
@@ -103,6 +104,7 @@ def main() -> int:
     opcoes = argparse.ArgumentParser(description="Liga o CyberAlerta Guardian.")
     opcoes.add_argument("--admin", action="store_true", help="cria a conta de administrador antes de ligar")
     opcoes.add_argument("--sem-abrir", action="store_true", help="não abre o navegador")
+    opcoes.add_argument("--host", default="127.0.0.1", help="endereço em que a API escuta")
     args = opcoes.parse_args()
 
     if sys.version_info < (3, 11):
@@ -115,7 +117,7 @@ def main() -> int:
             parar(f"A porta {porta} já está em uso. Feche o programa que está nela e rode de novo.")
 
     preparar(npm)
-    ambiente = {"STORAGE_BACKEND": "sqlite", "DRY_RUN": "true", **os.environ}
+    ambiente = {"STORAGE_BACKEND": "sqlite", **os.environ}
     if args.admin:
         subprocess.run([str(PYTHON), str(RAIZ / "scripts" / "create_admin.py")], cwd=BACKEND, env=ambiente, check=False)
 
@@ -123,7 +125,7 @@ def main() -> int:
         signal.signal(sinal, signal.default_int_handler)
     processos: list[subprocess.Popen] = []
     try:
-        api = ligar([str(PYTHON), "-m", "uvicorn", "main:app", "--port", "8000", "--log-level", "warning"], BACKEND, ambiente)
+        api = ligar([str(PYTHON), "-m", "uvicorn", "main:app", "--host", args.host, "--port", "8000", "--log-level", "warning"], BACKEND, ambiente)
         processos.append(api)
         esperar(f"{API}/health", api, "A API")
         painel = ligar([npm, "run", "dev"], FRONTEND, ambiente)

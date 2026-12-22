@@ -7,6 +7,16 @@ from fastapi import HTTPException, Request, status
 from .config import config
 
 
+def same_secret(received: str, expected: str) -> bool:
+    # Em bytes: compare_digest não aceita texto com acento.
+    return hmac.compare_digest(received.encode("utf-8", "replace"), expected.encode("utf-8", "replace"))
+
+
+def readable(text: str) -> str:
+    """Troca metade de emoji solta por �: ela não pode ser gravada nem enviada."""
+    return text.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
+
+
 def require_api_key(request: Request) -> None:
     if not config.api_key_enabled:
         return None
@@ -25,7 +35,7 @@ def require_api_key(request: Request) -> None:
             detail="Server configuration error",
         )
 
-    if not hmac.compare_digest(header_value, config.cyberalerta_api_key):
+    if not same_secret(header_value, config.cyberalerta_api_key):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Forbidden",

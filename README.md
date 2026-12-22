@@ -16,15 +16,18 @@ Mostra o que numa mensagem de WhatsApp costuma ser golpe, antes do Pix.
 | **App Android** (`apps/android/`) | Lê as notificações do WhatsApp e avisa na hora. Não tem permissão de internet. | Android 8 ou mais novo |
 | **Painel** (`frontend/` e `backend/`) | Para cuidar de outra pessoa: cada golpe vira um caso e o contato de confiança é avisado. | Python, Node e, para o WhatsApp, Docker |
 
-As três usam o mesmo arquivo de regras, [`regras.json`](backend/app/rules/regras/regras.json), e dão os mesmos pontos em [311 mensagens de conferência](backend/app/rules/conferencia/conferencia.jsonl). Um teste em cada linguagem garante isso.
+As três usam o mesmo arquivo de regras, [`regras.json`](backend/app/rules/regras/regras.json), e dão os mesmos pontos em [332 mensagens de conferência](backend/app/rules/conferencia/conferencia.jsonl). Um teste em cada linguagem garante isso.
 
 ## No celular
 
-<img src="docs/assets/app-inicio.webp" width="240" alt="Tela inicial do app"> <img src="docs/assets/app-golpe.webp" width="240" alt="Resultado: tem cara de golpe, com os trechos marcados">
+<img src="docs/assets/app-inicio.webp" width="240" alt="Tela inicial do app: vigiando o WhatsApp, com o botão de teste"> <img src="docs/assets/app-golpe.webp" width="240" alt="Resultado: tem cara de golpe, com os trechos marcados">
 
-1. Na aba [Actions](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml), abra a última execução verde e baixe `guardian-apk`.
-2. Instale o APK no celular.
-3. Em **Vigiar o WhatsApp**, toque em **Ativar**. Se o Android bloquear, abra Configurações, Aplicativos, Guardian, três pontos e **Permitir configurações restritas**.
+1. Entre no GitHub. Na aba [Actions](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml), abra a última execução verde e baixe `guardian-apk`.
+2. Instale o APK no celular. Para trocar por uma versão nova, desinstale a antiga antes: cada versão de teste tem uma assinatura diferente.
+3. Abra o app, toque em **Ativar** e ligue a chave do Guardian. Se o Android bloquear, toque em **Abrir informações do app**, nos três pontos e em **Permitir configurações restritas**.
+4. Toque em **Testar agora**. O app cria uma mensagem falsa de golpe e o aviso precisa aparecer sozinho.
+
+Depois disso não é preciso abrir o app: ele lê cada mensagem que chega e avisa se parecer golpe.
 
 O app nunca manda mensagem sozinho. O botão de avisar abre o WhatsApp com o texto pronto, e quem envia é você.
 
@@ -50,7 +53,7 @@ Cada regra é um sinal com peso fixo: `Pix ou pagamento +25`, `número novo +20`
 | 40 a 64 | pede atenção e vira caso no painel |
 | 65 a 100 | alerta: o contato de confiança é avisado |
 
-Quem mandou a mensagem nunca recebe resposta. No painel, sem a autorização da pessoa, a mensagem é descartada sem ser lida, e o envio real vem desligado.
+Quem mandou a mensagem nunca recebe resposta. No painel, sem a autorização da pessoa, a mensagem é descartada sem ser lida, e o envio real vem desligado. Ligado, são no máximo 5 avisos a cada 10 minutos.
 
 ## O que não funciona
 
@@ -63,6 +66,9 @@ Quem mandou a mensagem nunca recebe resposta. No painel, sem a autorização da 
 ## Testes
 
 ```bash
+pip install -r backend/requirements-dev.txt
+cd frontend && npm ci && npx playwright install chromium
+
 cd backend && python -m pytest -q                        # regras, casos, travas de envio e login
 cd frontend && npx playwright test                       # site e painel, tela de computador e de celular
 cd apps/android && ./gradlew testDebugUnitTest           # regras em Kotlin

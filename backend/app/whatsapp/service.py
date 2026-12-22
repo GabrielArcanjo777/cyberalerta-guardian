@@ -11,7 +11,7 @@ from app.consent import ConsentService
 from app.core.config import config
 from app.rules import Analysis, analyze
 from app.storage import Storage, storage
-from app.whatsapp.channel import WhatsAppSender, mask_address, parse_webhook
+from app.whatsapp.channel import WhatsAppSender, mask_address, parse_webhook, same_phone
 
 
 class WebhookResult(BaseModel):
@@ -44,26 +44,32 @@ class GuardianService:
         self.sender = sender or WhatsAppSender()
 
     def handle_webhook(self, payload: Mapping[str, Any]) -> WebhookResult:
-        inbound = parse_webhook(payload)
-        if inbound is None:
-            return WebhookResult(outcome="ignored")
+        # A autorização vem antes de ler a mensagem.
         consent = self.consent.active()
         if consent is None:
             return WebhookResult(outcome="no_consent")
+        inbound = parse_webhook(payload)
+        if inbound is None:
+            return WebhookResult(outcome="ignored")
         if not self._store.register_message(inbound.message_id):
             return WebhookResult(outcome="duplicate")
 
-        analysis = analyze(inbound.text)
-        if not analysis.opens_case:
-            return WebhookResult(outcome="no_risk", score=analysis.score)
-        keep = config.store_full_message if self._keep_message is None else self._keep_message
-        case = self.cases.open(
-            analysis,
-            message=inbound.text if keep else None,
-            protected_person_alias=consent.protected_person_alias,
-            guardian_alias=consent.guardian_alias,
-        )
-        case = self._alert(case, analysis)
+        try:
+            analysis = analyze(inbound.text)
+            if not analysis.opens_case:
+                return WebhookResult(outcome="no_risk", score=analysis.score)
+            keep = config.store_full_message if self._keep_message is None else self._keep_message
+            case = self.cases.open(
+                analysis,
+                message=inbound.text if keep else None,
+                protected_person_alias=consent.protected_person_alias,
+                guardian_alias=consent.guardian_alias,
+            )
+        except Exception:
+            # Se chegar de novo, a mensagem não pode ser tratada como repetida.
+            self._store.forget_message(inbound.message_id)
+            raise
+        case = self._alert(case, analysis, inbound.senders)
         return WebhookResult(
             outcome="case",
             score=case.score,
@@ -85,7 +91,7 @@ class GuardianService:
             case, Alert(body=alert_text(case), to_masked="teste", status="simulated", reason="test_case")
         )
 
-    def _alert(self, case: Case, analysis: Analysis) -> Case:
+    def _alert(self, case: Case, analysis: Analysis, senders: tuple[str, ...]) -> Case:
         if not analysis.alerts:
             return case
         to_address = self.sender.config.trusted_contact
@@ -93,6 +99,13 @@ class GuardianService:
         if not to_address:
             alert = Alert(body=body, to_masked="", status="simulated", reason="no_trusted_contact")
         else:
-            result = self.sender.send(to_address, body)
-            alert = Alert(body=body, to_masked=mask_address(to_address), status=result.status, reason=result.reason)
+            alert = Alert(body=body, to_masked=mask_address(to_address), status="failed", reason="interrupted")
+            if any(same_phone(sender, to_address) for sender in senders):
+                # Conta do contato clonada: avisar seria responder ao golpista.
+                alert = alert.model_copy(update={"reason": "sender_is_contact"})
+            else:
+                # Se o Guardian cair durante o envio, o caso não pode dizer que ninguém tentou.
+                self.cases.set_alert(case, alert)
+                result = self.sender.send(to_address, body)
+                alert = alert.model_copy(update={"status": result.status, "reason": result.reason})
         return self.cases.add_alert(case, alert)

@@ -81,9 +81,9 @@ class AppConfig:
             )
         # Único número que pode receber mensagem do Guardian.
         self.trusted_contact = os.getenv("TRUSTED_CONTACT", "").strip()
-        # Só identifica o aparelho protegido. O Guardian nunca escreve para ele.
-        self.protected_number = os.getenv("PROTECTED_PERSON_NUMBER", "").strip()
         self.beta_real_send_enabled = _env_bool("BETA_REAL_SEND_ENABLED", False)
+        # Escrito no .env como desligado, o painel não consegue ligar.
+        self.real_send_locked = _env_bool("DRY_RUN", False) or not _env_bool("BETA_REAL_SEND_ENABLED", True)
         _auth_secret_key = os.getenv("AUTH_SECRET_KEY")
         if not _auth_secret_key:
             if self.is_production:
@@ -93,7 +93,6 @@ class AppConfig:
                 )
             _auth_secret_key = secrets.token_urlsafe(32)
         self.auth_secret_key = _auth_secret_key
-        self.auth_access_token_expire_minutes = _env_int("AUTH_ACCESS_TOKEN_EXPIRE_MINUTES", 15)
         self.auth_refresh_token_expire_days = _env_int("AUTH_REFRESH_TOKEN_EXPIRE_DAYS", 7)
         # There is no separate refresh-token flow: the session cookie carries a
         # single JWT. Use the (longer) refresh window as its lifetime so a login

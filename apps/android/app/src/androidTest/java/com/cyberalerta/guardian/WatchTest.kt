@@ -2,9 +2,11 @@ package com.cyberalerta.guardian
 
 import android.app.Notification
 import android.app.NotificationManager
+import android.content.Intent
 import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -84,6 +86,22 @@ class WatchTest {
         }
         waitUntil("a notificação não apareceu") { warnings().size == 2 }
         assertEquals("Tem cara de golpe", warnings().first().notification.extras.getString(Notification.EXTRA_TITLE))
+    }
+
+    @Test
+    fun tocarNoAvisoMostraOGolpeMesmoComOCadastroAberto() {
+        app.store.saveContact(null)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.onNodeWithText("Cadastrar").performScrollTo().performClick()
+            compose.onNodeWithText("Nome").assertIsDisplayed()
+            post("golpe", "Troquei de numero, faz um Pix urgente")
+            waitUntil("o aviso não apareceu") { app.store.warnings.value.isNotEmpty() }
+            val id = app.store.warnings.value.first().id
+            scenario.onActivity {
+                it.startActivity(Intent(it, MainActivity::class.java).putExtra(MainActivity.EXTRA_WARNING, id))
+            }
+            compose.waitUntil(5_000) { compose.onAllNodesWithText("Tem cara de golpe").fetchSemanticsNodes().isNotEmpty() }
+        }
     }
 
     /** Se o serviço ficar parado, ao voltar ele lê o que chegou nesse meio-tempo. */

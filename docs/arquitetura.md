@@ -41,7 +41,7 @@ A API documenta a si mesma em `http://localhost:8000/docs`.
 
 ## Travas de envio
 
-`WhatsAppConfig.blocked_reason` precisa deixar passar as três: `DRY_RUN=false`, `BETA_REAL_SEND_ENABLED=true` e destino igual ao contato de confiança. Os testes desligam uma de cada vez e conferem que nada sai.
+`WhatsAppConfig.blocked_reason` precisa deixar passar as três: `DRY_RUN=false`, `BETA_REAL_SEND_ENABLED=true` e destino igual ao contato de confiança. As duas primeiras só valem com login obrigatório e senha no webhook (ADR-018). Os testes desligam uma de cada vez e conferem que nada sai.
 
 ## App Android
 
@@ -50,7 +50,7 @@ A API documenta a si mesma em `http://localhost:8000/docs`.
 | `rules/RuleEngine.kt` | as mesmas contas do backend |
 | `watch/WhatsAppListener.kt` | recebe as notificações do WhatsApp |
 | `watch/Inbox.kt` | analisa cada mensagem uma vez e guarda só as suspeitas |
-| `watch/Notifier.kt` | mostra o aviso |
+| `watch/Notifier.kt` | mostra o aviso e cria a mensagem do botão de teste |
 | `ui/` | telas em Compose |
 
 ## Mudar uma regra

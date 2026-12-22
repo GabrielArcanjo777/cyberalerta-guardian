@@ -1,3 +1,4 @@
+import sqlite3
 from urllib.parse import parse_qs, urlparse
 
 from fastapi import status
@@ -6,8 +7,8 @@ from fastapi.testclient import TestClient
 import pytest
 
 from app.auth.crypto import current_totp_code, generate_totp_secret
-from app.auth.models import AuthEventType, UserRole
-from app.auth.repository import get_auth_repository, reset_auth_repository_for_tests
+from app.auth.models import AuthEventType, AuthUser, UserRole
+from app.auth.repository import SQLiteAuthRepository, get_auth_repository, reset_auth_repository_for_tests
 from app.auth.service import AuthService, GoogleOAuthFlowError, auth_rate_limiter
 from app.core.config import config
 from main import app
@@ -473,3 +474,44 @@ def test_auth_audit_logs_login_failures_without_plain_password():
     assert logs[0].event_type == AuthEventType.LOGIN_FAILED
     assert logs[0].email == "viewer@example.com"
     assert "wrong-password" not in (logs[0].reason or "")
+
+
+def test_logout_and_password_change_end_every_open_session():
+    _create_user("viewer@example.com")
+    celular, computador = TestClient(app), TestClient(app)
+    for aparelho in (celular, computador):
+        _login(aparelho, "viewer@example.com")
+    copiado = celular.cookies[config.auth_cookie_name]
+
+    celular.post("/auth/logout")
+    for aparelho in (TestClient(app, cookies={config.auth_cookie_name: copiado}), computador):
+        assert aparelho.get("/auth/me").json()["authenticated"] is False
+
+    _login(computador, "viewer@example.com")
+    computador.post("/auth/change-password", json={"current_password": PASSWORD, "new_password": PASSWORD + "9"})
+    assert computador.get("/auth/me").json()["authenticated"] is False
+
+
+def test_mfa_setup_does_not_turn_off_a_working_mfa():
+    secret = _create_mfa_admin()
+    client = TestClient(app)
+    token = _login(client, "admin@example.com").json()["temporary_token"]
+    client.post("/auth/mfa/verify", json={"temporary_token": token, "code": current_totp_code(secret)})
+
+    assert client.post("/auth/mfa/setup").status_code == 409
+    assert client.get("/auth/me").json()["user"]["mfa_enabled"] is True
+
+
+def test_strange_cookie_is_just_an_invalid_session():
+    client = TestClient(app)
+    response = client.get("/auth/me", headers={"Cookie": f"{config.auth_cookie_name}=a.é".encode("latin-1")})
+    assert response.json()["authenticated"] is False
+
+
+def test_users_table_from_an_older_version_still_works(tmp_path):
+    path = str(tmp_path / "antigo.db")
+    SQLiteAuthRepository(f"sqlite:///{path}").create_user(AuthUser(email="a@example.com", full_name="A"))
+    with sqlite3.connect(path) as db:
+        db.execute("ALTER TABLE users DROP COLUMN session_version")
+    user = SQLiteAuthRepository(f"sqlite:///{path}").get_user_by_email("a@example.com")
+    assert user.session_version == 0

@@ -5,13 +5,20 @@ Integração não oficial (WhatsApp Web). O número pode ser bloqueado pela Meta
 from __future__ import annotations
 
 import os
+import time
+from collections import deque
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 import httpx
 
+from app.core.security import readable
+
 SEND_TIMEOUT_SECONDS = 10
+# Uma rajada de golpes não pode virar uma rajada de avisos: irrita a família e bloqueia o número.
+MAX_SENDS = 5
+SENDS_WINDOW_SECONDS = 600
 
 
 def _flag(name: str, default: bool) -> bool:
@@ -21,6 +28,14 @@ def _flag(name: str, default: bool) -> bool:
 
 def digits(value: str) -> str:
     return "".join(char for char in value if char.isdigit())
+
+
+def same_phone(a: str, b: str) -> bool:
+    """O WhatsApp guarda números antigos do Brasil sem o 9 da frente."""
+    def key(value: str) -> str:
+        number = digits(value)
+        return number[:4] + number[5:] if len(number) == 13 and number.startswith("55") else number
+    return bool(digits(a)) and key(a) == key(b)
 
 
 def mask_address(value: str) -> str:
@@ -48,9 +63,6 @@ class WhatsAppConfig:
             trusted_contact=os.getenv("TRUSTED_CONTACT") or None,
             dry_run=_flag("DRY_RUN", True),
             real_send_enabled=_flag("BETA_REAL_SEND_ENABLED", False),
-            allowed_recipients=tuple(
-                item.strip() for item in (os.getenv("BETA_ALLOWED_RECIPIENTS") or "").split(",") if item.strip()
-            ),
         )
 
     @property
@@ -76,12 +88,14 @@ class InvalidPayload(ValueError):
 class InboundMessage:
     message_id: str
     text: str
+    # Só para nunca responder a quem mandou. Não é gravado.
+    senders: tuple[str, ...] = ()
 
 
 def parse_webhook(payload: Mapping[str, Any]) -> InboundMessage | None:
     """Mensagem de texto recebida, ou None se o evento não interessa.
 
-    O número e o pushName do remetente não saem daqui: nada depois precisa deles.
+    O pushName não sai daqui: nada depois precisa dele.
     """
     event = str(payload.get("event") or "").strip().replace(".", "_").upper()
     if event and event != "MESSAGES_UPSERT":
@@ -94,6 +108,9 @@ def parse_webhook(payload: Mapping[str, Any]) -> InboundMessage | None:
     key = data.get("key") if isinstance(data.get("key"), Mapping) else {}
     if key.get("fromMe"):
         return None
+    chat = str(key.get("remoteJid") or "")
+    if chat.endswith(("@broadcast", "@newsletter")):  # status e canais não são conversa
+        return None
     message = data.get("message") if isinstance(data.get("message"), Mapping) else {}
     text = _text(message)
     if not text:
@@ -103,15 +120,30 @@ def parse_webhook(payload: Mapping[str, Any]) -> InboundMessage | None:
     message_id = str(key.get("id") or data.get("id") or "")
     if not message_id:
         raise InvalidPayload("Mensagem sem id.")
-    return InboundMessage(message_id=message_id, text=text)
+    senders = (key.get(name) for name in ("remoteJid", "remoteJidAlt", "participant", "participantAlt"))
+    return InboundMessage(
+        message_id=readable(message_id),
+        text=readable(text),
+        senders=tuple(str(jid).split("@")[0].split(":")[0] for jid in senders if jid),
+    )
+
+
+_WRAPPERS = (
+    "ephemeralMessage",
+    "viewOnceMessage",
+    "viewOnceMessageV2",
+    "viewOnceMessageV2Extension",
+    "documentWithCaptionMessage",
+)
 
 
 def _text(message: Mapping[str, Any]) -> str:
     # Mensagens temporárias e de visualização única vêm embrulhadas.
-    for wrapper in ("ephemeralMessage", "viewOnceMessage", "viewOnceMessageV2", "documentWithCaptionMessage"):
-        inner = message.get(wrapper)
-        if isinstance(inner, Mapping) and isinstance(inner.get("message"), Mapping):
-            return _text(inner["message"])
+    for _ in range(5):
+        inner = next((message[name] for name in _WRAPPERS if isinstance(message.get(name), Mapping)), None)
+        if inner is None or not isinstance(inner.get("message"), Mapping):
+            break
+        message = inner["message"]
     if message.get("conversation"):
         return str(message["conversation"]).strip()
     for name, field in (
@@ -151,6 +183,7 @@ class WhatsAppSender:
     def __init__(self, config: WhatsAppConfig | None = None, transport: Transport | None = None) -> None:
         self.config = config or WhatsAppConfig.from_env()
         self._transport = transport or HttpTransport()
+        self._sends: deque[float] = deque(maxlen=MAX_SENDS)
 
     def send(self, to_address: str, body: str) -> SendResult:
         # A trava vem antes de tudo, inclusive de saber se a Evolution está configurada.
@@ -159,6 +192,10 @@ class WhatsAppSender:
             return SendResult("simulated", blocked)
         if not self.config.configured:
             return SendResult("failed", "not_configured")
+        now = time.monotonic()
+        if len(self._sends) == MAX_SENDS and now - self._sends[0] < SENDS_WINDOW_SECONDS:
+            return SendResult("failed", "too_many")
+        self._sends.append(now)
         try:
             self._transport.send_text(config=self.config, to_address=to_address, body=body)
         except Exception as exc:  # rede fora, 4xx, 5xx: o caso continua no painel

@@ -2,7 +2,6 @@ from app.auth.dependencies import (
     get_current_user,
     require_admin,
     require_authenticated_user,
-    require_role,
     require_sensitive_access,
 )
 from app.auth.models import AuthAuditLog, AuthUser, OAuthAccount, PublicUser, UserRole
@@ -20,6 +19,5 @@ __all__ = [
     "get_current_user",
     "require_admin",
     "require_authenticated_user",
-    "require_role",
     "require_sensitive_access",
 ]

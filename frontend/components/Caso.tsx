@@ -13,6 +13,12 @@ const AVISO = {
   failed: 'Falhou, avise você mesmo',
 }
 
+const MOTIVO: Record<string, string> = {
+  sender_is_contact: 'A mensagem veio do número do contato de confiança. O aviso não saiu para não responder a um golpista. Ligue para ele.',
+  too_many: 'Não enviado: já saíram 5 avisos nos últimos 10 minutos.',
+  interrupted: 'O envio começou e não houve confirmação. Avise você mesmo.',
+}
+
 export const quando = (data: string) =>
   new Date(data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 
@@ -63,7 +69,7 @@ export default function Caso({ caso, ocupado, onDecidir, onVoltar }: Props) {
           <h3>Aviso para {caso.guardian_alias}</h3>
           {caso.alert ? (
             <>
-              <p className="situacao-aviso">{AVISO[caso.alert.status]}</p>
+              <p className="situacao-aviso">{MOTIVO[caso.alert.reason ?? ''] ?? AVISO[caso.alert.status]}</p>
               <p className="texto-aviso">{caso.alert.body}</p>
             </>
           ) : (
