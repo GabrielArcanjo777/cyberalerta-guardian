@@ -11,6 +11,10 @@
   <a href="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">Página do projeto ↗</a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/screenshot-message.png" alt="Demo: três mensagens de exemplo, os sinais encontrados em cada uma e o risco somado" width="720">
+</p>
+
 ---
 
 ## O que é
@@ -29,30 +33,35 @@ A divisão real do trabalho, o que está verificado e o que não está: [`docs/c
 
 ## O que funciona hoje
 
-- `POST /analyze` retorna score de risco e sinais nomeados, por motor de regras determinísticas.
+- Um motor de regras só, usado pelo webhook, pelo `POST /analyze` e pelas telas: a mesma mensagem dá o mesmo score em todos.
+- Consentimento: sem opt-in ativo em `/whatsapp-setup`, o webhook descarta a mensagem sem analisar nem gravar o conteúdo.
+- O alerta usa o nome cadastrado da pessoa protegida. O nome que o remetente escolheu no WhatsApp nunca entra no texto.
 - Painel web (Next.js) com casos, timeline e feedback.
 - Login local com Argon2id, MFA/TOTP e RBAC.
 - App Android (Kotlin/Compose) que recebe push pelo contato de confiança.
 - Casca Windows em Tauri reaproveitando o painel.
-- CI no GitHub Actions: `ruff` + `pytest` (371 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (28 testes) e testes unitários do Android.
+- CI no GitHub Actions: `ruff` + `pytest` (411 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (45 testes) e testes unitários do Android.
 
 ## O que não funciona
 
 - O pipeline com LLM existe e foi testado, mas **não decide nada**. Quem cria caso e notifica é o motor de regras.
 - WhatsApp via Evolution API é integração não oficial. Risco real de bloqueio do número.
 - Multi-tenant incompleto: `devices` e `notifications` isolam por organização; `Case`, `ProtectedPerson` e `Guardian` não.
-- `/intake`, `/integrations` e `/ml-lab` chamam endpoints que não existem mais no backend (`/intake/*`, `/connectors/*`, `/analisar*`) e mostram resultado demonstrativo fixo, marcado como "Modo demonstração".
+- `/dashboard`, `/pilot`, `/global` e `/help-network` mostram conteúdo fixo de demonstração, não dados do backend.
+- As regras só leem português.
 - Persistência só em SQLite.
 - Rate limit e idempotência ficam em memória — não sobrevivem a restart nem a múltiplos workers.
 - Android e Windows com build de debug, sem assinatura.
 - Sem observabilidade, sem logging estruturado, sem teste com usuários.
 - O dataset de 305 mensagens é sintético e gerado por IA. Os números medidos nele não valem como métrica de mundo real.
-- Nesse dataset, o alerta ao contato de confiança pega só 16 de 150 golpes (com zero alarme falso). É uma escolha — alerta falso faz a família parar de ouvir —, mas significa que a maior parte dos golpes vira caso para revisão, não alerta. Ver [`docs/metrics_v1.md`](docs/metrics_v1.md).
+- Nesse dataset, o alerta ao contato de confiança pega só 20 de 150 golpes (com zero alarme falso). É uma escolha — alerta falso faz a família parar de ouvir —, mas significa que a maior parte dos golpes vira caso para revisão, não alerta. Ver [`docs/metrics_v1.md`](docs/metrics_v1.md).
 
 ## Arquitetura
 
 ```text
 WhatsApp autorizado ──► Evolution API ──► webhook FastAPI (/webhook/evolution)
+                                              │
+              sem consentimento ativo: descarta e para aqui
                                               │
                                normaliza o texto, aplica as regras
                                               │
@@ -88,7 +97,8 @@ npm ci
 npm run dev
 ```
 
-- `http://localhost:3000/assisted-demo` — demo guiada, sem dados reais
+- `http://localhost:3000/assisted-demo` — três mensagens de exemplo e a conta de cada uma
+- `http://localhost:3000/before-pix` — analisa a mensagem que você colar
 - `http://localhost:8000/docs` — Swagger
 
 Fluxo principal num comando, em memória e sem rede (mensagem → sinais → caso → alerta **simulado** ao contato de confiança):
@@ -117,6 +127,7 @@ apps/android-companion/  Kotlin/Compose — app do contato de confiança
 apps/windows-shell/      Tauri — casca desktop
 docs/                    arquitetura, setup, métricas, decisões, histórico
 demandas/                pedidos com especificação, evidência e entrega
+scripts/fonte/           script que desenha a Pausa, a fonte de títulos do projeto
 .agents/skills/          procedimentos reutilizáveis (verificar, e2e, dataset)
 AGENTS.md                regras para quem (pessoa ou agente) for mexer no código
 ```
