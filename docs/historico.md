@@ -75,3 +75,4 @@ Branch `melhorias-auditoria`. Auditoria completa (ruff, pytest, tsc, eslint, Pla
 > Nota: o repositório público tem o histórico condensado num único commit. Os hashes citados nas fases 1–6 vêm do repositório original e não existem aqui (`git show <hash>` não funciona neste clone).
 
 - Alerta em `DRY_RUN` sem Evolution configurada aparecia como **falha** (`status=failed`, `guardian_notified=false`) em vez de simulado. O gate de envio agora é avaliado antes da configuração do canal (ADR-010). Teste: `backend/app/tests/test_fluxo_demo_dry_run.py`.
+- Home quebrava a hidratação em todo carregamento no `npm run dev`: um overlay de diagnóstico (`MotionDiagnostic`) lia `window` durante o render e ainda aparecia na tela da demo. Removido. Teste: `frontend/e2e/hydration.spec.ts`.
