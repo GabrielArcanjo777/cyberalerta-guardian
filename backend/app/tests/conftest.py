@@ -8,6 +8,19 @@ default `mock` adapter and no database file created on disk.
 
 import os
 
+import pytest
+
 os.environ["CYBERALERTA_DISABLE_DOTENV"] = "1"
 os.environ["STORAGE_BACKEND"] = "memory"
 os.environ.setdefault("APP_ENV", "test")
+
+
+@pytest.fixture
+def consentimento_ativo():
+    """Opt-in aceito para a pessoa protegida; volta a pendente no fim do teste."""
+    from app.consent import ConsentAcceptRequest, ConsentRevokeRequest, ConsentService
+
+    service = ConsentService()
+    service.accept(ConsentAcceptRequest(protected_person_alias="Dona Lucia"))
+    yield service
+    service.revoke(ConsentRevokeRequest())

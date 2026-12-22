@@ -24,6 +24,10 @@ class ConsentScope(str, Enum):
     DEMO_CHANNEL = "demo_channel"
 
 
+# O MVP atende uma pessoa protegida por instalacao; webhook e console usam o mesmo id.
+DEFAULT_PROTECTED_PERSON_ID = "demo-protected-person"
+
+
 class ConsentEventType(str, Enum):
     ACCEPTED = "accepted"
     REVOKED = "revoked"
@@ -85,8 +89,9 @@ class ConsentEvent(BaseModel):
 
 
 class ConsentAcceptRequest(BaseModel):
-    protected_person_id: str = "demo-protected-person"
-    protected_person_alias: str = "Dona Lucia"
+    protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID
+    # Vai para o texto do alerta: curto e numa linha so.
+    protected_person_alias: str = Field(default="Dona Lucia", min_length=1, max_length=60, pattern=r"^[^\r\n]+$")
     guardian_id: Optional[str] = None
     guardian_alias: Optional[str] = "Gabriel"
     channel_provider: str = "mock"
@@ -96,19 +101,19 @@ class ConsentAcceptRequest(BaseModel):
 
 
 class ConsentRevokeRequest(BaseModel):
-    protected_person_id: str = "demo-protected-person"
+    protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID
     actor: str = "guardian_console"
     reason: Optional[str] = "Consentimento revogado pelo responsavel."
 
 
 class ConsentBotActivationRequest(BaseModel):
-    protected_person_id: str = "demo-protected-person"
+    protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID
     actor: str = "guardian_console"
     reason: Optional[str] = None
 
 
 class ConsentScopeUpdateRequest(BaseModel):
-    protected_person_id: str = "demo-protected-person"
+    protected_person_id: str = DEFAULT_PROTECTED_PERSON_ID
     scopes: List[ConsentScope]
     actor: str = "guardian_console"
     reason: Optional[str] = "Escopos de consentimento atualizados."

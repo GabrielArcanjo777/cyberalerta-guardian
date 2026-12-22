@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from typing import Any, Mapping
 from uuid import uuid4
 
+from app.channel_adapters.channel_ingress_service import protected_alias_for
 from app.channel_adapters import (
     ChannelAdapter,
     ChannelProvider,
@@ -389,10 +390,8 @@ class ProtectedBotService(OutboundAuditMixin):
             case = self.event_model.repositories.cases.get(ingress_result.case_id)
 
         if not ingress_result.duplicate and assessment is not None:
-            resolved_protected_alias = (
-                protected_person_alias
-                or ingress_result.inbound.profile_name
-                or ingress_result.inbound.from_address
+            resolved_protected_alias = protected_alias_for(
+                ingress_result.inbound, protected_person_alias
             )
             stored_message = (
                 self.event_model.repositories.messages.get(ingress_result.message_id)

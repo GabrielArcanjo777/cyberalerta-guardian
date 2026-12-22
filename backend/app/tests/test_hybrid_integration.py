@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
+import pytest
 from app.channel_adapters.evolution_demo_adapter import (
     EvolutionDemoAdapter,
     EvolutionDemoConfig,
@@ -20,6 +21,8 @@ from app.llm.models import (
 )
 from app.llm.providers.mock_provider import MockLLMProvider
 from app.llm.service import LLMAnalysisService
+
+pytestmark = pytest.mark.usefixtures("consentimento_ativo")
 
 SENDER = "5511999990001"
 TRUSTED = "5511888880001"

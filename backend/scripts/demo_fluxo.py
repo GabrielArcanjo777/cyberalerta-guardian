@@ -28,12 +28,15 @@ from app.channel_adapters.evolution_demo_adapter import (  # noqa: E402
     EvolutionDemoAdapter,
     EvolutionDemoConfig,
 )
+from app.consent import ConsentAcceptRequest, ConsentService  # noqa: E402
 from app.event_model import EventModelService  # noqa: E402
 from app.evolution_demo import EvolutionDemoService  # noqa: E402
+from app.storage.memory import ConsentMemoryStore  # noqa: E402
 
 # Números fictícios (faixa de teste usada em toda a suíte).
 REMETENTE = "5511999990001"
 CONTATO_DE_CONFIANCA = "5511888882222"
+PESSOA_PROTEGIDA = "Dona Lúcia"
 
 MENSAGENS = [
     (
@@ -41,6 +44,7 @@ MENSAGENS = [
         "Mae, troquei de numero. Preciso de um Pix urgente agora. Nao liga, "
         "me manda o codigo que chegou por SMS.",
     ),
+    ("banco", "Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear."),
     ("link", "Voce ganhou um premio! Resgate aqui: bit.ly/xz9-premio"),
     ("normal", "Oi, chego em casa umas 19h. Beijo!"),
 ]
@@ -88,9 +92,18 @@ def main() -> int:
 
     adapter = AdapterQueMostraOAlerta(config=config, transport=TransporteProibido())
     event_model = EventModelService.in_memory()
-    service = EvolutionDemoService(adapter=adapter, event_model=event_model)
+    consentimento = ConsentService(event_model.event_bus, store=ConsentMemoryStore())
+    service = EvolutionDemoService(
+        adapter=adapter, event_model=event_model, consent_service=consentimento
+    )
 
     print("CyberAlerta Guardian — demo do fluxo principal (DRY_RUN, sem rede)\n")
+    sem_opt_in = service.handle_webhook(_payload("DEMO-0", MENSAGENS[0][1]))
+    assert sem_opt_in.ignored and not sem_opt_in.case_created
+    print("[0] sem consentimento: mensagem descartada, nada analisado nem gravado")
+    consentimento.accept(ConsentAcceptRequest(protected_person_alias=PESSOA_PROTEGIDA))
+    print(f"    consentimento registrado para: {PESSOA_PROTEGIDA}\n")
+
     for indice, (rotulo, texto) in enumerate(MENSAGENS, start=1):
         antes = len(adapter.alertas)
         resposta = service.handle_webhook(_payload(f"DEMO-{indice}", texto))

@@ -14,6 +14,20 @@ from app.event_model import AuditLog, EventModelService, Guardian, ProtectedPers
 
 
 SIMULATED_PROVIDERS = {ChannelProvider.MOCK, ChannelProvider.MOCK_WHATSAPP}
+UNREGISTERED_PERSON_ALIAS = "Pessoa protegida"
+
+
+def protected_alias_for(inbound: InboundMessage, registered_alias: Optional[str]) -> str:
+    """Apelido da pessoa protegida.
+
+    Em canal real, ``profile_name`` e o nome que o remetente escolheu: nunca pode
+    virar o nome da pessoa protegida. So nos simuladores ele e um dado da demo.
+    """
+    if registered_alias:
+        return registered_alias
+    if inbound.provider in SIMULATED_PROVIDERS:
+        return inbound.profile_name or inbound.from_address
+    return UNREGISTERED_PERSON_ALIAS
 
 
 class ChannelIngressService:
@@ -55,7 +69,7 @@ class ChannelIngressService:
             self._record_channel_audit("ChannelInboundDuplicate", inbound)
             return ChannelIngressResult(inbound=inbound, duplicate=True)
 
-        protected_person_alias_value = protected_person_alias or inbound.profile_name or inbound.from_address
+        protected_person_alias_value = protected_alias_for(inbound, protected_person_alias)
         protected_person = (
             ProtectedPerson(
                 protected_person_id=inbound.protected_person_id,
