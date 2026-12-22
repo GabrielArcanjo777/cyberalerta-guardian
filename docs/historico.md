@@ -67,3 +67,11 @@ Demanda [`002-e2e-e-android-no-ci`](../demandas/002-e2e-e-android-no-ci/README.m
 - Android: o job morria no `setup-android` tentando instalar o pacote `tools`, que não existe mais.
 - `docs/metrics_v1.md` estava desatualizado desde julho. Regenerado: o alerta pega 16 de 150 golpes (antes registrava 15).
 - Skills reutilizáveis em `.agents/skills/`, este histórico e `referencias.md`.
+
+## Fase 7 — Auditoria e fluxo demo ponta a ponta (22/dez/2026)
+
+Branch `melhorias-auditoria`. Auditoria completa (ruff, pytest, tsc, eslint, Playwright) e correções pequenas para o fluxo principal funcionar em modo demo.
+
+> Nota: o repositório público tem o histórico condensado num único commit. Os hashes citados nas fases 1–6 vêm do repositório original e não existem aqui (`git show <hash>` não funciona neste clone).
+
+- Alerta em `DRY_RUN` sem Evolution configurada aparecia como **falha** (`status=failed`, `guardian_notified=false`) em vez de simulado. O gate de envio agora é avaliado antes da configuração do canal (ADR-010). Teste: `backend/app/tests/test_fluxo_demo_dry_run.py`.

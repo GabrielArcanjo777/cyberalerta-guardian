@@ -327,7 +327,15 @@ class EvolutionDemoAdapter:
         return ChannelReceiveResult(inbound=message, accepted=True)
 
     def sendMessage(self, message: OutboundMessage) -> OutboundMessageResult:
-        if not self.config.can_send:
+        # SAFETY GATE: never touch the WhatsApp network unless real sending is
+        # explicitly enabled AND the recipient is allow-listed. Suppressed sends
+        # are simulated (no retry) so no real message ever reaches a contact.
+        # The gate is checked BEFORE the Evolution configuration: in DRY_RUN
+        # (the default demo posture) the alert is simulated even when no
+        # Evolution instance is configured, instead of being reported as a
+        # retryable failure.
+        blocked_reason = self.config.real_send_blocked_reason(message.to_address)
+        if not blocked_reason and not self.config.can_send:
             return OutboundMessageResult(
                 provider=self.provider,
                 providerMessageId=f"evolution-demo-not-configured-{uuid4().hex}",
@@ -337,10 +345,6 @@ class EvolutionDemoAdapter:
                 retryable=True,
                 raw={"reason": "evolution_demo_not_configured"},
             )
-        # SAFETY GATE: never touch the WhatsApp network unless real sending is
-        # explicitly enabled AND the recipient is allow-listed. Suppressed sends
-        # are simulated (no retry) so no real message ever reaches a contact.
-        blocked_reason = self.config.real_send_blocked_reason(message.to_address)
         if blocked_reason:
             return OutboundMessageResult(
                 provider=self.provider,
