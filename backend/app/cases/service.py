@@ -45,6 +45,7 @@ class CaseService:
             protected_person_alias=protected_person_alias,
             guardian_alias=guardian_alias,
             message=message,
+            marks=analysis.marks if message else [],
             score=analysis.score,
             level=analysis.level,
             signals=[Signal(id=rule.id, label=rule.label, weight=rule.weight) for rule in analysis.rules],
@@ -77,6 +78,7 @@ class CaseService:
 
     def list(self) -> CaseList:
         cases = [Case.model_validate_json(payload) for payload in self._store.list_cases()]
+        cases.sort(key=lambda case: case.created_at, reverse=True)
         signals = Counter(signal.label for case in cases for signal in case.signals)
         return CaseList(
             summary=Summary(

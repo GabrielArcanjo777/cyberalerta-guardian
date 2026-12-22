@@ -131,9 +131,8 @@ def main() -> int:
         esperar(PAINEL, painel, "O painel")
 
         print(f"\nGuardian ligado em {PAINEL}")
-        print(f"  1. Crie sua conta:        {PAINEL}/login")
-        print(f"  2. Autorize a análise:    {PAINEL}/whatsapp-setup")
-        print(f"  3. Simule um caso:        {PAINEL}/family-console")
+        print("  1. Crie sua conta. Ela fica só neste computador.")
+        print("  2. Clique em Carregar casos de teste.")
         print("Ctrl+C desliga tudo.\n")
         if not args.sem_abrir:
             webbrowser.open(PAINEL)

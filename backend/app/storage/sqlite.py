@@ -72,7 +72,7 @@ class Storage:
         return rows[0]["payload"] if rows else None
 
     def list_cases(self) -> list[str]:
-        return [row["payload"] for row in self._db.execute("SELECT payload FROM cases ORDER BY updated_at DESC")]
+        return [row["payload"] for row in self._db.execute("SELECT payload FROM cases")]
 
     def delete_test_cases(self) -> None:
         self._db.execute("DELETE FROM cases WHERE is_test = 1")

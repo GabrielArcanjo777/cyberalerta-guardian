@@ -6,17 +6,15 @@
 #   * Segredos são OBRIGATÓRIOS (${VAR:?...}); o compose falha sem eles.
 #   * Nada de dados é publicado no host: só frontend e backend, e apenas em
 #     127.0.0.1 (o Cloudflare Tunnel conecta no localhost do servidor).
-#   * Postgres, Redis, Evolution e a UI do n8n NÃO expõem portas.
+#   * Postgres, Redis e Evolution NÃO expõem portas.
 #   * Três redes isolam as camadas: edge / backend_private / data_private.
-#   * Defaults seguros: DRY_RUN=true, envio real desligado, shadow no LLM.
+#   * Defaults seguros: DRY_RUN=true, envio real desligado.
 #
-# Uso (ver docs/server-deployment.md):
+# Uso (ver docs/servidor.md):
 #   Validar:  docker compose --env-file .env.server -f compose.server.yml config
 #   Subir:    docker compose --env-file .env.server -f compose.server.yml up -d --build
-#   Com n8n:  docker compose --env-file .env.server -f compose.server.yml --profile n8n up -d
 #
-# Requer .env.server preenchido (a partir de .env.server.example) e, para o
-# perfil n8n, .env.n8n.
+# Requer .env.server preenchido (a partir de .env.server.example).
 # yaml-language-server: $schema=https://json.schemastore.org/docker-compose.json
 
 # ---- Blocos reutilizáveis --------------------------------------------------
@@ -86,6 +84,7 @@ services:
       # Endereço interno da Evolution (rede backend_private). Sobrescreve
       # qualquer valor do .env para evitar erro de operador.
       EVOLUTION_API_URL: http://evolution:8080
+      EVOLUTION_WEBHOOK_URL: http://backend:8000/webhook/evolution
       # Persistência local do backend (SQLite) no volume montado em /data.
       STORAGE_BACKEND: sqlite
       SQLITE_DATABASE_URL: sqlite:////data/cyberalerta_guardian.db
@@ -238,7 +237,7 @@ services:
       - data_private
     # Exceção de hardening: imagem não oficial (Baileys). Aplicamos
     # no-new-privileges, mas NÃO cap_drop/read_only/user para não arriscar
-    # quebra da sessão pareada. Ver docs/server-deployment.md.
+    # quebra da sessão pareada. Ver docs/servidor.md.
     security_opt:
       - no-new-privileges:true
     logging: *default-logging
@@ -249,45 +248,9 @@ services:
         reservations:
           memory: 256M
 
-  # ----------------------------------------------------------------------- n8n
-  # Orquestração opcional. DESLIGADO por padrão (profile). NÃO publica porta:
-  # o acesso é feito por túnel/porta local só quando explicitamente ativado.
-  n8n:
-    image: n8nio/n8n:1.66.0
-    container_name: cyberalerta-n8n
-    restart: unless-stopped
-    init: true
-    stop_grace_period: 20s
-    profiles:
-      - n8n
-    env_file:
-      - .env.server
-      - .env.n8n
-    environment:
-      # Escuta só no loopback do container; exposição controlada por túnel.
-      N8N_LISTEN_ADDRESS: 127.0.0.1
-      N8N_PORT: "5678"
-      N8N_DIAGNOSTICS_ENABLED: "false"
-      N8N_HIRING_BANNER_ENABLED: "false"
-    volumes:
-      - n8n_data:/home/node/.n8n
-    networks:
-      - backend_private
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    logging: *default-logging
-    deploy:
-      resources:
-        limits:
-          memory: 512M
-        reservations:
-          memory: 128M
-
 # ---- Redes -----------------------------------------------------------------
 # edge            → camada voltada ao túnel (frontend + backend)
-# backend_private → app ↔ serviços internos (backend ↔ evolution/n8n)
+# backend_private → app ↔ serviços internos (backend ↔ evolution)
 # data_private    → apenas dados (postgres/redis/evolution); sem saída ao edge
 networks:
   edge:
@@ -302,10 +265,9 @@ networks:
 # ---- Volumes ---------------------------------------------------------------
 # Volumes nomeados (gerenciados pelo Docker). Dados críticos devem ficar no
 # SSD: garanta que o data-root do Docker esteja no SSD, ou relocalize estes
-# volumes (ver docs/server-deployment.md). O compose NÃO fixa caminhos físicos.
+# volumes (ver docs/servidor.md). O compose NÃO fixa caminhos físicos.
 volumes:
   backend_data:
   pgdata:
   redisdata:
   evolution_instances:
-  n8n_data:

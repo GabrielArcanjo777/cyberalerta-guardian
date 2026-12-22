@@ -9,7 +9,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,7 +72,7 @@ fun ContactScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
         )
         PrimaryButton("Salvar", { invalid = !onSave(name, phone) }, enabled = name.isNotBlank() && phone.isNotBlank())
-        if (contact != null) TextButton(onRemove) { Text("Remover contato") }
-        TextButton(onBack) { Text("Voltar") }
+        if (contact != null) LinkButton("Remover contato", onRemove)
+        LinkButton("Voltar", onBack)
     }
 }

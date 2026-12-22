@@ -12,7 +12,6 @@ CONFERENCIA = [
     json.loads(linha)
     for linha in (Path(rules.__file__).parent / "conferencia" / "conferencia.jsonl").read_text(encoding="utf-8").splitlines()
 ]
-EXEMPLOS = json.loads((RAIZ / "frontend" / "lib" / "exemplos.json").read_text(encoding="utf-8"))
 
 
 def test_pontos_e_sinais_de_todas_as_mensagens():
@@ -36,12 +35,23 @@ def test_qualidade_no_conjunto_de_teste():
     assert sum(s >= CASE_THRESHOLD for s in comuns) == 3
 
 
-@pytest.mark.parametrize("exemplo", EXEMPLOS, ids=lambda e: e["id"])
-def test_exemplos_do_site_sao_o_resultado_real(exemplo):
-    resultado = analyze(exemplo["message"])
-    assert exemplo["score"] == resultado.score
-    assert exemplo["level"] == resultado.level
-    assert exemplo["signals"] == [{"label": r.label, "weight": r.weight} for r in resultado.rules]
+def test_site_usa_o_mesmo_arquivo_de_regras():
+    # O GitHub Pages só publica docs/. Se mudar uma regra: cp backend/app/rules/regras/regras.json docs/
+    original = Path(rules.__file__).parent / "regras" / "regras.json"
+    assert (RAIZ / "docs" / "regras.json").read_bytes() == original.read_bytes()
+
+
+@pytest.mark.parametrize(
+    ("texto", "trechos"),
+    [
+        ("Mãe, troquei de número. Preciso fazer um Pix urgente.", ["troquei de número", "Pix", "urgente"]),
+        ("🚨🚨 URGENTE: faça o PIX já", ["URGENTE", "PIX"]),
+        ("Oi, beijo!", []),
+    ],
+)
+def test_marca_os_trechos_no_texto_original(texto, trechos):
+    utf16 = texto.encode("utf-16-le")
+    assert [utf16[a * 2 : b * 2].decode("utf-16-le") for a, b in analyze(texto).marks] == trechos
 
 
 @pytest.mark.parametrize(

@@ -96,3 +96,16 @@ Branch `demandas-003-004-e-telas`.
 - Saíram o `framer-motion`, os resultados simulados sem uso e cerca de 2 mil linhas de CSS.
 - `python iniciar.py` instala e liga tudo. Antes eram dois terminais, e o login do admin nunca funcionava seguindo o guia: a conta era criada na memória de outro processo.
 - Teste de ponta a ponta sem simular login nem API: conta nova, consentimento, golpe pelo webhook, caso no console e decisão (`frontend/e2e/consentimento.spec.ts`).
+
+## Fase 9 — Projeto enxuto e app que funciona no celular (22/dez/2026)
+
+Branch `simplifica-guardian`. Caminhos citados nas fases anteriores podem não existir mais.
+
+- App Android refeito: lê o WhatsApp e analisa no aparelho (ADR-013).
+- Um arquivo de regras para Python, Kotlin e JavaScript (ADR-014).
+- `/dashboard`, `/pilot`, `/global` e `/help-network`, que tinham conteúdo fixo, viraram o `/painel`, com casos de teste fictícios que passam pelas regras.
+- Saiu o que não decidia nada (ADR-015): o backend foi de 17,6 mil linhas para 3,4 mil, sem contar testes.
+- Site refeito como ferramenta (ADR-016).
+- O painel cria a instância da Evolution e liga o webhook. Antes nenhum guia dizia como fazer isso, e o QR code não aparecia numa instalação nova.
+- Mensagem repetida é reconhecida mesmo depois de reiniciar.
+- CI roda o app num Android emulado.

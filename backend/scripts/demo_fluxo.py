@@ -4,7 +4,6 @@ Uso, dentro de backend/:  python scripts/demo_fluxo.py
 """
 from __future__ import annotations
 
-import json
 import os
 import sys
 from pathlib import Path
@@ -18,7 +17,12 @@ from app.storage import Storage
 from app.whatsapp.channel import WhatsAppConfig, WhatsAppSender
 from app.whatsapp.service import GuardianService
 
-EXEMPLOS = Path(__file__).resolve().parents[2] / "frontend" / "lib" / "exemplos.json"
+MENSAGENS = [
+    "Mãe, troquei de número. Preciso fazer um Pix urgente.",
+    "Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.",
+    "Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio",
+    "Oi, chego em casa umas 19h. Beijo!",
+]
 
 
 class SemRede:
@@ -39,12 +43,10 @@ def main() -> int:
         sender=WhatsAppSender(WhatsAppConfig(trusted_contact="5511888882222", dry_run=True), SemRede()),
         keep_message=True,
     )
-    mensagens = [item["message"] for item in json.loads(EXEMPLOS.read_text(encoding="utf-8"))]
-    mensagens.append("Oi, chego em casa umas 19h. Beijo!")
 
-    print("Sem consentimento:", guardian.handle_webhook(_webhook("m0", mensagens[0])).outcome)
+    print("Sem consentimento:", guardian.handle_webhook(_webhook("m0", MENSAGENS[0])).outcome)
     guardian.consent.accept(ConsentAcceptRequest(protected_person_alias="Dona Lúcia", guardian_alias="Gabriel"))
-    for number, text in enumerate(mensagens, start=1):
+    for number, text in enumerate(MENSAGENS, start=1):
         result = guardian.handle_webhook(_webhook(f"m{number}", text))
         print(f"\n{text}\n  {result.score} pontos, {result.outcome}, aviso: {result.alert or 'não'}")
         if result.case_id:

@@ -20,6 +20,8 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # para o webhook chegar na API que roda fora do Docker
     env_file:
       - .env.evolution
     environment:

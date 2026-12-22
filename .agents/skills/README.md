@@ -7,7 +7,7 @@ O que um agente consegue executar neste repositório, e com qual comando. Se nã
 | Skill | Para quê |
 |---|---|
 | [`verificar-projeto`](verificar-projeto/SKILL.md) | mesma checagem do CI antes de abrir PR |
-| [`rodar-e2e`](rodar-e2e/SKILL.md) | testes Playwright com API e painel no ar |
+| [`rodar-e2e`](rodar-e2e/SKILL.md) | testes Playwright do site e do painel |
 | [`avaliar-dataset`](avaliar-dataset/SKILL.md) | medir o detector depois de mexer em regras |
 
 ## Rodar e verificar
@@ -15,14 +15,14 @@ O que um agente consegue executar neste repositório, e com qual comando. Se nã
 | Skill | Comando | Onde |
 |---|---|---|
 | Subir API | `python -m uvicorn main:app --reload --port 8000` | `backend/` |
-| Rodar testes backend | `python -m pytest app/tests -q` | `backend/` |
-| Rodar um teste | `python -m pytest app/tests/test_hybrid_policy.py -q` | `backend/` |
+| Rodar testes backend | `python -m pytest -q` | `backend/` |
+| Rodar um teste | `python -m pytest app/tests/test_regras.py -q` | `backend/` |
 | Typecheck frontend | `npx tsc --noEmit` | `frontend/` |
 | Lint frontend | `npm run lint` | `frontend/` |
 | Subir painel | `npm run dev` | `frontend/` |
-| Testes Android | `./gradlew testDevDebugUnitTest` | `apps/android-companion/` |
-| Avaliar dataset | `python scripts/evaluate_dataset.py` | `backend/` |
-| Criar admin | `python scripts/create_admin.py` | raiz do repo |
+| Testes Android | `./gradlew testDebugUnitTest` | `apps/android/` |
+| Medir as regras | `python scripts/medir_regras.py` | `backend/` |
+| Criar admin | `python iniciar.py --admin` | raiz do repo |
 | Demo do fluxo (sem rede) | `python scripts/demo_fluxo.py` | `backend/` |
 
 ## Nunca executar sem humano
