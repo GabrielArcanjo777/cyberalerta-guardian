@@ -41,6 +41,16 @@ Health backend: http://localhost:8000/health
 Swagger/OpenAPI: http://localhost:8000/docs
 ```
 
+## Demo do fluxo principal sem servidor
+
+Com a venv ativa, dentro de `backend/`:
+
+```bash
+python scripts/demo_fluxo.py
+```
+
+Roda o mesmo código do webhook `/webhook/evolution` em memória, com `DRY_RUN` forçado e um transporte que aborta se alguém tentar enviar pela rede. Mostra o caso criado e o texto do alerta simulado ao contato de confiança. Não lê `.env` e não grava nada.
+
 ## Como rodar o backend (passo a passo)
 
 ```bash

@@ -101,7 +101,13 @@ RISK_RULES = (
     RiskRule(
         signal="unknown_link",
         weight=20,
-        patterns=_patterns(r"https?://", r"\bwww\.", r"\blink\b"),
+        patterns=_patterns(
+            r"https?://",
+            r"\bwww\.",
+            r"\blink\b",
+            # Encurtadores sem "http(s)://" (ex.: "bit.ly/abc"), comuns em golpe.
+            r"\b(?:bit\.ly|tinyurl\.com|cutt\.ly|encurtador\.com\.br|is\.gd|goo\.gl|rebrand\.ly)/",
+        ),
     ),
     RiskRule(
         signal="password_or_code",

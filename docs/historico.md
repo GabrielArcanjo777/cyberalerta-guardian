@@ -67,3 +67,18 @@ Demanda [`002-e2e-e-android-no-ci`](../demandas/002-e2e-e-android-no-ci/README.m
 - Android: o job morria no `setup-android` tentando instalar o pacote `tools`, que não existe mais.
 - `docs/metrics_v1.md` estava desatualizado desde julho. Regenerado: o alerta pega 16 de 150 golpes (antes registrava 15).
 - Skills reutilizáveis em `.agents/skills/`, este histórico e `referencias.md`.
+
+## Fase 7 — Auditoria e fluxo demo ponta a ponta (22/dez/2026)
+
+Branch `melhorias-auditoria`. Auditoria completa (ruff, pytest, tsc, eslint, Playwright) e correções pequenas para o fluxo principal funcionar em modo demo.
+
+> Nota: o repositório público tem o histórico condensado num único commit. Os hashes citados nas fases 1–6 vêm do repositório original e não existem aqui (`git show <hash>` não funciona neste clone).
+
+- Alerta em `DRY_RUN` sem Evolution configurada aparecia como **falha** (`status=failed`, `guardian_notified=false`) em vez de simulado. O gate de envio agora é avaliado antes da configuração do canal (ADR-010). Teste: `backend/app/tests/test_fluxo_demo_dry_run.py`.
+- Home quebrava a hidratação em todo carregamento no `npm run dev`: um overlay de diagnóstico (`MotionDiagnostic`) lia `window` durante o render e ainda aparecia na tela da demo. Removido. Teste: `frontend/e2e/hydration.spec.ts`.
+- Preferência de movimento `system` virava `enabled` no script anti-flash do layout: com o SO pedindo movimento reduzido, a animação do hero rodava até a hidratação. Era a causa do teste `system + OS reduce` instável com 2 workers. Corrigido em `frontend/app/layout.tsx`; teste novo em `frontend/e2e/hydration.spec.ts`.
+- `/ml-lab` anunciava `POST /analisar` e `POST /analisar-url` como prontos, mas esses endpoints não existem no backend: a tela mostrava sempre o mesmo resultado fixo como se fosse análise real. Agora avisa "Modo demonstração" e aponta para `/before-pix` (que usa o `POST /analyze` real). Teste: `frontend/e2e/ml-lab.spec.ts`.
+- Job Android do CI ainda tinha `continue-on-error: true`, contra a ADR-008: três PRs do Dependabot quebravam o Android e apareciam verdes. O job passa a bloquear (estava verde na `main`).
+- Regra `unknown_link` não reconhecia link encurtado sem `http(s)://` (ex.: `bit.ly/xz9-premio`, exemplo usado na própria home): score 0. Agora reconhece encurtadores comuns. `evaluate_dataset.py` rodado: métricas do dataset v1 idênticas (16/0/134/155 no alerta; 87/3/63/152 no caso) — o dataset não tem link sem esquema. Teste: `backend/app/tests/test_regra_link_encurtado.py`.
+- `backend/scripts/demo_fluxo.py`: o fluxo principal (mensagem → sinais → caso → alerta simulado ao contato de confiança) num comando, em memória, sem `.env` e sem rede. Teste: `backend/app/tests/test_script_demo_fluxo.py`. README, `LOCAL_SETUP.md` e índice de skills atualizados (contagens: 371 testes backend, 28 e2e; `create_admin.py` fica na raiz, não em `backend/`).
+- Achados que dependem de decisão humana viraram demandas, sem mudança de código: [`003`](../demandas/003-home-promete-mais-que-o-detector/README.md) (home promete detecção que o motor não faz; dois motores de risco) e [`004`](../demandas/004-nome-do-remetente-no-alerta-e-consentimento/README.md) (nome do remetente entra no alerta; webhook não checa consentimento).

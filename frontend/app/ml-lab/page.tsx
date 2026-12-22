@@ -94,9 +94,9 @@ export default function MLLabPage(){
             <div className="text-2xl font-semibold tracking-tight text-slate-800">Ferramenta demonstrativa</div>
             <StatusRail
               items={[
-                {label:'Texto', value:'POST /analisar', tone:'ready'},
-                {label:'URL', value:'POST /analisar-url', tone:'ready'},
-                {label:'Status', value:'GET /ml/status', tone:'neutral'},
+                {label:'Texto', value:'POST /analisar · ausente no backend', tone:'warn'},
+                {label:'URL', value:'POST /analisar-url · ausente no backend', tone:'warn'},
+                {label:'Análise real', value:'POST /analyze em /before-pix', tone:'ready'},
               ]}
             />
           </div>
@@ -136,6 +136,12 @@ export default function MLLabPage(){
         </Card>
       </div>
 
+      {(textResult?.__mock || urlResult?.__mock) && (
+        <p role="status" data-testid="ml-lab-mock-notice" className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
+          Modo demonstração: o backend atual não tem esses endpoints, então o resultado abaixo é fixo e não depende do texto ou do link digitado. Para análise real, use a página Antes do Pix.
+        </p>
+      )}
+
       {(textResult || urlResult) && (
         <div className="grid gap-6 lg:grid-cols-2">
           {textResult && <MLScamIntelligenceCard ml={textResult} />}
@@ -146,7 +152,7 @@ export default function MLLabPage(){
       <Card className="border-dashed border-slate-200">
         <div className="app-label">Transparência</div>
         <p className="app-body-text mt-2 text-sm font-semibold">
-          O laboratório usa endpoints locais: POST /analisar, POST /analisar-url e GET /ml/status. Nenhuma API externa real é chamada nesta sprint.
+          Este laboratório chama POST /analisar e POST /analisar-url, que não existem no backend atual. Sem resposta, a tela mostra um resultado demonstrativo fixo. A análise real por regras está em POST /analyze (página Antes do Pix). Nenhuma API externa é chamada.
         </p>
       </Card>
     </PageShell>
