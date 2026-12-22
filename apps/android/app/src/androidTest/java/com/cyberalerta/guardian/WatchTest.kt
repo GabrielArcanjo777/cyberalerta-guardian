@@ -3,7 +3,13 @@ package com.cyberalerta.guardian
 import android.app.Notification
 import android.app.NotificationManager
 import android.os.Build
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.core.app.NotificationManagerCompat
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -14,12 +20,16 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Uma notificação de conversa de verdade passa pelo Android, chega no serviço e vira aviso. */
 @RunWith(AndroidJUnit4::class)
 class WatchTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
     private val app: GuardianApp = ApplicationProvider.getApplicationContext()
     private val manager = app.getSystemService(NotificationManager::class.java)
     private val listener = "${app.packageName}/${WhatsAppListener::class.java.name}"
@@ -62,9 +72,39 @@ class WatchTest {
         assertEquals("Desconhecido", saved.sender)
     }
 
+    /** O botão que a pessoa usa para conferir se a proteção funciona no celular dela. */
+    @Test
+    fun botaoTestarFazOAvisoAparecerSozinhoTodaVez() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            compose.onNodeWithText("Vigiando o seu WhatsApp.").assertIsDisplayed()
+            repeat(2) { round ->
+                compose.onNodeWithText("Testar agora").performScrollTo().performClick()
+                waitUntil("o aviso do teste não apareceu") { app.store.warnings.value.size == round + 1 }
+            }
+        }
+        waitUntil("a notificação não apareceu") { warnings().size == 2 }
+        assertEquals("Tem cara de golpe", warnings().first().notification.extras.getString(Notification.EXTRA_TITLE))
+    }
+
+    /** Se o serviço ficar parado, ao voltar ele lê o que chegou nesse meio-tempo. */
+    @Test
+    fun leOQueChegouEnquantoEstavaDesligado() {
+        shell("cmd notification disallow_listener $listener")
+        waitUntil("o serviço não desligou") {
+            app.packageName !in NotificationManagerCompat.getEnabledListenerPackages(app)
+        }
+        post("golpe", "Troquei de numero, faz um Pix urgente agora")
+        Thread.sleep(1_000)
+        assertEquals(emptyList<Any>(), app.store.warnings.value)
+        shell("cmd notification allow_listener $listener")
+        waitUntil("a mensagem antiga não foi lida") { app.store.warnings.value.isNotEmpty() }
+    }
+
     @Test
     fun conversaComumNaoAvisaNemFicaGuardada() {
+        val before = app.store.read.value
         post("comum", "Chego em casa umas 19h")
+        waitUntil("a mensagem comum não foi lida") { app.store.read.value == before + 1 }
         post("golpe", "Troquei de numero, faz um Pix urgente")
         waitUntil("o aviso não apareceu") { warnings().isNotEmpty() }
         assertEquals(listOf("Troquei de numero, faz um Pix urgente"), app.store.warnings.value.map { it.message })

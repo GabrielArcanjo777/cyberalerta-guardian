@@ -17,22 +17,29 @@ class GuardianViewModel(application: Application) : AndroidViewModel(application
     var draft by mutableStateOf("")
     var analysis by mutableStateOf<Analysis?>(null)
         private set
+    var writing by mutableStateOf(false)
     var editingContact by mutableStateOf(false)
     var watching by mutableStateOf(false)
+        private set
+    var canNotify by mutableStateOf(true)
         private set
     var askedToWatch by mutableStateOf(false)
 
     val contact = app.store.contact
     val warnings = app.store.warnings
+    val read = app.store.read
     val ifAlreadyHappened: List<String> = app.engine.ifAlreadyHappened
 
     fun refresh() {
         watching = app.packageName in NotificationManagerCompat.getEnabledListenerPackages(app)
+        canNotify = NotificationManagerCompat.from(app).areNotificationsEnabled()
     }
 
     fun analyze(message: String) {
         if (message.isNotBlank()) analysis = app.engine.analyze(message.trim())
     }
+
+    fun test() = app.notifier.postTest()
 
     fun open(warning: Warning) = analyze(warning.message)
 
@@ -43,6 +50,7 @@ class GuardianViewModel(application: Application) : AndroidViewModel(application
     fun closeAnalysis() {
         analysis = null
         draft = ""
+        writing = false
     }
 
     fun clearWarnings() = app.store.clearWarnings()

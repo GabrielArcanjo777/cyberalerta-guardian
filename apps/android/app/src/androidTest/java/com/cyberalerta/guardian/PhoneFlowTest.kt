@@ -64,6 +64,8 @@ class PhoneFlowTest {
     @Test
     fun digitarAnalisarEVerPorQue() {
         open().use {
+            compose.onNodeWithText("Ligue a proteção do WhatsApp.").assertIsDisplayed()
+            compose.onNodeWithText("Analisar uma mensagem à mão").performScrollTo().performClick()
             compose.onNodeWithText("Analisar").assertIsNotEnabled()
             compose.onNodeWithTag("mensagem").performTextInput(scam)
             compose.onNodeWithText("Analisar").performClick()

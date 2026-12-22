@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -23,14 +24,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,83 +37,79 @@ import com.cyberalerta.guardian.data.Contact
 import com.cyberalerta.guardian.data.Warning
 import com.cyberalerta.guardian.rules.Level
 
+private val OnGround = Color(0xFFC3DDD7)
+
 @Composable
 fun HomeScreen(
-    draft: String,
-    onDraft: (String) -> Unit,
-    onPaste: () -> Unit,
-    onAnalyze: () -> Unit,
     watching: Boolean,
+    canNotify: Boolean,
+    read: Int,
     showBlockedHelp: Boolean,
     onWatch: () -> Unit,
+    onTest: () -> Unit,
+    onOpenAppSettings: () -> Unit,
+    onOpenNotificationSettings: () -> Unit,
+    onWrite: () -> Unit,
     contact: Contact?,
     onEditContact: () -> Unit,
     warnings: List<Warning>,
     onOpenWarning: (Warning) -> Unit,
     onClearWarnings: () -> Unit,
 ) = Page {
-    Column(Modifier.background(Ground).statusBarsPadding().padding(20.dp, 28.dp, 20.dp, 24.dp)) {
-        Text(
-            "Recebeu uma mensagem estranha?",
-            Modifier.semantics { heading() },
-            color = Color.White,
-            style = MaterialTheme.typography.headlineLarge,
-        )
-        OutlinedTextField(
-            value = draft,
-            onValueChange = onDraft,
-            modifier = Modifier.fillMaxWidth().padding(top = 20.dp).testTag("mensagem"),
-            label = { Text("Cole a mensagem aqui") },
-            minLines = 4,
-            maxLines = 10,
-            textStyle = MaterialTheme.typography.bodyLarge,
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
-                focusedTextColor = Ink,
-                unfocusedTextColor = Ink,
-                cursorColor = Ground,
-                focusedBorderColor = Electric,
-                unfocusedBorderColor = Color.White,
-                focusedLabelColor = Ground,
-                unfocusedLabelColor = Color(0xFF3F5550),
-            ),
-        )
-        Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            HeaderButton("Colar", onPaste, Modifier.weight(1f), filled = false)
-            HeaderButton("Analisar", onAnalyze, Modifier.weight(1.6f), filled = true, enabled = draft.isNotBlank())
+    Column(
+        Modifier.fillMaxWidth().background(Ground).statusBarsPadding().padding(20.dp, 32.dp, 20.dp, 28.dp),
+        Arrangement.spacedBy(16.dp),
+    ) {
+        when {
+            !watching -> {
+                Headline("Ligue a proteção do WhatsApp.")
+                Paragraph(
+                    "Depois disso é automático: o Guardian lê cada mensagem que chega e avisa na hora se parecer golpe.",
+                )
+                Paragraph("Nada sai do celular. O app não tem acesso à internet.")
+                HeaderButton("Ativar", onWatch)
+                Paragraph("Na tela que abrir, ligue a chave do Guardian e volte para cá.")
+            }
+            !canNotify -> {
+                Headline("Falta deixar o Guardian avisar.")
+                Paragraph("Ele já lê as mensagens, mas as notificações dele estão desligadas neste celular.")
+                HeaderButton("Ligar notificações", onOpenNotificationSettings)
+            }
+            else -> {
+                Headline("Vigiando o seu WhatsApp.")
+                Paragraph(readText(read))
+                HeaderButton("Testar agora", onTest)
+                Paragraph("O teste cria uma mensagem falsa de golpe. O aviso tem que aparecer sozinho.")
+            }
         }
     }
 
-    Section("Vigiar o WhatsApp") {
-        Text(
-            if (watching) {
-                "Ativo. O Guardian lê as mensagens que chegam no WhatsApp e avisa quando vê sinais de golpe."
-            } else {
-                "O Guardian pode ler as notificações do WhatsApp e avisar você na hora. Nada sai do celular: " +
-                    "o app não tem acesso à internet."
-            },
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (!watching) {
-            SecondaryButton("Ativar", onWatch, Modifier.padding(top = 12.dp))
-        }
-        if (showBlockedHelp) {
+    if (showBlockedHelp) {
+        Section("O Android bloqueou?") {
             Text(
-                "Ficou bloqueado? Nas configurações do celular, abra Aplicativos, Guardian, toque nos três pontos " +
-                    "e em Permitir configurações restritas. Depois tente de novo.",
-                Modifier.padding(top = 12.dp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                "Isso acontece com app instalado fora da loja. Abra as informações do Guardian, toque nos três " +
+                    "pontos e em Permitir configurações restritas. Depois toque em Ativar de novo.",
                 style = MaterialTheme.typography.bodyMedium,
             )
+            SecondaryButton("Abrir informações do app", onOpenAppSettings, Modifier.padding(top = 12.dp))
         }
+        Divider()
     }
-    HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
+
+    if (warnings.isNotEmpty()) {
+        Section("Mensagens suspeitas") {
+            warnings.forEach { WarningRow(it) { onOpenWarning(it) } }
+            LinkButton("Apagar todas", onClearWarnings)
+        }
+        Divider()
+    }
 
     Section("Contato de confiança") {
         if (contact == null) {
-            Text("Quem você chama quando desconfia de uma mensagem.", style = MaterialTheme.typography.bodyMedium)
+            Text(
+                "Quando aparecer um golpe, um toque no aviso chama essa pessoa no WhatsApp.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
             SecondaryButton("Cadastrar", onEditContact, Modifier.padding(top = 12.dp))
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,43 +125,38 @@ fun HomeScreen(
             }
         }
     }
+    Divider()
 
-    if (warnings.isNotEmpty()) {
-        HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
-        Section("Mensagens suspeitas") {
-            warnings.forEach { WarningRow(it) { onOpenWarning(it) } }
-            LinkButton("Apagar todas", onClearWarnings)
-        }
+    Section("Chegou por SMS ou e-mail?") {
+        LinkButton("Analisar uma mensagem à mão", onWrite)
     }
     Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 }
 
-@Composable
-private fun HeaderButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier,
-    filled: Boolean,
-    enabled: Boolean = true,
-) {
-    val background = when {
-        !filled -> Color.White.copy(alpha = 0.12f)
-        enabled -> Electric
-        else -> Electric.copy(alpha = 0.35f)
-    }
-    Button(
-        onClick = onClick,
-        modifier = modifier.height(56.dp),
-        enabled = enabled,
-        shape = RoundedCornerShape(8.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = background,
-            contentColor = if (filled) Ink else Color.White,
-            disabledContainerColor = background,
-            disabledContentColor = Ink.copy(alpha = 0.7f),
-        ),
-    ) { Text(text) }
+private fun readText(read: Int) = when (read) {
+    0 -> "Esperando a primeira mensagem chegar."
+    1 -> "1 mensagem lida até agora."
+    else -> "$read mensagens lidas até agora."
 }
+
+@Composable
+private fun Headline(text: String) =
+    Text(text, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineLarge)
+
+@Composable
+private fun Paragraph(text: String) = Text(text, color = OnGround, style = MaterialTheme.typography.bodyLarge)
+
+@Composable
+private fun HeaderButton(text: String, onClick: () -> Unit) = Button(
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+    shape = RoundedCornerShape(8.dp),
+    colors = ButtonDefaults.buttonColors(containerColor = Electric, contentColor = Ink),
+) { Text(text) }
+
+@Composable
+private fun Divider() =
+    HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {

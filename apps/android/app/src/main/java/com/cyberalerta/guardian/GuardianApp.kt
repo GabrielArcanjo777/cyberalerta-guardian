@@ -9,5 +9,6 @@ import com.cyberalerta.guardian.watch.Notifier
 class GuardianApp : Application() {
     val engine by lazy { RuleEngine(assets.open("regras.json").bufferedReader().use { it.readText() }) }
     val store by lazy { Store(this) }
-    val inbox by lazy { Inbox(engine, store, Notifier(this)) }
+    val notifier by lazy { Notifier(this) }
+    val inbox by lazy { Inbox(engine, store, notifier) }
 }

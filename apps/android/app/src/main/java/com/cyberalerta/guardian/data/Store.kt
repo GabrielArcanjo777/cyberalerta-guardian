@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
+import kotlin.math.abs
 
 data class Contact(val name: String, val phone: String)
 
@@ -29,6 +30,17 @@ class Store(context: Context) {
     private val _warnings = MutableStateFlow(readWarnings())
     val warnings: StateFlow<List<Warning>> = _warnings
 
+    private val _read = MutableStateFlow(prefs.getInt(READ, 0))
+
+    /** Quantas mensagens já foram lidas. Só o número: o texto das comuns não é guardado. */
+    val read: StateFlow<Int> = _read
+
+    @Synchronized
+    fun countRead() {
+        _read.value += 1
+        prefs.edit().putInt(READ, _read.value).apply()
+    }
+
     fun saveContact(contact: Contact?) {
         prefs.edit()
             .putString(NAME, contact?.name)
@@ -43,7 +55,9 @@ class Store(context: Context) {
     @Synchronized
     fun clearWarnings() = saveWarnings(emptyList())
 
-    fun alreadyWarned(message: String): Boolean = _warnings.value.any { it.message == message }
+    /** O Android reentrega notificações antigas quando o serviço reinicia. */
+    fun alreadyWarned(message: String, at: Long): Boolean =
+        _warnings.value.any { it.message == message && abs(it.at - at) < SAME_MESSAGE_MS }
 
     private fun saveWarnings(warnings: List<Warning>) {
         val json = JSONArray()
@@ -86,6 +100,8 @@ class Store(context: Context) {
         const val NAME = "contact_name"
         const val PHONE = "contact_phone"
         const val WARNINGS = "warnings"
+        const val READ = "read"
+        const val SAME_MESSAGE_MS = 10 * 60 * 1000
         const val MAX_WARNINGS = 50
     }
 }

@@ -18,7 +18,10 @@ class Inbox(
 
     @Synchronized
     fun receive(message: IncomingMessage) {
-        if (seen.put(message, Unit) != null || store.alreadyWarned(message.text)) return
+        if (seen.put(message, Unit) != null) return
+        val isTest = message.sender == Notifier.TEST_SENDER
+        if (!isTest && store.alreadyWarned(message.text, message.at)) return
+        if (!isTest) store.countRead()
         val analysis = engine.analyze(message.text)
         if (analysis.level == Level.LOW) return
         val warning = Warning(
