@@ -48,7 +48,14 @@ import {
 } from './types'
 import { apiFetch } from './platformFetch'
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+// O cookie de sessão só volta para a API se ela estiver no mesmo host da página.
+// Quem abre o painel em 127.0.0.1 precisa da API em 127.0.0.1, não em localhost.
+function localApiUrl(){
+  const host = typeof window !== 'undefined' && window.location.hostname === '127.0.0.1' ? '127.0.0.1' : 'localhost'
+  return `http://${host}:8000`
+}
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || localApiUrl()
 
 const API = API_URL
 

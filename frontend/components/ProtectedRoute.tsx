@@ -25,7 +25,7 @@ export default function ProtectedRoute({children}:ProtectedRouteProps){
       })
       .catch(()=>{
         if(!mounted) return
-        setError('Nao foi possivel validar a sessao.')
+        setError('A API não respondeu. Confirme se ela está no ar e recarregue a página.')
       })
       .finally(()=>{
         if(mounted) setLoading(false)
@@ -34,7 +34,7 @@ export default function ProtectedRoute({children}:ProtectedRouteProps){
   },[])
 
   if(loading){
-    return <div className="rounded-md border border-white/10 bg-white/[0.04] p-5 text-sm text-slate-300">Validando sessao...</div>
+    return <div className="rounded-md border border-white/10 bg-white/[0.04] p-5 text-sm text-slate-300">Verificando sua conta…</div>
   }
 
   if(error){
@@ -45,9 +45,9 @@ export default function ProtectedRoute({children}:ProtectedRouteProps){
     const loginHref = `/login?redirect=${encodeURIComponent(pathname)}`
     return (
       <div className="rounded-md border border-white/10 bg-white/[0.04] p-5 text-sm text-slate-300">
-        <p>Entre para acessar esta area.</p>
+        <p>Entre na sua conta para continuar.</p>
         <Link href={loginHref} className="mt-4 inline-flex min-h-10 items-center rounded-md border border-teal-300/40 bg-teal-300/[0.12] px-4 text-sm font-bold text-teal-50">
-          Ir para login
+          Entrar
         </Link>
       </div>
     )
