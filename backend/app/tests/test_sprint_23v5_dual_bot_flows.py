@@ -213,6 +213,6 @@ def test_v5_responsible_alert_template_uses_readable_context():
 
     assert body == (
         "Alerta Guardian: Maria recebeu uma mensagem com sinais de golpe. Risco: alto. "
-        "Sinais: Pix ou pagamento, numero novo, pedido para nao ligar. "
+        "Sinais: Pix ou pagamento, número novo, pedido para não ligar. "
         "Caso case-123. Acesse o caso para revisar."
     )

@@ -1,22 +1,21 @@
+import re
 from typing import List
+
+from app.services.text_normalization import normalize_text
+
+# Palavra inteira: "pai" nao pode casar com "pais" nem "mae" com "maestro".
+_PATTERNS = (
+    ("vinculo familiar", r"\b(pai|mae|filh[oa]|net[oa]|familia|prim[oa]|vo|avo|ti[oa])\b"),
+    ("urgencia", r"\b(urgent\w*|imediat\w*|agora|rapido|reuniao)\b"),
+    ("numero novo", r"\b(numero novo|novo numero|(troquei|mudei) de numero|celular quebrou)\b"),
+    ("pedido financeiro", r"\b(pix|transferencia|dinheiro|pagar)\b"),
+    ("pedido para nao ligar", r"\b(nao lig\w*|nao conte|so voce|isolamento)\b"),
+    ("promessa financeira", r"\b(taxa|emprego|ganhar dinheiro)\b"),
+)
+_COMPILED = tuple((label, re.compile(pattern)) for label, pattern in _PATTERNS)
 
 
 class ManipulationAnalysisAgent:
     def analyze(self, message: str) -> List[str]:
-        text = message.lower()
-        manipulations = []
-        if any(term in text for term in ["pai", "mae", "filho", "neto", "familia", "primo"]):
-            manipulations.append("vinculo familiar")
-        if any(term in text for term in ["urgente", "imediato", "agora", "rapido", "reuniao"]):
-            manipulations.append("urgencia")
-        if "numero novo" in text or "troquei de numero" in text or "celular quebrou" in text:
-            manipulations.append("numero novo")
-        if any(term in text for term in ["pix", "transferencia", "dinheiro", "pagar"]):
-            manipulations.append("pedido financeiro")
-        if any(term in text for term in ["nao liga", "nao conte", "so voce", "isolamento"]):
-            manipulations.append("pedido para nao ligar")
-        if any(term in text for term in ["taxa", "emprego", "ganhar dinheiro"]):
-            manipulations.append("promessa financeira")
-        if not manipulations:
-            manipulations.append("urgencia")
-        return manipulations
+        text = normalize_text(message)
+        return [label for label, pattern in _COMPILED if pattern.search(text)]

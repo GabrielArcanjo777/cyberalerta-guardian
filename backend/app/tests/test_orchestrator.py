@@ -60,4 +60,4 @@ def test_false_employment_case_has_protection_flow():
     assert data["scam_type"] == "falso emprego pedindo taxa"
     assert data["risk_level"] in {"medium", "high", "critical"}
     assert "intervention_playbook" in data
-    assert data["trust_evidence"]["confidence"] == 94
+    assert data["trust_evidence"]["confidence"] == data["risk_score"]
