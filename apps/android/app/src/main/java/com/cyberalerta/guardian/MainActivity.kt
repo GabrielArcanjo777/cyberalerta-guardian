@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -28,6 +29,7 @@ import com.cyberalerta.guardian.ui.ContactScreen
 import com.cyberalerta.guardian.ui.GuardianTheme
 import com.cyberalerta.guardian.ui.HomeScreen
 import com.cyberalerta.guardian.ui.ResultScreen
+import com.cyberalerta.guardian.ui.WriteScreen
 import com.cyberalerta.guardian.watch.WhatsAppListener
 
 class MainActivity : ComponentActivity() {
@@ -45,6 +47,7 @@ class MainActivity : ComponentActivity() {
             GuardianTheme {
                 val contact by model.contact.collectAsStateWithLifecycle()
                 val warnings by model.warnings.collectAsStateWithLifecycle()
+                val read by model.read.collectAsStateWithLifecycle()
                 val analysis = model.analysis
                 DarkStatusIcons(
                     when {
@@ -74,14 +77,26 @@ class MainActivity : ComponentActivity() {
                             onBack = model::closeAnalysis,
                         )
                     }
+                    model.writing -> {
+                        BackHandler { model.writing = false }
+                        WriteScreen(
+                            draft = model.draft,
+                            onDraft = { model.draft = it },
+                            onPaste = ::paste,
+                            onAnalyze = { model.analyze(model.draft) },
+                            onBack = { model.writing = false },
+                        )
+                    }
                     else -> HomeScreen(
-                        draft = model.draft,
-                        onDraft = { model.draft = it },
-                        onPaste = ::paste,
-                        onAnalyze = { model.analyze(model.draft) },
                         watching = model.watching,
+                        canNotify = model.canNotify,
+                        read = read,
                         showBlockedHelp = model.askedToWatch && !model.watching,
                         onWatch = ::startWatching,
+                        onTest = model::test,
+                        onOpenAppSettings = ::openAppSettings,
+                        onOpenNotificationSettings = ::openNotificationSettings,
+                        onWrite = { model.writing = true },
                         contact = contact,
                         onEditContact = { model.editingContact = true },
                         warnings = warnings,
@@ -147,6 +162,13 @@ class MainActivity : ComponentActivity() {
             start(list)
         }
     }
+
+    private fun openAppSettings() =
+        start(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+
+    private fun openNotificationSettings() = start(
+        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+    )
 
     private fun start(intent: Intent) {
         try {

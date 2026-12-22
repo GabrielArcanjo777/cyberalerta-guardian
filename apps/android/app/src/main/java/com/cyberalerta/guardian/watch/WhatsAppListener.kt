@@ -1,6 +1,7 @@
 package com.cyberalerta.guardian.watch
 
 import android.app.Notification
+import android.content.ComponentName
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.annotation.VisibleForTesting
@@ -13,9 +14,25 @@ data class IncomingMessage(val sender: String, val text: String, val at: Long)
 class WhatsAppListener : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
-        if (sbn.packageName !in watchedPackages) return
+        // Do próprio Guardian só interessa a mensagem do botão Testar agora.
+        val watched = if (sbn.packageName == packageName) {
+            sbn.notification.channelId == Notifier.TEST_CHANNEL
+        } else {
+            sbn.packageName in watchedPackages
+        }
+        if (!watched) return
         val inbox = (application as GuardianApp).inbox
         messagesIn(sbn.notification, sbn.postTime).forEach(inbox::receive)
+    }
+
+    /** Lê também o que chegou enquanto o serviço estava parado. */
+    override fun onListenerConnected() {
+        activeNotifications?.forEach(::onNotificationPosted)
+    }
+
+    /** Se o Android derrubar o serviço, pede para voltar. */
+    override fun onListenerDisconnected() {
+        requestRebind(ComponentName(this, WhatsAppListener::class.java))
     }
 
     companion object {
@@ -27,7 +44,7 @@ class WhatsAppListener : NotificationListenerService() {
 /** Mensagens recebidas que estão numa notificação. As que a própria pessoa mandou ficam de fora. */
 fun messagesIn(notification: Notification, postedAt: Long): List<IncomingMessage> {
     val ignored = Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT
-    if (notification.flags and ignored != 0 || notification.channelId == Notifier.CHANNEL) return emptyList()
+    if (notification.flags and ignored != 0) return emptyList()
 
     val style = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
     if (style != null) {

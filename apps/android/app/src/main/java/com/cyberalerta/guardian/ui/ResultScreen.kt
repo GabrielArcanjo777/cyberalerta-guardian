@@ -100,7 +100,7 @@ fun ResultScreen(
             }
             AlreadyHappened(ifAlreadyHappened)
         }
-        LinkButton("Analisar outra mensagem", onBack)
+        LinkButton("Voltar", onBack)
     }
     Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 }
