@@ -29,7 +29,7 @@ _URGENCY_SIGNALS = {"urgency", "emotional_pressure"}
 # scams targeting elderly people. Generic bank/company impersonation (a bank
 # call center persona with no fixed keyword) is still left to the LLM.
 _NEW_NUMBER_SIGNALS = {"new_number"}
-_INSTITUTIONAL_IMPERSONATION_SIGNALS = {"government_benefit_threat", "fake_legal_threat"}
+_INSTITUTIONAL_IMPERSONATION_SIGNALS = {"government_benefit_threat", "fake_legal_threat", "fake_bank"}
 
 # Weak scam-type hints derived from deterministic signals. The LLM refines these.
 _SIGNAL_SCAM_TYPES = {

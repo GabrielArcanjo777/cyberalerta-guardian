@@ -1,43 +1,24 @@
-from typing import Dict, List
+"""Um motor só: /analyze, chat simulado e webhook usam as mesmas regras e limiares."""
 
-SCORING_MAP: Dict[str, int] = {
-    "pix": 25,
-    "pagamento": 25,
-    "link suspeito": 15,
-    "senha": 30,
-    "codigo": 30,
-    "documento": 20,
-    "app remoto": 30,
-    "urgencia": 15,
-    "medo": 15,
-    "autoridade falsa": 15,
-    "vinculo familiar": 20,
-    "numero novo": 20,
-    "pedido para nao ligar": 15,
-    "nao contar": 15,
-    "promessa financeira": 15,
-    "taxa de emprego": 15,
-}
+from app.event_model.risk_assessment_service import (
+    CASE_CREATION_THRESHOLD,
+    HIGH_RISK_THRESHOLD,
+    score_text,
+)
+
+CRITICAL_THRESHOLD = 81
+ALREADY_ACTED_WEIGHT = 10
 
 
-def compute_score(action_type: str, manipulations: List[str], channel: str, already_acted: bool) -> int:
-    score = 0
-    if action_type in {"pix", "pagamento"}:
-        score += SCORING_MAP["pix"]
-    if channel == "whatsapp":
-        score += 5
-    for manipulation in manipulations:
-        score += SCORING_MAP.get(manipulation, 0)
-    if already_acted:
-        score += 10
-    return min(score, 100)
+def score_message(message: str, *, already_acted: bool = False) -> int:
+    return min(100, score_text(message) + (ALREADY_ACTED_WEIGHT if already_acted else 0))
 
 
 def determine_level(score: int) -> str:
-    if score <= 30:
-        return "low"
-    if score <= 60:
-        return "medium"
-    if score <= 80:
+    if score >= CRITICAL_THRESHOLD:
+        return "critical"
+    if score >= HIGH_RISK_THRESHOLD:
         return "high"
-    return "critical"
+    if score >= CASE_CREATION_THRESHOLD:
+        return "medium"
+    return "low"
