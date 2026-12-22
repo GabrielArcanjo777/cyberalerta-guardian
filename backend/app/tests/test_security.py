@@ -19,7 +19,7 @@ def test_protected_endpoint_requires_api_key_when_enabled():
         config.api_key_enabled = True
         config.cyberalerta_api_key = "dev-change-me"
 
-        response = client.get("/guardian-console/status")
+        response = client.get("/cases")
         assert response.status_code == 401
         assert response.json()["detail"] == "Unauthorized"
     finally:
@@ -35,7 +35,7 @@ def test_protected_endpoint_rejects_invalid_api_key_when_enabled():
         config.cyberalerta_api_key = "dev-change-me"
 
         response = client.get(
-            "/guardian-console/status",
+            "/cases",
             headers={"X-CyberAlerta-API-Key": "wrong-key"},
         )
         assert response.status_code == 403
@@ -53,7 +53,7 @@ def test_protected_endpoint_accepts_valid_api_key_when_enabled():
         config.cyberalerta_api_key = "dev-change-me"
 
         response = client.get(
-            "/guardian-console/status",
+            "/cases",
             headers={"X-CyberAlerta-API-Key": "dev-change-me"},
         )
         assert response.status_code == 200
@@ -75,16 +75,7 @@ def test_analyze_payload_too_long_returns_400():
     original_max = config.max_message_length
     try:
         config.max_message_length = 5
-        payload = {
-            "user_name": "Maria",
-            "age_group": "adult",
-            "trusted_contact_name": "João",
-            "trusted_contact_relation": "filho",
-            "action_type": "pix",
-            "channel": "whatsapp",
-            "message": "mensagem muito longa",
-            "already_acted": False,
-        }
+        payload = {"message": "mensagem muito longa"}
 
         response = client.post("/analyze", json=payload)
         assert response.status_code in {400, 413}

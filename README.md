@@ -1,85 +1,37 @@
-<p align="center">
-  <img src="frontend/public/cyberalerta-guardian-logo-banner.png" alt="CyberAlerta Guardian" width="560">
-</p>
+# CyberAlerta Guardian
 
-<h1 align="center">CyberAlerta Guardian</h1>
+[![CI](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml)
 
-<p align="center"><b>Analisa mensagens de um WhatsApp autorizado, aponta sinais de golpe e avisa um contato de confiança.</b></p>
+Mostra o que numa mensagem de WhatsApp costuma ser golpe, antes do Pix.
 
-<p align="center">
-  <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml"><img src="https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">Página do projeto ↗</a>
-</p>
+**[Testar no navegador](https://gabrielarcanjo777.github.io/cyberalerta-guardian/)**, no celular ou no computador, sem instalar nada.
 
-<p align="center">
-  <img src="docs/assets/screenshot-message.png" alt="Demo: três mensagens de exemplo, os sinais encontrados em cada uma e o risco somado" width="720">
-</p>
+![Site: a mensagem falsa de Pix com os trechos de golpe marcados em amarelo](docs/assets/og.png)
 
----
+## As três partes
 
-## O que é
+| Parte | O que faz | Precisa de |
+|---|---|---|
+| **Site** (`docs/`) | Analisa a mensagem que você colar. A conta roda no navegador e nada é enviado. | só o link |
+| **App Android** (`apps/android/`) | Lê as notificações do WhatsApp e avisa na hora. Não tem permissão de internet. | Android 8 ou mais novo |
+| **Painel** (`frontend/` e `backend/`) | Para cuidar de outra pessoa: cada golpe vira um caso e o contato de confiança é avisado. | Python, Node e, para o WhatsApp, Docker |
 
-Um projeto pessoal de estudo. Conecta um número de WhatsApp autorizado por QR code, lê as mensagens recebidas em silêncio e, quando encontra sinais de golpe (Pix suspeito, link falso, falso banco, pedido de código, urgência), registra um caso e manda alerta **apenas para o contato de confiança cadastrado**.
+As três usam o mesmo arquivo de regras, [`regras.json`](backend/app/rules/regras/regras.json), e dão os mesmos pontos em [332 mensagens de conferência](backend/app/rules/conferencia/conferencia.jsonl). Um teste em cada linguagem garante isso.
 
-O bot nunca responde ao remetente. A página pública apresenta o projeto e a demonstração local; o backend e os aplicativos não são um serviço hospedado nem estão disponíveis para usuários externos.
+## No celular
 
-## Como foi feito
+<img src="docs/assets/app-inicio.webp" width="240" alt="Tela inicial do app: vigiando o WhatsApp, com o botão de teste e uma mensagem suspeita"> <img src="docs/assets/app-golpe.webp" width="240" alt="Resultado: tem cara de golpe, com os trechos marcados">
 
-Construído com apoio intensivo de IA (LLM) na implementação. O objetivo foi aprender arquitetura, testes, segurança e integração entre plataformas — não lançar software.
+1. Entre no GitHub. Na aba [Actions](https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml), abra a última execução verde e baixe `guardian-apk`.
+2. Instale o APK no celular. Para trocar por uma versão nova, desinstale a antiga antes: cada versão de teste tem uma assinatura diferente.
+3. Abra o app, toque em **Ativar** e ligue a chave do Guardian. Se o Android bloquear, toque em **Abrir informações do app**, nos três pontos e em **Permitir configurações restritas**.
+4. Toque em **Testar agora**. O app cria uma mensagem falsa de golpe e o aviso precisa aparecer sozinho.
 
-Por isso este README lista o que **não** funciona com o mesmo peso do que funciona. Onde eu não sei explicar uma decisão, ela aparece em limitações, não em destaque.
+Depois disso não é preciso abrir o app: ele lê cada mensagem que chega e avisa se parecer golpe.
 
-A divisão real do trabalho, o que está verificado e o que não está: [`docs/como-foi-feito.md`](docs/como-foi-feito.md).
+O app nunca manda mensagem sozinho. O botão de avisar abre o WhatsApp com o texto pronto, e quem envia é você.
 
-## O que funciona hoje
-
-- Um motor de regras só, usado pelo webhook, pelo `POST /analyze` e pelas telas: a mesma mensagem dá o mesmo score em todos.
-- Consentimento: sem opt-in ativo em `/whatsapp-setup`, o webhook descarta a mensagem sem analisar nem gravar o conteúdo.
-- O alerta usa o nome cadastrado da pessoa protegida. O nome que o remetente escolheu no WhatsApp nunca entra no texto.
-- Painel web (Next.js) com casos, timeline e feedback.
-- Login local com Argon2id, MFA/TOTP e RBAC.
-- App Android (Kotlin/Compose) que recebe push pelo contato de confiança.
-- Casca Windows em Tauri reaproveitando o painel.
-- CI no GitHub Actions: `ruff` + `pytest` (416 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (46 testes) e testes unitários do Android.
-
-## O que não funciona
-
-- O pipeline com LLM existe e foi testado, mas **não decide nada**. Quem cria caso e notifica é o motor de regras.
-- WhatsApp via Evolution API é integração não oficial. Risco real de bloqueio do número.
-- Multi-tenant incompleto: `devices` e `notifications` isolam por organização; `Case`, `ProtectedPerson` e `Guardian` não.
-- `/dashboard`, `/pilot`, `/global` e `/help-network` mostram conteúdo fixo de demonstração, não dados do backend.
-- As regras só leem português.
-- Persistência só em SQLite.
-- Rate limit e idempotência ficam em memória — não sobrevivem a restart nem a múltiplos workers.
-- Android e Windows com build de debug, sem assinatura.
-- Sem observabilidade, sem logging estruturado, sem teste com usuários.
-- O dataset de 305 mensagens é sintético e gerado por IA. Os números medidos nele não valem como métrica de mundo real.
-- Nesse dataset, o alerta ao contato de confiança pega só 20 de 150 golpes (com zero alarme falso). É uma escolha — alerta falso faz a família parar de ouvir —, mas significa que a maior parte dos golpes vira caso para revisão, não alerta. Ver [`docs/metrics_v1.md`](docs/metrics_v1.md).
-
-## Arquitetura
-
-```text
-WhatsApp autorizado ──► Evolution API ──► webhook FastAPI (/webhook/evolution)
-                                              │
-              sem consentimento ativo: descarta e para aqui
-                                              │
-                               normaliza o texto, aplica as regras
-                                              │
-                                 score + sinais nomeados
-                       ┌──────────────────────┼─────────────────────────┐
-                  score < 40             score ≥ 40                risco HIGH (≥ 65)
-                  não vira caso       vira caso no painel       alerta ao contato de confiança
-                                         (Next.js)              (WhatsApp, atrás de DRY_RUN e allowlist)
-
-Em paralelo (modo sombra, padrão): PII removida → LLM opcional → Policy Engine.
-Só registra a decisão para comparação; não muda o alerta.
-```
-
-Detalhe por componente e status real em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
-## Como rodar
-
-Precisa de Python 3.11 ou mais novo e Node.js 22. Um comando instala o que falta, liga a API e o painel e abre o navegador:
+## Painel
 
 ```bash
 git clone https://github.com/GabrielArcanjo777/cyberalerta-guardian
@@ -87,72 +39,48 @@ cd cyberalerta-guardian
 python iniciar.py
 ```
 
-Na primeira vez leva alguns minutos. Depois:
+Crie a conta e clique em **Carregar casos de teste**: são mensagens inventadas que passam pelas regras de verdade. Para ligar um WhatsApp, siga [docs/instalar.md](docs/instalar.md).
 
-1. crie sua conta em `http://localhost:3000/login` (ela fica só no seu computador)
-2. autorize a análise em `http://localhost:3000/whatsapp-setup`
-3. clique em "Simular caso" em `http://localhost:3000/family-console`
+![Painel com casos de teste](docs/assets/painel.webp)
 
-Dá para testar sem conta: `/assisted-demo` mostra a conta de três mensagens e `/before-pix` analisa a que você colar. A documentação da API fica em `http://localhost:8000/docs`.
+## Como decide
 
-Fluxo principal num comando, em memória e sem rede (mensagem → sinais → caso → alerta **simulado** ao contato de confiança):
+Cada regra é um sinal com peso fixo: `Pix ou pagamento +25`, `número novo +20`, `código ou token +35`. A soma vai de 0 a 100.
 
-```bash
-cd backend
-python scripts/demo_fluxo.py
-```
+| Pontos | O que acontece |
+|---|---|
+| 0 a 39 | nada, e a mensagem não é guardada |
+| 40 a 64 | pede atenção e vira caso no painel |
+| 65 a 100 | alerta: o contato de confiança é avisado |
 
-Setup completo em [`docs/LOCAL_SETUP.md`](docs/LOCAL_SETUP.md).
+Quem mandou a mensagem nunca recebe resposta. No painel, sem a autorização da pessoa, a mensagem é descartada sem ser lida, e o envio real vem desligado. Ligado, são no máximo 5 avisos a cada 10 minutos.
+
+## O que não funciona
+
+- **Deixa golpe passar.** Em 150 golpes de teste, 20 dão alerta, 72 pedem atenção e 58 passam. Nas 155 mensagens comuns, nenhuma dá alerta e 3 pedem atenção. As mensagens são inventadas com ajuda de IA, então o número com golpe real pode ser outro ([metricas.md](docs/metricas.md)).
+- O WhatsApp do painel usa a Evolution API, que não é oficial. O número pode ser bloqueado.
+- O app lê o que aparece na notificação. Se a prévia estiver desligada, ou se a conversa estiver aberta na tela, ele não vê a mensagem.
+- As regras só entendem português.
+- O APK é de teste, sem assinatura de loja.
 
 ## Testes
 
 ```bash
-bash .agents/skills/verificar-projeto/scripts/verificar.sh   # ruff, pytest, tsc, eslint
-cd frontend && CI=1 npx playwright test                      # e2e (sobe API e painel)
-cd apps/android-companion && ./gradlew testDevDebugUnitTest  # Android (JDK 17)
+pip install -r backend/requirements-dev.txt
+cd frontend && npm ci && npx playwright install chromium
+
+cd backend && python -m pytest -q                        # regras, casos, travas de envio e login
+cd frontend && npx playwright test                       # site e painel, tela de computador e de celular
+cd apps/android && ./gradlew testDebugUnitTest           # regras em Kotlin
+cd apps/android && ./gradlew connectedDebugAndroidTest   # app num celular ou emulador
 ```
 
-## Estrutura
+O CI roda tudo, inclusive o app num Android emulado, onde uma notificação de conversa de verdade precisa virar aviso.
 
-```text
-iniciar.py               instala e liga tudo
-backend/                 FastAPI — API, motor de risco, auth, devices
-frontend/                Next.js — painel web e demo assistida
-apps/android-companion/  Kotlin/Compose — app do contato de confiança
-apps/windows-shell/      Tauri — casca desktop
-docs/                    arquitetura, setup, métricas, decisões, histórico
-demandas/                pedidos com especificação, evidência e entrega
-scripts/fonte/           script que desenha a Pausa, a fonte de títulos do projeto
-.agents/skills/          procedimentos reutilizáveis (verificar, e2e, dataset)
-AGENTS.md                regras para quem (pessoa ou agente) for mexer no código
-```
+## Mais
 
-## O que eu aprendi
+- [Como foi feito](docs/como-foi-feito.md), com o que foi feito com IA
+- [Arquitetura](docs/arquitetura.md), [decisões](docs/decisoes.md) e [histórico](docs/historico.md)
+- [Instalar](docs/instalar.md) e [servidor](docs/servidor.md)
 
-- **Regra decide, LLM sugere.** Um modelo pode ser enganado pelo próprio texto que analisa (prompt injection). Por isso quem dispara alerta é um motor de regras auditável; a LLM só entra como insumo ([ADR-002](docs/decisoes.md)).
-- **Precisão e recall puxam para lados opostos.** Subir o limiar do alerta zera o alarme falso, mas deixa golpe passar. Medir num dataset, mesmo sintético, tornou essa troca visível em vez de opinião.
-- **Build real acha bug que leitura não acha.** O app Android só compilou de verdade depois de dois erros que nenhuma revisão tinha pegado (`18f4b26`).
-- **CI verde não é CI passando.** Os jobs de e2e e Android falharam por dias com `continue-on-error` e ninguém viu. A causa do e2e era uma linha de configuração do Next ([demanda 002](demandas/002-e2e-e-android-no-ci/README.md)).
-- **Lint barato paga.** O primeiro `ruff` achou um `import` faltando que fazia um teste de segurança nunca falhar.
-- **Segurança é padrão, não opção.** Envio real desligado por padrão, allowlist de números e o bot nunca falando com o remetente evitam que um teste mal configurado vire mensagem para um desconhecido.
-
-## Para quem for mexer no código
-
-[`AGENTS.md`](AGENTS.md) diz o que pode e o que não pode, quando parar e chamar uma pessoa e o que é "pronto". O resto:
-
-| Pergunta | Arquivo |
-|---|---|
-| O que já foi feito? | [`docs/historico.md`](docs/historico.md) |
-| Por que foi feito assim? | [`docs/decisoes.md`](docs/decisoes.md) |
-| Como foi produzido (e o papel da IA)? | [`docs/como-foi-feito.md`](docs/como-foi-feito.md) |
-| Onde estão os limites? | [`docs/contexto.md`](docs/contexto.md) |
-| De onde vêm as referências? | [`docs/referencias.md`](docs/referencias.md) |
-| O que está pendente? | [`demandas/`](demandas/README.md) |
-
-## Aviso
-
-Não é ferramenta de vigilância. Roda apenas em conta própria ou com autorização explícita do titular. Não substitui banco, polícia, advogado ou canal oficial, e não promete detecção infalível — identifica sinais e avisa uma pessoa, que decide.
-
-## Licença
-
-[Elastic License 2.0](./LICENSE).
+Licença em [LICENSE](LICENSE). Fonte de texto: Onest, de Simpals (SIL OFL 1.1). Fonte de títulos: Pausa, desenhada para o projeto em `scripts/fonte/gerar_pausa.py`.

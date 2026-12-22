@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
-
 from fastapi import Depends, HTTPException, Request, status
 
 from app.auth.models import AuthUser, UserRole
@@ -34,17 +32,6 @@ def require_admin(user: AuthUser = Depends(require_authenticated_user)) -> AuthU
     if not user.mfa_enabled:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="MFA required")
     return user
-
-
-def require_role(roles: Iterable[UserRole]):
-    allowed = set(roles)
-
-    def dependency(user: AuthUser = Depends(require_authenticated_user)) -> AuthUser:
-        if user.role not in allowed:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-        return user
-
-    return dependency
 
 
 def require_sensitive_access(

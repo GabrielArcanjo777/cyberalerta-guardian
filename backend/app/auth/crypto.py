@@ -123,7 +123,7 @@ def verify_token(token: str | None, secret: str, *, expected_type: str | None = 
     try:
         body, signature = token.split(".", 1)
         expected = _b64url_encode(hmac_mod.new(secret.encode("utf-8"), body.encode("ascii"), hashlib.sha256).digest())
-        if not hmac_mod.compare_digest(signature, expected):
+        if not hmac_mod.compare_digest(signature.encode("utf-8", "replace"), expected.encode("ascii")):
             return None
         payload = json.loads(_b64url_decode(body).decode("utf-8"))
     except (ValueError, json.JSONDecodeError, UnicodeDecodeError):

@@ -3,177 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberAlerta Guardian: sinais de golpe no WhatsApp</title>
-  <meta name="description" content="O CyberAlerta Guardian procura sinais de golpe em mensagens de um WhatsApp autorizado e avisa um contato de confiança. Projeto de estudo de Gabriel Arcanjo.">
+  <title>CyberAlerta Guardian: antes do Pix, uma pausa</title>
+  <meta name="description" content="Cole a mensagem que pediu dinheiro, código ou clique e veja o que nela costuma ser golpe. Funciona no navegador, sem enviar nada.">
   <meta name="theme-color" content="#0b4a43">
   <link rel="canonical" href="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">
-  <meta property="og:title" content="CyberAlerta Guardian: sinais de golpe no WhatsApp">
-  <meta property="og:description" content="O CyberAlerta Guardian procura sinais de golpe em mensagens de um WhatsApp autorizado e avisa um contato de confiança. Projeto de estudo de Gabriel Arcanjo.">
+  <meta property="og:title" content="CyberAlerta Guardian: antes do Pix, uma pausa">
+  <meta property="og:description" content="Cole a mensagem que pediu dinheiro, código ou clique e veja o que nela costuma ser golpe.">
   <meta property="og:image" content="https://gabrielarcanjo777.github.io/cyberalerta-guardian/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mensagem falsa de Pix com três sinais marcados, somando 65 de 100 pontos.">
+  <meta property="og:image:alt" content="Mensagem falsa de Pix com os sinais de golpe marcados em amarelo.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/pausa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
+  <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#mensagem">Pular para a análise</a>
 
-  <div class="ground">
-    <header class="site-header wrap">
-      <a class="brand" href="https://gabrielarcanjo777.github.io/cyberalerta-guardian/">
-        <svg viewBox="0 0 36 40" width="32" height="36" aria-hidden="true"><path d="M18 2.8 31 7.7v10.1c0 8.5-5.2 15-13 19.3C10.2 32.8 5 26.3 5 17.8V7.7L18 2.8Z"/><path d="m11.5 19.3 4.2 4.2 8.9-9.2"/></svg>
-        <span>CyberAlerta <span class="brand-second">Guardian</span></span>
+  <div class="palco">
+    <header class="topo largura">
+      <a class="marca" href="./">
+        <svg viewBox="0 0 36 40" width="27" height="30" aria-hidden="true"><path d="M18 2.8 31 7.7v10.1c0 8.5-5.2 15-13 19.3C10.2 32.8 5 26.3 5 17.8V7.7L18 2.8Z"/><path d="m11.5 19.3 4.2 4.2 8.9-9.2"/></svg>
+        Guardian
       </a>
       <nav aria-label="Seções">
-        <a href="#como-funciona">Como funciona</a>
+        <a href="#celular">No celular</a>
         <a href="#limites">Limites</a>
-        <a href="#codigo">Código</a>
+        <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian">Código</a>
       </nav>
     </header>
+
+    <main class="largura">
+      <div class="abertura">
+        <h1>Antes do Pix,<br>uma pausa.</h1>
+        <p>Cole a mensagem que pediu dinheiro, código ou clique. O Guardian marca o que nela costuma ser golpe.</p>
+      </div>
+
+      <form class="folha" id="analise">
+        <div class="folha-topo">
+          <label for="mensagem">Mensagem recebida</label>
+          <button class="texto" type="button" id="limpar">Limpar e colar a minha</button>
+        </div>
+        <div class="editor">
+          <div id="marcas" aria-hidden="true"></div>
+          <textarea id="mensagem" spellcheck="false" autocomplete="off" placeholder="Cole aqui a mensagem que você recebeu">Mãe, troquei de número. Preciso fazer um Pix urgente e não liga agora.</textarea>
+        </div>
+        <div class="acoes">
+          <button class="botao" id="analisar" disabled>Analisar</button>
+          <p>Fica no seu navegador. Nada é enviado.</p>
+        </div>
+        <p class="erro" id="erro" role="alert" hidden>As regras não carregaram. Recarregue a página.</p>
+
+        <section class="resultado" id="resultado" aria-live="polite" hidden>
+          <div class="placar">
+            <h2 id="veredito"></h2>
+            <p><span id="pontos"></span> de 100</p>
+          </div>
+          <div class="regua" aria-hidden="true">
+            <i></i>
+            <span style="--em:0">0</span><span style="--em:40">40<small>, desconfie</small></span><span style="--em:65">65<small>, golpe</small></span>
+          </div>
+          <div class="motivos">
+            <div id="sinais-bloco">
+              <h3>Por que</h3>
+              <ul class="sinais" id="sinais"></ul>
+            </div>
+            <div>
+              <h3>O que fazer</h3>
+              <ul class="passos" id="passos"></ul>
+            </div>
+          </div>
+          <details id="ja">
+            <summary>Já paguei ou passei o código</summary>
+            <ul class="passos" id="ja-aconteceu"></ul>
+          </details>
+        </section>
+      </form>
+
+      <div class="exemplos">
+        <p>Teste com outras</p>
+        <button type="button" data-exemplo="Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.">Falso banco</button>
+        <button type="button" data-exemplo="Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio">Prêmio</button>
+        <button type="button" data-exemplo="INSS: seu benefício foi suspenso. Regularize hoje no link abaixo e confirme sua senha.">INSS</button>
+        <button type="button" data-exemplo="Oi, chego em casa umas 19h. Beijo!">Conversa comum</button>
+      </div>
+    </main>
   </div>
 
-  <main id="conteudo" tabindex="-1">
-    <section class="ground hero">
-      <div class="wrap">
-        <div class="intro">
-          <h1>Procura sinais de golpe no WhatsApp e avisa alguém de confiança.</h1>
-          <div>
-            <p>Projeto de estudo de Gabriel Arcanjo. Abaixo, um golpe comum e o que o motor de regras encontra nele.</p>
-            <a class="button" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian">Ver o código no GitHub</a>
-          </div>
-        </div>
+  <section class="celular largura" id="celular">
+    <div class="celular-texto">
+      <h2>No celular, ele avisa sozinho.</h2>
+      <p>Você liga uma vez. Depois o app para Android lê cada mensagem que chega no WhatsApp e avisa se tiver sinais de golpe, sem copiar nem colar. Um toque abre a conversa com o contato de confiança, com o texto pronto.</p>
+      <p>Ele não tem permissão de internet. O que ele lê não tem como sair do aparelho.</p>
+      <a class="botao escuro" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian#no-celular">Como instalar</a>
+    </div>
+    <div class="aparelhos">
+      <img src="./assets/app-inicio.webp" width="640" height="1345" loading="lazy" alt="Tela inicial do app: vigiando o WhatsApp, com as mensagens suspeitas e o contato de confiança.">
+      <img src="./assets/app-golpe.webp" width="640" height="1345" loading="lazy" alt="Resultado no app: tem cara de golpe, 90 de 100 pontos, com os trechos marcados e o que fazer.">
+    </div>
+  </section>
 
-        <figure class="case">
-          <div class="incoming">
-            <p class="from">Mensagem de número desconhecido</p>
-            <blockquote>Mãe, <mark><span class="word">troquei de número</span><span class="tag"><span class="sr"> (sinal: </span><b>+20</b> número&nbsp;novo<span class="sr">)</span></span></mark>. Preciso fazer um <mark><span class="word">Pix</span><span class="tag"><span class="sr"> (sinal: </span><b>+25</b> Pix&nbsp;ou pagamento<span class="sr">)</span></span></mark> <mark><span class="word">urgente</span><span class="tag"><span class="sr"> (sinal: </span><b>+20</b> urgência<span class="sr">)</span></span></mark>.</blockquote>
-          </div>
+  <section class="painel" id="painel">
+    <div class="largura">
+      <h2>Para cuidar de outra pessoa, o&nbsp;painel.</h2>
+      <p>Roda no computador, ligado a um WhatsApp autorizado por QR code. Cada golpe vira um caso, e só o contato de confiança cadastrado é avisado. Quem mandou a mensagem nunca recebe resposta.</p>
+      <img src="./assets/painel.webp" width="1440" height="900" loading="lazy" alt="Painel com a lista de casos de teste e o caso aberto, com a mensagem, os sinais e o aviso enviado.">
+    </div>
+  </section>
 
-          <p class="sum"><strong>65 pontos de 100</strong> A partir de 65, o contato de confiança recebe este alerta. Quem mandou o golpe não recebe nada.</p>
-
-          <div class="alert">
-            <p class="from">Para o contato de confiança</p>
-            <p>Alerta Guardian: Dona Lúcia recebeu uma mensagem com sinais de golpe. Risco: alto. Sinais: urgência, Pix ou pagamento, número novo. Caso <span class="id">case-5772f176e12d452d8729e08e4a5c9c4b</span>. Acesse o caso para revisar.</p>
-          </div>
-          <figcaption>Pontos, sinais e alerta copiados de uma execução real do backend. A mensagem e os nomes são fictícios.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="wrap how" id="como-funciona">
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li><h3>A pessoa autoriza</h3><p>Ela aceita o uso e diz quem é o contato de confiança. Sem autorização ativa, a mensagem é descartada sem análise.</p></li>
-        <li><h3>O WhatsApp entrega a mensagem</h3><p>O número é conectado por QR code. O que chega nele vai para o backend pela Evolution API.</p></li>
-        <li><h3>As regras somam pontos</h3><p>Cada sinal tem um peso fixo. O painel mostra quais sinais formaram o total.</p></li>
-        <li><h3>O total decide o destino</h3><p>O alerta usa o nome do cadastro. O nome que o remetente escolheu no WhatsApp fica de fora, porque é texto escrito por ele.</p></li>
-      </ol>
-
-      <h3 class="bands-title">Para onde vai cada mensagem</h3>
-      <ol class="bands">
-        <li class="band band-low">
-          <p class="range">0 a 39 pontos</p>
-          <p class="fate">Não vira caso</p>
-          <p class="bubble">Oi, chego em casa umas 19h. Beijo!</p>
-          <p class="why">0 pontos, nenhum sinal.</p>
-        </li>
-        <li class="band band-mid">
-          <p class="range">40 a 64 pontos</p>
-          <p class="fate">Vira caso no painel, sem alerta</p>
-          <p class="bubble">Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio</p>
-          <p class="why">45 pontos: promessa de prêmio (25) e link suspeito (20).</p>
-        </li>
-        <li class="band band-high">
-          <p class="range">65 a 100 pontos</p>
-          <p class="fate">Vira caso e o contato é avisado</p>
-          <p class="bubble">Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.</p>
-          <p class="why">65 pontos: código ou token (35) e falso banco (30).</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap demo" id="demonstracao">
-      <figure>
-        <img id="demo-image" src="./assets/screenshot-message.png" width="1280" height="800" loading="lazy" decoding="async" alt="Tela da demonstração: três mensagens para escolher e, ao lado, os sinais encontrados com os pontos de cada um.">
-      </figure>
-      <div class="demo-text">
-        <h2>A tela de demonstração</h2>
-        <p>Você escolhe uma mensagem e vê quais sinais contaram, quantos pontos deu e o que acontece depois.</p>
-        <p>A tela não chama o backend. Um teste confere se os sinais e os pontos dela são os mesmos do motor de regras.</p>
-        <a class="button button-dark" id="demo-toggle" href="./assets/demo.gif">Ver a gravação (GIF, 0,8 MB)</a>
-      </div>
-    </section>
-
-    <section class="ground limits" id="limites">
-      <div class="wrap">
-        <h2>O que ainda não funciona</h2>
-        <div class="limits-body">
-          <div class="result">
-            <h3>De 150 golpes do teste, só 20 geram alerta</h3>
-            <svg class="grid" viewBox="0 0 500 120" role="img" aria-label="150 quadrados, um por golpe do teste: 20 geram alerta, 72 só viram caso e 58 passam sem caso.">
+  <section class="limites" id="limites">
+    <div class="largura">
+      <h2>Ele deixa golpe passar.</h2>
+      <div class="medida">
+        <svg class="grid" viewBox="0 0 500 120" role="img" aria-label="150 quadrados, um por golpe do teste: 20 geram alerta, 72 só viram caso e 58 passam sem caso.">
               <path class="is-alert" d="M2 2h16v16h-16zM2 22h16v16h-16zM2 42h16v16h-16zM2 62h16v16h-16zM2 82h16v16h-16zM2 102h16v16h-16zM22 2h16v16h-16zM22 22h16v16h-16zM22 42h16v16h-16zM22 62h16v16h-16zM22 82h16v16h-16zM22 102h16v16h-16zM42 2h16v16h-16zM42 22h16v16h-16zM42 42h16v16h-16zM42 62h16v16h-16zM42 82h16v16h-16zM42 102h16v16h-16zM62 2h16v16h-16zM62 22h16v16h-16z"/>
               <path class="is-case" d="M62 42h16v16h-16zM62 62h16v16h-16zM62 82h16v16h-16zM62 102h16v16h-16zM82 2h16v16h-16zM82 22h16v16h-16zM82 42h16v16h-16zM82 62h16v16h-16zM82 82h16v16h-16zM82 102h16v16h-16zM102 2h16v16h-16zM102 22h16v16h-16zM102 42h16v16h-16zM102 62h16v16h-16zM102 82h16v16h-16zM102 102h16v16h-16zM122 2h16v16h-16zM122 22h16v16h-16zM122 42h16v16h-16zM122 62h16v16h-16zM122 82h16v16h-16zM122 102h16v16h-16zM142 2h16v16h-16zM142 22h16v16h-16zM142 42h16v16h-16zM142 62h16v16h-16zM142 82h16v16h-16zM142 102h16v16h-16zM162 2h16v16h-16zM162 22h16v16h-16zM162 42h16v16h-16zM162 62h16v16h-16zM162 82h16v16h-16zM162 102h16v16h-16zM182 2h16v16h-16zM182 22h16v16h-16zM182 42h16v16h-16zM182 62h16v16h-16zM182 82h16v16h-16zM182 102h16v16h-16zM202 2h16v16h-16zM202 22h16v16h-16zM202 42h16v16h-16zM202 62h16v16h-16zM202 82h16v16h-16zM202 102h16v16h-16zM222 2h16v16h-16zM222 22h16v16h-16zM222 42h16v16h-16zM222 62h16v16h-16zM222 82h16v16h-16zM222 102h16v16h-16zM242 2h16v16h-16zM242 22h16v16h-16zM242 42h16v16h-16zM242 62h16v16h-16zM242 82h16v16h-16zM242 102h16v16h-16zM262 2h16v16h-16zM262 22h16v16h-16zM262 42h16v16h-16zM262 62h16v16h-16zM262 82h16v16h-16zM262 102h16v16h-16zM282 2h16v16h-16zM282 22h16v16h-16zM282 42h16v16h-16zM282 62h16v16h-16zM282 82h16v16h-16zM282 102h16v16h-16zM302 2h16v16h-16zM302 22h16v16h-16z"/>
               <path class="is-missed" d="M302 42h16v16h-16zM302 62h16v16h-16zM302 82h16v16h-16zM302 102h16v16h-16zM322 2h16v16h-16zM322 22h16v16h-16zM322 42h16v16h-16zM322 62h16v16h-16zM322 82h16v16h-16zM322 102h16v16h-16zM342 2h16v16h-16zM342 22h16v16h-16zM342 42h16v16h-16zM342 62h16v16h-16zM342 82h16v16h-16zM342 102h16v16h-16zM362 2h16v16h-16zM362 22h16v16h-16zM362 42h16v16h-16zM362 62h16v16h-16zM362 82h16v16h-16zM362 102h16v16h-16zM382 2h16v16h-16zM382 22h16v16h-16zM382 42h16v16h-16zM382 62h16v16h-16zM382 82h16v16h-16zM382 102h16v16h-16zM402 2h16v16h-16zM402 22h16v16h-16zM402 42h16v16h-16zM402 62h16v16h-16zM402 82h16v16h-16zM402 102h16v16h-16zM422 2h16v16h-16zM422 22h16v16h-16zM422 42h16v16h-16zM422 62h16v16h-16zM422 82h16v16h-16zM422 102h16v16h-16zM442 2h16v16h-16zM442 22h16v16h-16zM442 42h16v16h-16zM442 62h16v16h-16zM442 82h16v16h-16zM442 102h16v16h-16zM462 2h16v16h-16zM462 22h16v16h-16zM462 42h16v16h-16zM462 62h16v16h-16zM462 82h16v16h-16zM462 102h16v16h-16zM482 2h16v16h-16zM482 22h16v16h-16zM482 42h16v16h-16zM482 62h16v16h-16zM482 82h16v16h-16zM482 102h16v16h-16z"/>
             </svg>
-            <ul class="legend">
-              <li class="is-alert"><b>20</b> avisam o contato de confiança</li>
-              <li class="is-case"><b>72</b> viram caso no painel, sem alerta</li>
-              <li class="is-missed"><b>58</b> passam sem virar caso</li>
-            </ul>
-            <p>Das 155 mensagens normais do mesmo teste, nenhuma gerou alerta e 3 viraram caso. O corte é alto de propósito: alerta falso faz a família parar de ouvir.</p>
-            <p>As 305 mensagens são sintéticas, geradas com IA. Os números servem para comparar versões do código, não para prever o resultado com golpes reais.</p>
-            <a class="more" href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/metrics_v1.md">Ver as métricas completas</a>
-          </div>
-          <ul class="limit-list">
-            <li>Não existe serviço no ar. O projeto roda na máquina de quem instala, e o envio de alerta vem simulado por padrão.</li>
-            <li>A Evolution API não é oficial. O WhatsApp pode bloquear o número conectado.</li>
-            <li>A análise com LLM é um experimento em paralelo. Ela não cria caso nem envia alerta.</li>
-            <li>Casos, pessoas e contatos ainda não são separados por organização.</li>
-            <li>Os dados ficam em SQLite. O limite de requisições e o controle de mensagens repetidas se perdem quando o servidor reinicia.</li>
-            <li>Os apps Android e Windows só têm build de debug, sem assinatura.</li>
-            <li>Não houve teste com usuários nem auditoria de segurança externa.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap code" id="codigo">
-      <div>
-        <h2>Com o que foi feito</h2>
-        <dl>
-          <div><dt>Backend</dt><dd>Python, FastAPI, SQLite</dd></div>
-          <div><dt>Painel web</dt><dd>TypeScript, React, Next.js</dd></div>
-          <div><dt>App Android</dt><dd>Kotlin, Jetpack Compose, Firebase Cloud Messaging</dd></div>
-          <div><dt>App Windows</dt><dd>Tauri</dd></div>
-          <div><dt>Testes</dt><dd>pytest, Playwright, Ruff, GitHub Actions</dd></div>
-        </dl>
-        <p>Agentes de IA escreveram boa parte do código. Eu defini o problema, escolhi a arquitetura, rodei os testes e decidi o que ficava.</p>
-      </div>
-      <div>
-        <h2>Código e documentação</h2>
-        <ul class="links">
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian">Abrir o repositório</a></li>
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/LOCAL_SETUP.md">Rodar no computador</a></li>
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/ARCHITECTURE.md">Ler a arquitetura</a></li>
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/API.md">Consultar a API</a></li>
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/actions/workflows/ci.yml">Ver a execução dos testes</a></li>
-          <li><a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/como-foi-feito.md">Ler como a IA foi usada</a></li>
+        <ul class="legenda">
+          <li class="is-alert"><b>20</b> dão alerta</li>
+          <li class="is-case"><b>72</b> pedem atenção</li>
+          <li class="is-missed"><b>58</b> passam batido</li>
         </ul>
       </div>
-    </section>
-  </main>
+      <div class="limites-texto">
+        <p>São 150 golpes inventados com ajuda de IA, usados para testar as regras. Nas 155 mensagens comuns do mesmo teste, nenhuma deu alerta e 3 pediram atenção. Com golpe de verdade o número pode ser outro.</p>
+        <p>O corte é alto de propósito: quem recebe alarme falso para de ler. Um resultado sem sinal não garante que a mensagem é segura.</p>
+        <p>As regras só entendem português. O painel usa uma ligação não oficial com o WhatsApp, e o número pode ser bloqueado.</p>
+      </div>
+    </div>
+  </section>
 
-  <footer class="wrap site-footer">
-    <p>© 2026 <a href="https://github.com/GabrielArcanjo777">Gabriel Arcanjo</a></p>
-    <p>Licença <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/LICENSE">Elastic License 2.0</a></p>
-    <p>Não substitui banco, polícia nem canal oficial.</p>
+  <footer class="rodape">
+    <div class="largura">
+      <p>Projeto de estudo de Gabriel Arcanjo, feito com apoio de IA.</p>
+      <nav aria-label="Projeto">
+        <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian">Código no GitHub</a>
+        <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian/blob/main/docs/como-foi-feito.md">Como foi feito</a>
+        <a href="https://www.linkedin.com/in/gabriel-crispim-">LinkedIn</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

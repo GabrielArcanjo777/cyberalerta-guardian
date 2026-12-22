@@ -1,12 +1,12 @@
 # Evolution API (WhatsApp Web / Baileys) para desenvolvimento local do CyberAlerta.
 # NÃO é produção. Canal não-oficial: risco de bloqueio do número.
 #
-# Subir:   docker compose -f docker-compose.evolution.yml up -d
-# Logs:    docker compose -f docker-compose.evolution.yml logs -f evolution-api
-# Parar:   docker compose -f docker-compose.evolution.yml down
-# Zerar:   docker compose -f docker-compose.evolution.yml down -v   (apaga a sessão pareada)
+# Subir:   docker compose --env-file .env.evolution -f docker-compose.evolution.yml up -d
+# Logs:    docker compose --env-file .env.evolution -f docker-compose.evolution.yml logs -f evolution-api
+# Parar:   docker compose --env-file .env.evolution -f docker-compose.evolution.yml down
+# Zerar:   docker compose --env-file .env.evolution -f docker-compose.evolution.yml down -v   (apaga a sessão pareada)
 #
-# Antes de subir, copie este arquivo para .env.evolution e defina valores fortes:
+# Antes de subir, copie .env.evolution.example para .env.evolution e defina valores fortes:
 #   EVOLUTION_API_KEY=...
 #   POSTGRES_PASSWORD=...
 # Não comite segredos no repositório.
@@ -20,21 +20,25 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # para o webhook chegar na API que roda fora do Docker
     env_file:
       - .env.evolution
     environment:
       SERVER_URL: http://localhost:8080
-      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:-}
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:?use --env-file .env.evolution}
       # Banco (Postgres) — persiste a sessão pareada entre restarts
       DATABASE_ENABLED: "true"
       DATABASE_PROVIDER: postgresql
-      DATABASE_CONNECTION_URI: postgresql://evolution:${POSTGRES_PASSWORD:-}@postgres:5432/evolution?schema=public
+      DATABASE_CONNECTION_URI: postgresql://evolution:${POSTGRES_PASSWORD:?use --env-file .env.evolution}@postgres:5432/evolution?schema=public
       DATABASE_CONNECTION_CLIENT_NAME: cyberalerta
       DATABASE_SAVE_DATA_INSTANCE: "true"
-      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
-      DATABASE_SAVE_MESSAGE_UPDATE: "true"
-      DATABASE_SAVE_DATA_CONTACTS: "true"
-      DATABASE_SAVE_DATA_CHATS: "true"
+      # A Evolution guarda só a conexão. Conversa e contato não ficam no banco dela.
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
       # Cache (Redis)
       CACHE_REDIS_ENABLED: "true"
       CACHE_REDIS_URI: redis://redis:6379/6
@@ -54,7 +58,7 @@ services:
       - .env.evolution
     environment:
       POSTGRES_USER: evolution
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?use --env-file .env.evolution}
       POSTGRES_DB: evolution
     volumes:
       - evolution_pgdata:/var/lib/postgresql/data

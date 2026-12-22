@@ -1,6 +1,6 @@
 ---
 name: rodar-e2e
-description: Sobe API e painel e roda os testes Playwright do frontend, do jeito que o CI roda.
+description: Sobe API e painel e roda os testes Playwright do site e do painel, do jeito que o CI roda.
 ---
 
 # Rodar o e2e
@@ -17,7 +17,7 @@ cd frontend
 CI=1 npx playwright test
 ```
 
-Com `CI=1` o Playwright sobe API (`:8000`) e painel (`:3000`) do zero em vez de reaproveitar servidores abertos.
+Com `CI=1` o Playwright sobe API (`:8000`), painel (`:3000`) e site (`:8090`) do zero em vez de reaproveitar servidores abertos.
 
 ## Se quase tudo falhar de uma vez
 
@@ -25,4 +25,4 @@ Primeiro suspeito: a página não hidratou. Procure no log `[WebServer] Blocked 
 
 ## Pronto quando
 
-`46 passed` (ou o total atual), sem `flaky`.
+Todos passam, sem `flaky`.

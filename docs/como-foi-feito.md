@@ -21,7 +21,7 @@ Este projeto foi desenvolvido com **agentes de IA**. Eu dirigi o processo: defin
 
 ## O que isso me deu
 
-- prática de arquitetura num sistema com quatro componentes: API, painel web, app Android e app desktop
+- prática de arquitetura num sistema com site, app Android, API e painel
 - prática de revisão técnica: ler o que um agente escreveu e decidir se presta, se quebra algo, se dá para manter
 - prática de teste e CI: suíte de backend, suíte de Android, typecheck e lint no frontend
 
@@ -31,16 +31,15 @@ Dirigir agentes é uma habilidade real de engenharia. Quem só sabe escrever có
 
 | Verificação | Como |
 |---|---|
-| Testes backend | `pytest app/tests -q`, local e no CI |
-| Testes Android | `./gradlew testDevDebugUnitTest`, no CI |
-| E2E | `npx playwright test`, no CI |
-| Lint backend | `ruff check .`, no CI |
-| Typecheck frontend | `tsc --noEmit`, no CI |
-| Lint frontend | `eslint . --max-warnings=0`, no CI |
+| Backend | `pytest` e `ruff`, no CI |
+| Site e painel | `npx playwright test`, em tela de computador e de celular, no CI |
+| App Android | testes de unidade e testes num Android emulado, no CI |
+| Mesmos pontos nas três linguagens | 332 mensagens conferidas em Python, Kotlin e JavaScript |
 
 ## O que ainda não está verificado
 
 - nenhum teste com usuário real
+- a conexão com a Evolution API foi testada contra um servidor falso, não com um WhatsApp de verdade
 - nenhuma auditoria de segurança externa
 - o dataset é sintético e gerado com IA — as métricas valem como regressão, não como desempenho
 

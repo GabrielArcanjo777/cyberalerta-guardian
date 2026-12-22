@@ -245,7 +245,7 @@ def create_auth_router() -> APIRouter:
 
         if result.session_token:
             redirect = RedirectResponse(
-                url=_frontend_url("/family-console", {"auth": "google"}),
+                url=_frontend_url("/painel", {"auth": "google"}),
                 status_code=303,
             )
             _set_session_cookie(redirect, result.session_token)

@@ -52,6 +52,8 @@ class AuthUser(BaseModel):
     is_admin: bool = False
     mfa_enabled: bool = False
     mfa_secret: Optional[str] = None
+    # Sobe ao sair ou trocar a senha: as sessões abertas antes deixam de valer.
+    session_version: int = 0
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
     last_login_at: Optional[datetime] = None

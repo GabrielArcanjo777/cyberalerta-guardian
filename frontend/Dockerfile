@@ -3,7 +3,7 @@
 # é NEXT_PUBLIC_API_URL (URL PÚBLICA da API, não sensível), embutida no bundle.
 #
 # IMPORTANTE: NEXT_PUBLIC_* é resolvido em BUILD. Trocar a URL da API exige
-# rebuild da imagem. Ver docs/server-deployment.md.
+# rebuild da imagem. Ver docs/servidor.md.
 
 # ---- Stage 1: build -------------------------------------------------------
 FROM node:20-alpine AS builder
@@ -33,7 +33,6 @@ ENV NODE_ENV=production \
 # já existe na imagem oficial). .next contém o build; node_modules o runtime.
 COPY --chown=node:node --from=builder /app/node_modules ./node_modules
 COPY --chown=node:node --from=builder /app/.next ./.next
-COPY --chown=node:node --from=builder /app/public ./public
 COPY --chown=node:node --from=builder /app/package.json ./package.json
 COPY --chown=node:node --from=builder /app/next.config.js ./next.config.js
 
