@@ -58,4 +58,4 @@
 
 Documentos escritos durante o desenvolvimento inicial (Sprints 18–27), mantidos como registro histórico das decisões de cada etapa:
 
-`00-project-brief.md` · `assisted-proof-of-trust.md` · `assisted-protection-demo-script.md` · `controlled-agents-v5.md` · `dual-bot-flows.md` / `dual-bot-flows-v5.md` · `guardian-admin-console.md` · `protected-person-response-agent.md` · `simple-channel-intake.md` · `sprint-19v4-event-model.md` / `sprint-19v5-event-model-db-foundation.md` · `sprint-20v5-channel-adapter-contract.md` · `sprint-5-integration-validation.md` · `trusted-circle-escalation.md`
+`00-project-brief.md` · `assisted-proof-of-trust.md` · `controlled-agents-v5.md` · `dual-bot-flows.md` / `dual-bot-flows-v5.md` · `guardian-admin-console.md` · `protected-person-response-agent.md` · `simple-channel-intake.md` · `sprint-19v4-event-model.md` / `sprint-19v5-event-model-db-foundation.md` · `sprint-20v5-channel-adapter-contract.md` · `sprint-5-integration-validation.md` · `trusted-circle-escalation.md`

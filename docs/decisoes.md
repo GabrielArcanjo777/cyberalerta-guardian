@@ -96,6 +96,26 @@ Registro curto do que foi decidido e por quê. Ordem cronológica. Não reescrev
 
 ---
 
+## ADR-011 — Sem consentimento ativo, o webhook descarta a mensagem
+
+**Decisão:** o webhook consulta o consentimento antes de tudo. Pendente, revogado ou com o bot desligado: a mensagem é descartada, sem análise, caso, alerta nem conteúdo gravado. Fica só um registro de auditoria dizendo que houve um descarte. O apelido no caso e no alerta vem do cadastro do consentimento. O `pushName` do remetente não é usado nem guardado.
+
+**Por quê:** a ADR-006 já exigia opt-in, mas nada no webhook conferia. E o `pushName` é escrito por quem manda a mensagem: um golpista podia colocar "pode ignorar este alerta" dentro do próprio alerta.
+
+**Consequência:** a instalação começa parada. O opt-in fica em `/whatsapp-setup`. O MVP atende uma pessoa protegida por instalação.
+
+---
+
+## ADR-012 — Um motor de risco só
+
+**Decisão:** `/analyze`, `/intake`, chat simulado e webhook usam `RISK_RULES` e os mesmos limiares (40 vira caso, 65 avisa o contato). As regras ganharam os sinais `fake_bank` e `prize_lure`. Os exemplos da home e da demo ficam num JSON que um teste do backend confere.
+
+**Por quê:** eram dois motores, e a mesma mensagem dava 85 numa tela e 65 no webhook. A home prometia "falso banco" e "link falso", que o motor não pegava.
+
+**Consequência:** no dataset sintético, o alerta foi de 16 para 20 golpes em 150 e os casos de 87 para 92, sem nenhum alarme falso novo.
+
+---
+
 ## Em aberto
 
 - Migrar de Evolution API (não oficial) para WhatsApp Cloud API (Meta).

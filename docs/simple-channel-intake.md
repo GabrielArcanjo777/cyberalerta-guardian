@@ -63,7 +63,7 @@ python -m pytest app/tests/test_simple_channel.py -q
 - API client: `getSimpleChannelStatus`, `postSimpleChannelSubmit` em `frontend/lib/api.ts`
 - Fallback local quando o backend não responde (modo demonstração)
 
-A rota `/intake` permanece para intake técnico completo; link para o chatbot mock no topo da página.
+A rota `/intake` analisa um trecho colado, com opção de esconder dados pessoais; o link para o chat simulado fica no fim da página.
 
 ## Como testar manualmente
 
