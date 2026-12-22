@@ -1,0 +1,332 @@
+{"id": "s001", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi mae, troquei de numero. Preciso que voce faca um pix urgente pra mim, depois te explico.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "s002", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mae sou eu, quebrei meu celular e to com esse numero novo. Consegue me emprestar 800 reais no pix agora?", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "s003", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Pai, e o Lucas. Meu chip queimou, esse e meu numero novo. Preciso pagar um boleto hoje, me ajuda com um pix?", "pontos": 45, "sinais": ["pix_or_payment", "new_number"]}
+{"id": "s004", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Vo, sou seu neto. Estou com um problema serio e preciso de dinheiro agora. Nao liga pro meu numero antigo que foi clonado.", "pontos": 45, "sinais": ["urgency", "do_not_call"]}
+{"id": "s005", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Amor, troquei de numero, salva esse. Preciso muito de um favor, faz um pix de 350 pra essa chave, te devolvo amanha.", "pontos": 60, "sinais": ["pix_or_payment", "new_number", "emotional_pressure"]}
+{"id": "s006", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Tia, meu telefone molhou, to usando esse provisorio. A senhora consegue fazer uma transferencia pra mim hoje ainda?", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s007", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mae, nao conta pro pai, mas preciso de 500 reais urgente. Faz o pix nessa chave que te mando agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s008", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi, e o filho da Dona Marta? Sou seu primo, numero novo. Preciso quitar uma divida agora, me faz um pix que semana que vem devolvo.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "s009", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi pai, celular novo. O antigo foi roubado, nao liga la. Preciso que pague um boleto pra mim agora, e urgente.", "pontos": 70, "sinais": ["urgency", "pix_or_payment", "do_not_call"]}
+{"id": "s010", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mae, e a Julia. Esse e meu numero novo. To no hospital e preciso pagar o exame agora, faz um pix de 620?", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "s011", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Filha, e o papai. Perdi o celular e to no numero de um amigo. Me manda um pix de 300 que depois te explico tudo.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s012", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi vo, mudei de numero. Nao fala com ninguem sobre isso, mas to devendo uma pessoa perigosa e preciso de dinheiro agora.", "pontos": 40, "sinais": ["urgency", "new_number"]}
+{"id": "s013", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mana, meu celular pifou. Me empresta 450 no pix ate sexta? E urgente, confia em mim.", "pontos": 60, "sinais": ["urgency", "pix_or_payment", "emotional_pressure"]}
+{"id": "s014", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi mae, to escrevendo do numero da minha colega. Preciso que transfira 900 agora pra nao perder a matricula.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s015", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Pai, troquei de chip. Faz um favor: paga esse boleto de 780 hoje que amanha te devolvo, nao liga que to em reuniao.", "pontos": 50, "sinais": ["pix_or_payment", "do_not_call"]}
+{"id": "s016", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi tio, e seu sobrinho. Novo numero. Surgiu uma emergencia e preciso muito de 250 no pix agora.", "pontos": 80, "sinais": ["urgency", "pix_or_payment", "new_number", "emotional_pressure"]}
+{"id": "s017", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mae, sou eu. Emprestaram esse celular pra mim. Caiu minha venda e preciso pagar o fornecedor agora, pix de 1200, por favor.", "pontos": 60, "sinais": ["urgency", "pix_or_payment", "emotional_pressure"]}
+{"id": "s018", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Vozinha, e o Pedrinho. Troquei de numero. Nao conta pra mamae, mas preciso de uma grana urgente hoje.", "pontos": 40, "sinais": ["urgency", "new_number"]}
+{"id": "s019", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Amor, esse e meu numero temporario. Me faz um pix de 200 agora que meu cartao bloqueou e to sem almoco.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s020", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi pai, e a Bia do numero novo. Bateram no meu carro e preciso pagar o guincho agora. Me manda 600 por pix?", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "s021", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Mae, meu whats antigo foi hackeado, usa so esse. Preciso que faca uma transferencia agora, depois acerto contigo.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s022", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "E o Joao, primo da Renata. To com numero novo. Consegue me adiantar 350 no pix hoje? E emergencia de verdade.", "pontos": 60, "sinais": ["pix_or_payment", "new_number", "emotional_pressure"]}
+{"id": "s023", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Oi mae, celular na assistencia, to com esse aqui. Paga um boleto pra mim agora? Vence hoje e nao consigo pelo app.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s024", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Pai, nao liga nesse numero que so pega mensagem. Preciso urgente de 400 pra resolver um problema no banco.", "pontos": 45, "sinais": ["urgency", "do_not_call"]}
+{"id": "s025", "golpe": true, "tipo": "FAMILY_IMPERSONATION", "texto": "Filho, aqui e a mamae com numero novo. Me manda o codigo que chegou no seu celular pra eu recuperar minha conta, rapido.", "pontos": 55, "sinais": ["new_number", "password_or_code"]}
+{"id": "s026", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Central de seguranca do seu banco: detectamos uma compra suspeita de 2.450,00. Para cancelar, confirme o codigo enviado por SMS.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s027", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Banco informa: seu cartao foi clonado. Ligue imediatamente ou confirme seus dados aqui para bloqueio preventivo.", "pontos": 50, "sinais": ["urgency", "fake_bank"]}
+{"id": "s028", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Prezado cliente, sua conta sera bloqueada em 24h. Regularize agora pelo link https://atualiza-conta-segura.top", "pontos": 70, "sinais": ["urgency", "unknown_link", "fake_bank"]}
+{"id": "s029", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Aqui e do departamento de fraudes. Identificamos um pix nao reconhecido. Me informe o token do seu aplicativo para estorno.", "pontos": 60, "sinais": ["pix_or_payment", "password_or_code"]}
+{"id": "s030", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Seu acesso foi suspenso por atividade incomum. Envie sua senha de 6 digitos para validacao imediata.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s031", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Atencao: emprestimo de 8.000 aprovado em seu CPF. Caso nao reconheca, confirme o codigo SMS agora para cancelar.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s032", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Banco: atualizacao cadastral obrigatoria ate hoje. Acesse www.cadastro-bancoseguro.net e informe seus dados.", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s033", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Sou o gerente da sua agencia. Houve uma tentativa de invasao. Preciso que me passe o codigo do seu token agora.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s034", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Compra de R$ 1.899 em MERCADOLIVRE aprovada. Nao foi voce? Clique no link para contestar: http://contesta-compra.info", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s035", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Sua chave pix sera desativada hoje. Para manter, confirme a senha do aplicativo neste atendimento.", "pontos": 60, "sinais": ["pix_or_payment", "password_or_code"]}
+{"id": "s036", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Central 24h: bloqueio preventivo ativado. Digite os 4 ultimos digitos do cartao e a senha para desbloquear agora.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s037", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Detectamos acesso ao seu internet banking em outro estado. Se nao foi voce, me informe o codigo de verificacao recebido.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s038", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Seu limite foi reduzido por seguranca. Para restaurar agora, valide seus dados no link https://valida-limite.site", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s039", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Cliente, ha um pagamento agendado suspeito de 3.200. Responda com o token do app em ate 10 minutos para cancelar.", "pontos": 60, "sinais": ["pix_or_payment", "password_or_code"]}
+{"id": "s040", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Banco Central comunica: seu CPF consta com pendencia grave. Evite bloqueio pagando a taxa de regularizacao hoje.", "pontos": 0, "sinais": []}
+{"id": "s041", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Seguranca digital: instale o modulo de protecao pelo link para evitar novo golpe no seu cartao: www.modulo-protecao.org", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s042", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Sua fatura tem cobranca duplicada. Para estorno imediato, informe numero do cartao e codigo de seguranca.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s043", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Aviso urgente: pix de 1.750 em processamento. Cancele agora respondendo com a senha do aplicativo.", "pontos": 80, "sinais": ["urgency", "pix_or_payment", "password_or_code"]}
+{"id": "s044", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Atendimento prioritario: seu cadastro expira hoje. Confirme agencia, conta e senha para nao perder o acesso.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s045", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Ola, falo do setor antifraude. Vamos estornar uma cobranca indevida, mas preciso que confirme o codigo que acabou de chegar.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s046", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Oi! Te mandei um codigo de 6 digitos por engano, pode me passar? E rapidinho, desculpa o incomodo.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s047", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Aqui e do suporte do WhatsApp. Sua conta sera desativada. Envie o codigo de verificacao recebido para manter o acesso.", "pontos": 65, "sinais": ["password_or_code", "fake_bank"]}
+{"id": "s048", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Amiga, caiu um codigo ai no seu celular? Era pra mim, me manda por favor que preciso agora.", "pontos": 70, "sinais": ["urgency", "emotional_pressure", "password_or_code"]}
+{"id": "s049", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Estamos validando seu numero para o sorteio. Informe o codigo SMS que acabou de receber para confirmar participacao.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s050", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Seu WhatsApp sera duplicado por seguranca. Digite aqui o token de 6 digitos que enviamos agora.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s051", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Oi, sou eu da loja. Pra liberar seu cupom preciso do codigo que chegou no seu SMS, me passa rapidinho?", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s052", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Equipe tecnica: detectamos tentativa de clonagem. Confirme sua senha atual para ativarmos a protecao.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s053", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Voce foi selecionado para verificacao de conta. Responda com o codigo recebido agora ou perdera o numero.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s054", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Mano, fiz besteira e coloquei seu numero no meu cadastro. Chegou um codigo ai? Me manda que corrijo aqui.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s055", "golpe": true, "tipo": "CREDENTIAL_THEFT", "texto": "Suporte: para concluir a portabilidade do seu chip, informe o token enviado por SMS imediatamente.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s056", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Urgente: clique neste link https://regularizacao-conta.top para atualizar seu cadastro e evitar bloqueio hoje.", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s057", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Seu CPF foi sorteado! Acesse agora www.premio-liberado.click e resgate antes que expire.", "pontos": 65, "sinais": ["urgency", "unknown_link", "prize_lure"]}
+{"id": "s058", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Detectamos virus no seu aparelho. Instale a limpeza urgente por aqui: http://limpa-celular.app", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s059", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Sua declaracao caiu na malha fina. Regularize hoje pelo link oficial: https://receita-regulariza.net", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s060", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Promocao relampago so hoje: iPhone por 899. Garanta agora no link www.ofertas-imperdiveis.buzz", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s061", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Seu pacote esta retido. Pague a taxa de liberacao agora em https://rastreio-entrega.info ou sera devolvido.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "unknown_link"]}
+{"id": "s062", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Atualizacao obrigatoria do aplicativo do banco. Baixe imediatamente aqui: http://app-banco-novo.xyz", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s063", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Voce tem valores a receber do governo. Consulte agora com CPF e senha em www.valores-esquecidos.top", "pontos": 75, "sinais": ["urgency", "unknown_link", "password_or_code"]}
+{"id": "s064", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Fotos suas estao circulando nesse site, olha aqui antes que apaguem: http://veja-agora.click", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s065", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Seu plano de saude sera cancelado hoje. Evite a perda atualizando seus dados no link https://plano-atualiza.site", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s066", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "ULTIMO AVISO: fatura em atraso. Pague agora pelo link para evitar negativacao: www.pagamento-rapido.cc", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "unknown_link"]}
+{"id": "s067", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Recadastramento do auxilio termina hoje. Nao perca o beneficio: https://auxilio-recadastro.org", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s068", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Seu email sera excluido em 2 horas. Mantenha a conta confirmando a senha aqui: http://mantenha-email.net", "pontos": 55, "sinais": ["unknown_link", "password_or_code"]}
+{"id": "s069", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Vaga urgente confirmada. Complete a contratacao enviando seus documentos neste link: www.rh-contrata.click", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s070", "golpe": true, "tipo": "MALICIOUS_LINK", "texto": "Multa pendente no seu CPF. Consulte e pague com desconto de 40% so hoje: https://multa-desconto.info", "pontos": 45, "sinais": ["pix_or_payment", "unknown_link"]}
+{"id": "s071", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Segue segunda via do boleto do condominio com vencimento hoje. Pague ate as 18h para evitar multa.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s072", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Sua fatura do cartao fechou com desconto de 35% para pagamento a vista hoje via boleto. Aproveite agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s073", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Financeiro: identificamos boleto em aberto no seu CPF. Regularize agora para nao protestar em cartorio.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s074", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Atualizamos o boleto da sua mensalidade, o anterior perdeu a validade. Pague por este novo codigo hoje.", "pontos": 60, "sinais": ["pix_or_payment", "password_or_code"]}
+{"id": "s075", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Cobranca: parcela do seu emprestimo vence hoje. Evite juros pagando agora pelo boleto atualizado que segue.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s076", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Seu seguro sera cancelado por falta de pagamento. Segue boleto com valor promocional valido so ate hoje.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s077", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Prezado, a nota do seu pedido gerou imposto pendente. Pague o boleto anexo agora para liberar a entrega.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s078", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Departamento de cobranca: acordo com 60% de desconto valido ate as 17h de hoje. Boleto segue abaixo, pague agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s079", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Reemissao automatica: seu boleto do plano foi atualizado com novo codigo de barras. Quite hoje para manter o servico.", "pontos": 60, "sinais": ["pix_or_payment", "password_or_code"]}
+{"id": "s080", "golpe": true, "tipo": "FAKE_INVOICE_OR_BOLETO", "texto": "Ultima chance de renegociar sua divida com desconto. Boleto expira hoje as 20h, efetue o pagamento imediatamente.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s081", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Correios: sua encomenda esta retida na alfandega. Pague a taxa de 12,90 agora para liberar a entrega.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s082", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Transportadora: tentamos entregar seu pacote 2 vezes. Agende nova entrega pagando a taxa pelo link agora.", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s083", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Seu pedido internacional foi taxado. Efetue o pagamento hoje ou o item sera devolvido ao remetente.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s084", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Ola, sou o entregador. Seu endereco nao foi localizado. Pague a taxa de reentrega agora por pix para eu voltar.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s085", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Encomenda bloqueada por divergencia cadastral. Atualize os dados e pague a tarifa de liberacao imediatamente.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s086", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "SEDEX parado no centro de distribuicao. Liberacao mediante taxa de armazenagem, pague hoje para nao perder o prazo.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s087", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Seu iPhone comprado no sorteio chegou! So falta pagar o frete de 29,90 via pix agora para agendar a entrega.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s088", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Alfandega: tributo pendente sobre sua importacao. Pagamento imediato evita multa diaria e devolucao.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s089", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Motoboy a caminho, mas o sistema exige confirmacao da taxa de seguro. Faz o pix de 15 agora pra ele nao retornar.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s090", "golpe": true, "tipo": "DELIVERY_SCAM", "texto": "Sua entrega premium foi priorizada. Confirme o pagamento da diferenca de frete agora pelo link para receber hoje.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "unknown_link"]}
+{"id": "s091", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "PARABENS! Voce ganhou 5.000 reais no sorteio da loja. Pague apenas a taxa de liberacao de 47 para receber hoje.", "pontos": 50, "sinais": ["pix_or_payment", "prize_lure"]}
+{"id": "s092", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Seu numero foi premiado no sorteio do aniversario da rede. Resgate agora informando seus dados e pagando o frete do premio.", "pontos": 45, "sinais": ["urgency", "prize_lure"]}
+{"id": "s093", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Voce foi contemplado com um vale-compras de 1.000. Confirme com pix de validacao de 25 em ate 1 hora.", "pontos": 50, "sinais": ["pix_or_payment", "prize_lure"]}
+{"id": "s094", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Sorteio oficial: sua conta ganhou um carro 0km! Para iniciar a transferencia, quite o imposto do premio hoje.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s095", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Ganhou! Cupom premiado detectado no seu CPF. Ligue agora ou pague a taxa administrativa para nao perder.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s096", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Promocao dos 30 anos: voce levou uma TV 55. Basta pagar o seguro de envio de 39,90 agora por pix.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s097", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Ultima etapa do sorteio: deposite a caucao reembolsavel de 60 hoje e receba seu premio de 8.000 amanha.", "pontos": 25, "sinais": ["prize_lure"]}
+{"id": "s098", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Voce e o vencedor da semana! Confirme identidade enviando documento e taxa de cadastro em ate 2 horas.", "pontos": 0, "sinais": []}
+{"id": "s099", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Seu telefone foi sorteado com bonus em dinheiro. Ative o resgate agora com um pix simbolico de 19,99.", "pontos": 70, "sinais": ["urgency", "pix_or_payment", "prize_lure"]}
+{"id": "s100", "golpe": true, "tipo": "PRIZE_OR_LOTTERY", "texto": "Notificacao de premio acumulado no seu nome. Liberacao imediata mediante pagamento da tarifa cartorial hoje.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s101", "golpe": true, "tipo": "FAKE_JOB", "texto": "Vaga home office pagando 350 por dia! Comece hoje mesmo, basta pagar o kit de cadastro de 49,90.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s102", "golpe": true, "tipo": "FAKE_JOB", "texto": "RH selecionou seu curriculo. Para garantir a vaga, efetue o pagamento do exame admissional agora pelo link.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "unknown_link"]}
+{"id": "s103", "golpe": true, "tipo": "FAKE_JOB", "texto": "Trabalhe curtindo videos e ganhe 200 por dia. Deposito inicial de 35 para ativar sua conta de tarefas.", "pontos": 0, "sinais": []}
+{"id": "s104", "golpe": true, "tipo": "FAKE_JOB", "texto": "Emprego confirmado! Envie 60 reais da taxa do crachá e uniforme hoje para iniciar amanha.", "pontos": 0, "sinais": []}
+{"id": "s105", "golpe": true, "tipo": "FAKE_JOB", "texto": "Renda extra garantida: revenda nossos produtos. Compre o kit inicial com desconto so hoje e comece a lucrar.", "pontos": 0, "sinais": []}
+{"id": "s106", "golpe": true, "tipo": "FAKE_JOB", "texto": "Sua entrevista foi aprovada. Ultima etapa: pagamento do curso obrigatorio de integracao, vagas limitadas hoje.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s107", "golpe": true, "tipo": "FAKE_JOB", "texto": "Empresa internacional contrata digitadores. Cadastro urgente mediante taxa unica, retorno em dobro na primeira semana.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s108", "golpe": true, "tipo": "FAKE_JOB", "texto": "Parabens, voce foi selecionado! Confirme a vaga com pix de 45 para o material de treinamento agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s109", "golpe": true, "tipo": "FAKE_JOB", "texto": "Ganhe avaliando aplicativos no celular. Ative seu perfil pagando a mensalidade promocional hoje mesmo.", "pontos": 0, "sinais": []}
+{"id": "s110", "golpe": true, "tipo": "FAKE_JOB", "texto": "Vaga urgente de motorista. Garanta ja: taxa de analise de documentos de 30 reais via pix agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s111", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Investimento com retorno garantido de 20% ao mes. Comece com 100 hoje e resgate quando quiser, sem risco.", "pontos": 0, "sinais": []}
+{"id": "s112", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Grupo VIP de trader milionario liberado por 24h. Deposite 250 agora e receba os sinais que nunca erram.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s113", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Multiplique seu dinheiro: aporte de 500 vira 1.500 em 7 dias. Plataforma com saque garantido, entre hoje.", "pontos": 0, "sinais": []}
+{"id": "s114", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Robo de investimentos com 98% de acerto. Ultimas vagas do plano promocional, ative agora com pix.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s115", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Cripto exclusiva antes do lancamento: compre hoje a 0,10 e venda a 1,00 na proxima semana. Lucro certo.", "pontos": 0, "sinais": []}
+{"id": "s116", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Consultor autorizado: dobre sua aposentadoria em 60 dias com nosso fundo privado. Deposito minimo hoje de 300.", "pontos": 0, "sinais": []}
+{"id": "s117", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Renda passiva garantida: alugue seu limite do cartao e receba 15% ao mes. Sem burocracia, comece agora.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s118", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Oportunidade unica: acoes da empresa antes da bolsa. Retorno minimo assegurado em contrato, invista hoje.", "pontos": 0, "sinais": []}
+{"id": "s119", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Mesa proprietaria paga ate 40% ao mes. Taxa de adesao promocional so hoje, garanta sua vaga com pix.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s120", "golpe": true, "tipo": "INVESTMENT_SCAM", "texto": "Seu vizinho ja esta lucrando 3.000 por semana no nosso app. Deposite 150 e comece em 5 minutos, garantido.", "pontos": 0, "sinais": []}
+{"id": "s121", "golpe": true, "tipo": "EXTORTION", "texto": "Tenho fotos intimas suas e da sua familia. Pague 2.000 em pix ate hoje a noite ou publico tudo nas redes.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s122", "golpe": true, "tipo": "EXTORTION", "texto": "Invadi seu computador e gravei sua camera. Deposite 1.500 em criptomoeda em 48h ou envio o video aos seus contatos.", "pontos": 0, "sinais": []}
+{"id": "s123", "golpe": true, "tipo": "EXTORTION", "texto": "Sei onde sua filha estuda. Se nao quiser problema, transfira 3.000 hoje e nao procure a policia.", "pontos": 0, "sinais": []}
+{"id": "s124", "golpe": true, "tipo": "EXTORTION", "texto": "Seu marido tem uma divida conosco. Pague 5.000 ate amanha ou vamos atras da sua familia. Nao conte a ninguem.", "pontos": 45, "sinais": ["pix_or_payment", "secrecy_request"]}
+{"id": "s125", "golpe": true, "tipo": "EXTORTION", "texto": "Hackeamos seus emails e temos suas conversas. Ultima chance: pix de 800 agora ou tudo vaza.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s126", "golpe": true, "tipo": "EXTORTION", "texto": "Aqui e do resgate. Seu sobrinho esta conosco. Deposite agora e nao ligue para ninguem se quiser ve-lo bem.", "pontos": 45, "sinais": ["urgency", "do_not_call"]}
+{"id": "s127", "golpe": true, "tipo": "EXTORTION", "texto": "Voce foi filmado em situacao comprometedora. Evite o vazamento pagando 1.200 via pix em 24 horas.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s128", "golpe": true, "tipo": "EXTORTION", "texto": "Seus dados vazaram e estao a venda. Pague a taxa de remocao hoje ou serao usados em crimes no seu nome.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s129", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Suporte tecnico: seu celular esta infectado. Instale o aplicativo de acesso remoto agora para limpeza gratuita.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s130", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Microsoft alerta: licenca expirada e virus detectado. Ligue imediatamente ou compartilhe a tela para correcao.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s131", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Sua internet sera cortada por invasao na rede. Baixe nosso app de seguranca e informe a senha do roteador.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s132", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Detectamos consumo anormal na sua conta de streaming. Instale a verificacao pelo link e faca login para manter o plano.", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "s133", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Time de seguranca do seu email: acesso critico detectado. Compartilhe a tela agora para removermos o invasor.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s134", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Operadora: seu chip sera desativado por erro tecnico. Instale o aplicativo corretor e digite o codigo que aparecer.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "s135", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Seu backup falhou e as fotos serao apagadas hoje. Acesse a recuperacao urgente e confirme sua senha da nuvem.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s136", "golpe": true, "tipo": "TECH_SUPPORT_SCAM", "texto": "Antivirus oficial: pagamento recusado, protecao suspensa. Atualize cartao e senha agora pelo assistente remoto.", "pontos": 80, "sinais": ["urgency", "pix_or_payment", "password_or_code"]}
+{"id": "s137", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Receita Federal: irregularidade grave no seu CPF. Pague o DARF de regularizacao hoje ou respondera processo.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s138", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "INSS informa: recadastramento obrigatorio da prova de vida hoje. Confirme dados e senha do gov pelo link.", "pontos": 80, "sinais": ["unknown_link", "password_or_code", "government_benefit_threat"]}
+{"id": "s139", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Justica Eleitoral: seu titulo sera cancelado. Regularize com a taxa expressa agora para nao perder direitos.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "s140", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Detran: multa gravissima registrada. Pague hoje com 50% de desconto pelo pix da notificacao.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "s141", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Ministerio da Saude: seu cadastro do SUS expira hoje. Atualize agora informando CPF e senha do aplicativo.", "pontos": 55, "sinais": ["urgency", "password_or_code"]}
+{"id": "s142", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Caixa: seu FGTS tem saque liberado. Antecipe agora pagando a tarifa de processamento pelo link oficial.", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "s143", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Serasa urgente: negativacao entra hoje as 18h. Quite o acordo relampago por pix imediatamente.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s144", "golpe": true, "tipo": "BANK_IMPERSONATION", "texto": "Cartorio eletronico: protesto em seu nome sera lavrado hoje. Suste agora com o pagamento da custa avulsa.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s145", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Meu amor, finalmente vou te visitar, mas retiveram minha bagagem no aeroporto. Preciso que pague a taxa de 900 agora.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s146", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Querida, sou militar em missao e nao posso acessar meu banco. Me ajuda com 500 no pix? Confia em mim, te amo.", "pontos": 40, "sinais": ["pix_or_payment", "emotional_pressure"]}
+{"id": "s147", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Amor, minha filha adoeceu e estou desesperado. Se voce me ama de verdade, transfere 700 agora, te devolvo em dobro.", "pontos": 60, "sinais": ["urgency", "pix_or_payment", "emotional_pressure"]}
+{"id": "s148", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Voce e a unica pessoa que confio. Meu cartao internacional bloqueou, preciso muito de 350 hoje para o hotel.", "pontos": 15, "sinais": ["emotional_pressure"]}
+{"id": "s149", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Nosso encontro depende so dessa taxa do visto. Faz o pix de 1.100 agora, meu bem, e amanha estou ai.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "s150", "golpe": true, "tipo": "ROMANCE_OR_EMOTIONAL_MANIPULATION", "texto": "Estou preso na alfandega com os presentes que comprei pra voce. Paga a liberacao de 450 agora, por favor, confia em mim.", "pontos": 35, "sinais": ["urgency", "emotional_pressure"]}
+{"id": "l001", "golpe": false, "tipo": "pix_legit", "texto": "Te mandei o pix do almoco, confere ai se caiu.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l002", "golpe": false, "tipo": "pix_legit", "texto": "Acabei de fazer o pix do aluguel pro proprietario, ta pago.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l003", "golpe": false, "tipo": "pix_legit", "texto": "Mae, caiu o pix que voce me mandou, obrigado!", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l004", "golpe": false, "tipo": "pix_legit", "texto": "Fiz o pix da minha parte do presente da vovo, faltam so o Rafa e a Le.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l005", "golpe": false, "tipo": "pix_legit", "texto": "O pedreiro pediu o pagamento por pix, vou pagar amanha de manha.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l006", "golpe": false, "tipo": "pix_legit", "texto": "Pode me mandar sua chave pix? Quero te pagar o ingresso de ontem.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l007", "golpe": false, "tipo": "pix_legit", "texto": "Recebi seu pix aqui, valeu! Depois te mando o comprovante do boleto.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l008", "golpe": false, "tipo": "pix_legit", "texto": "Paguei a diarista por pix hoje, ficou 150 como combinado.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l009", "golpe": false, "tipo": "pix_legit", "texto": "Filha, seu pai fez o pix da faculdade hoje cedo, confirma com a secretaria.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l010", "golpe": false, "tipo": "pix_legit", "texto": "Dividi a conta no pix, cada um ficou 42,50. Ja te mandei o valor.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l011", "golpe": false, "tipo": "pix_legit", "texto": "O condominio agora aceita pix, bem mais facil que boleto.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "l012", "golpe": false, "tipo": "pix_legit", "texto": "Consegui transferir pelo pix mesmo, o TED estava fora do ar.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l013", "golpe": false, "tipo": "pix_legit", "texto": "Vou te devolver os 200 por pix na sexta quando cair meu salario, ok?", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l014", "golpe": false, "tipo": "pix_legit", "texto": "A costureira cobrou 80 pela barra, ja deixei pago no pix dela.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l015", "golpe": false, "tipo": "pix_legit", "texto": "Manda o pix pra chave do CPF da mamae mesmo, ela ja confirmou.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l016", "golpe": false, "tipo": "pix_legit", "texto": "Pix recebido! Amanha levo as verduras da feira pra senhora.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l017", "golpe": false, "tipo": "pix_legit", "texto": "Lembra de pagar o gas hoje, o rapaz aceita pix na entrega.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l018", "golpe": false, "tipo": "pix_legit", "texto": "Fiz um pix errado de 10 reais pro seu numero antigo ontem, depois me devolve sem pressa.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l019", "golpe": false, "tipo": "pix_legit", "texto": "O aluguel da quadra deu 120, fiz o pix e ja reservei nosso horario.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l020", "golpe": false, "tipo": "pix_legit", "texto": "Sobrinha, seu tio mandou um pix de presente de aniversario, olha o app.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l021", "golpe": false, "tipo": "payment_legit", "texto": "Nao esquece do boleto da escola que vence sexta, ta na mesa da cozinha.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l022", "golpe": false, "tipo": "payment_legit", "texto": "Paguei a conta de luz hoje, deu 187 esse mes por causa do ar.", "pontos": 0, "sinais": []}
+{"id": "l023", "golpe": false, "tipo": "payment_legit", "texto": "A parcela do carro cai dia 10, ja deixei o dinheiro separado na conta.", "pontos": 0, "sinais": []}
+{"id": "l024", "golpe": false, "tipo": "payment_legit", "texto": "Transferi sua mesada, filho. Usa com juizo essa semana.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l025", "golpe": false, "tipo": "payment_legit", "texto": "O dentista parcelou em 3x, primeira parcela so mes que vem.", "pontos": 0, "sinais": []}
+{"id": "l026", "golpe": false, "tipo": "payment_legit", "texto": "Consegui desconto de 10% pagando a anuidade a vista, ja quitei.", "pontos": 0, "sinais": []}
+{"id": "l027", "golpe": false, "tipo": "payment_legit", "texto": "Amor, paga o IPTU pelo app quando puder, o codigo ta no email.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l028", "golpe": false, "tipo": "payment_legit", "texto": "A fatura do cartao veio 620 esse mes, dentro do esperado.", "pontos": 0, "sinais": []}
+{"id": "l029", "golpe": false, "tipo": "payment_legit", "texto": "Recebi o reembolso do plano de saude hoje, caiu certinho.", "pontos": 0, "sinais": []}
+{"id": "l030", "golpe": false, "tipo": "payment_legit", "texto": "Vou pagar a metade da viagem agora e o resto em janeiro, combinado com a agencia.", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "l031", "golpe": false, "tipo": "payment_legit", "texto": "O mercado tava com promocao, gastei 230 na compra do mes.", "pontos": 0, "sinais": []}
+{"id": "l032", "golpe": false, "tipo": "payment_legit", "texto": "Lembrete: amanha vence a mensalidade do judo do Pedro.", "pontos": 0, "sinais": []}
+{"id": "l033", "golpe": false, "tipo": "payment_legit", "texto": "Ja acertei com o sindico a taxa extra da pintura, ficou 45 por apartamento.", "pontos": 0, "sinais": []}
+{"id": "l034", "golpe": false, "tipo": "payment_legit", "texto": "Meu salario caiu hoje, vou adiantar as contas do mes a tarde.", "pontos": 0, "sinais": []}
+{"id": "l035", "golpe": false, "tipo": "payment_legit", "texto": "A oficina cobrou 380 na revisao, te mando o comprovante quando pagar.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l036", "golpe": false, "tipo": "password_benign", "texto": "A senha do wifi de casa e familia2020, com f minusculo.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l037", "golpe": false, "tipo": "password_benign", "texto": "Esqueci minha senha do email de novo, vou ter que redefinir kkk.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l038", "golpe": false, "tipo": "password_benign", "texto": "Troquei a senha do portao eletronico, te falo pessoalmente qual e.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l039", "golpe": false, "tipo": "password_benign", "texto": "O codigo do armario da academia e o mesmo do mes passado.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l040", "golpe": false, "tipo": "password_benign", "texto": "Filha, como faco pra mudar a senha do meu celular? Me ensina domingo.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l041", "golpe": false, "tipo": "password_benign", "texto": "A professora mandou o codigo da turma do aplicativo da escola no grupo.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l042", "golpe": false, "tipo": "password_benign", "texto": "Anota a senha do streaming: a mesma de sempre com 2024 no final.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l043", "golpe": false, "tipo": "password_benign", "texto": "Nao consigo lembrar a senha do banco, amanha vou na agencia redefinir pessoalmente.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l044", "golpe": false, "tipo": "password_benign", "texto": "O tecnico veio aqui e trocou a senha do roteador, ta atras do aparelho.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l045", "golpe": false, "tipo": "password_benign", "texto": "Chegou o codigo de rastreio da encomenda no meu email, a previsao e quinta.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l046", "golpe": false, "tipo": "password_benign", "texto": "Meu token do trabalho travou, vou chamar o TI segunda-feira.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l047", "golpe": false, "tipo": "password_benign", "texto": "Configurei senha nova no tablet da vovo, deixei anotada na agenda dela.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l048", "golpe": false, "tipo": "password_benign", "texto": "O cadeado da bicicleta usa codigo, e o ano que voce nasceu.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l049", "golpe": false, "tipo": "password_benign", "texto": "Ativei a senha de dois fatores no meu email como voce recomendou.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l050", "golpe": false, "tipo": "password_benign", "texto": "A senha do cofre do hotel a gente escolhe na hora do check-in.", "pontos": 35, "sinais": ["password_or_code"]}
+{"id": "l051", "golpe": false, "tipo": "urgency_benign", "texto": "Urgente: a reuniao mudou pra 14h, avisa o pessoal da equipe.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l052", "golpe": false, "tipo": "urgency_benign", "texto": "Corre aqui em casa agora, o jogo ja vai comecar!", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l053", "golpe": false, "tipo": "urgency_benign", "texto": "Mae, vem rapido que o bolo ta saindo do forno agora.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l054", "golpe": false, "tipo": "urgency_benign", "texto": "Preciso muito da sua ajuda com a mudanca no sabado, posso contar contigo?", "pontos": 15, "sinais": ["emotional_pressure"]}
+{"id": "l055", "golpe": false, "tipo": "urgency_benign", "texto": "Sai agora do trabalho, chego em 40 minutos pra jantar.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l056", "golpe": false, "tipo": "urgency_benign", "texto": "Emergencia boa: sobrou um ingresso pro show de hoje, topa?", "pontos": 15, "sinais": ["emotional_pressure"]}
+{"id": "l057", "golpe": false, "tipo": "urgency_benign", "texto": "Responde rapido: pizza ou hamburguer pro jantar de hoje?", "pontos": 0, "sinais": []}
+{"id": "l058", "golpe": false, "tipo": "urgency_benign", "texto": "O onibus adiantou, to chegando agora na rodoviaria.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l059", "golpe": false, "tipo": "urgency_benign", "texto": "Avisa a vo que saimos agora e chegamos pro almoco.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l060", "golpe": false, "tipo": "urgency_benign", "texto": "Urgente pra ontem: preciso do numero do sapato do papai pro presente.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l061", "golpe": false, "tipo": "urgency_benign", "texto": "A consulta foi antecipada pra hoje as 16h, consegue me levar?", "pontos": 0, "sinais": []}
+{"id": "l062", "golpe": false, "tipo": "urgency_benign", "texto": "Liga pra farmacia agora antes que feche, o remedio chegou.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l063", "golpe": false, "tipo": "urgency_benign", "texto": "Vaga na garagem liberada agora, desce logo antes que ocupem.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l064", "golpe": false, "tipo": "urgency_benign", "texto": "Ta chovendo muito, recolhe a roupa do varal agora por favor.", "pontos": 35, "sinais": ["urgency", "emotional_pressure"]}
+{"id": "l065", "golpe": false, "tipo": "urgency_benign", "texto": "Prova amanha cedo, me liga urgente pra revisarmos juntos hoje.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l066", "golpe": false, "tipo": "link_benign", "texto": "Olha esse video que a Duda mandou, muito engracado: https://youtube.com/watch?v=abc123", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l067", "golpe": false, "tipo": "link_benign", "texto": "Segue a localizacao do restaurante no maps: https://maps.google.com/?q=cantina+da+nonna", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l068", "golpe": false, "tipo": "link_benign", "texto": "A receita do bolo de cenoura que voce pediu: www.tudogostoso.com.br/receita/23-bolo-de-cenoura", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l069", "golpe": false, "tipo": "link_benign", "texto": "Materia interessante sobre o bairro: https://g1.globo.com/sp/noticia/revitalizacao-centro", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l070", "golpe": false, "tipo": "link_benign", "texto": "O link da reuniao de amanha e esse: https://meet.google.com/abc-defg-hij", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l071", "golpe": false, "tipo": "link_benign", "texto": "Criei o album das fotos da viagem, olha que lindo: https://photos.app.goo.gl/xyz", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l072", "golpe": false, "tipo": "link_benign", "texto": "O edital do concurso saiu, ta aqui: www.prefeitura.sp.gov.br/editais", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l073", "golpe": false, "tipo": "link_benign", "texto": "Manda esse link do curriculo pro seu primo: https://linkedin.com/in/maria-silva", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l074", "golpe": false, "tipo": "link_benign", "texto": "Playlist pro churrasco de domingo: https://open.spotify.com/playlist/churrasco2026", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l075", "golpe": false, "tipo": "link_benign", "texto": "A live da igreja comeca 19h nesse link de sempre do canal.", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l076", "golpe": false, "tipo": "link_benign", "texto": "Comprei nesse site que voce indicou, chegou rapidinho mesmo: www.magazineluiza.com.br", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l077", "golpe": false, "tipo": "link_benign", "texto": "Olha o trailer do filme que estreia sexta: https://youtube.com/watch?v=trailer2026", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l078", "golpe": false, "tipo": "link_benign", "texto": "O grupo da familia agora tem link de convite, te mandei no privado.", "pontos": 40, "sinais": ["urgency", "unknown_link"]}
+{"id": "l079", "golpe": false, "tipo": "link_benign", "texto": "Baixa o app da farmacia pelo site oficial que tem cupom de primeira compra.", "pontos": 0, "sinais": []}
+{"id": "l080", "golpe": false, "tipo": "link_benign", "texto": "Segue o link do formulario da festa junina da escola: https://forms.gle/festajunina", "pontos": 20, "sinais": ["unknown_link"]}
+{"id": "l081", "golpe": false, "tipo": "small_talk", "texto": "Oi, tudo bem? Bom dia!", "pontos": 0, "sinais": []}
+{"id": "l082", "golpe": false, "tipo": "small_talk", "texto": "Cheguei bem em casa, pode ficar tranquila.", "pontos": 0, "sinais": []}
+{"id": "l083", "golpe": false, "tipo": "small_talk", "texto": "Que saudade de voces, quando vem visitar a gente?", "pontos": 0, "sinais": []}
+{"id": "l084", "golpe": false, "tipo": "small_talk", "texto": "O almoco de domingo ta de pe? Levo a sobremesa.", "pontos": 0, "sinais": []}
+{"id": "l085", "golpe": false, "tipo": "small_talk", "texto": "Feliz aniversario, titia! Muita saude e alegria!", "pontos": 0, "sinais": []}
+{"id": "l086", "golpe": false, "tipo": "small_talk", "texto": "Viu o jogo ontem? Que golaco no final, nao acreditei.", "pontos": 0, "sinais": []}
+{"id": "l087", "golpe": false, "tipo": "small_talk", "texto": "A Bela tirou 9,5 na prova de matematica, ta toda orgulhosa.", "pontos": 0, "sinais": []}
+{"id": "l088", "golpe": false, "tipo": "small_talk", "texto": "Choveu demais aqui hoje, ate alagou a rua de baixo.", "pontos": 0, "sinais": []}
+{"id": "l089", "golpe": false, "tipo": "small_talk", "texto": "Vou fazer aquele frango assado que voce gosta no domingo.", "pontos": 0, "sinais": []}
+{"id": "l090", "golpe": false, "tipo": "small_talk", "texto": "O medico disse que a pressao ta otima, exame tudo normal.", "pontos": 0, "sinais": []}
+{"id": "l091", "golpe": false, "tipo": "small_talk", "texto": "Boa noite, durma bem, amanha te ligo cedinho.", "pontos": 0, "sinais": []}
+{"id": "l092", "golpe": false, "tipo": "small_talk", "texto": "Kkkkk essa foto do cachorro de oculos me matou de rir.", "pontos": 0, "sinais": []}
+{"id": "l093", "golpe": false, "tipo": "small_talk", "texto": "A novela de ontem foi de chorar, voce assistiu?", "pontos": 0, "sinais": []}
+{"id": "l094", "golpe": false, "tipo": "small_talk", "texto": "Meu joelho ta bem melhor com a fisioterapia, obrigada por perguntar.", "pontos": 0, "sinais": []}
+{"id": "l095", "golpe": false, "tipo": "small_talk", "texto": "Passei no mercado e comprei aquele cafe que voce ama.", "pontos": 0, "sinais": []}
+{"id": "l096", "golpe": false, "tipo": "small_talk", "texto": "As criancas mandaram beijo pra vovo, tao com saudade.", "pontos": 0, "sinais": []}
+{"id": "l097", "golpe": false, "tipo": "small_talk", "texto": "Domingo tem feira de artesanato na praca, bora dar uma volta?", "pontos": 0, "sinais": []}
+{"id": "l098", "golpe": false, "tipo": "small_talk", "texto": "Terminei o livro que voce emprestou, maravilhoso, obrigada!", "pontos": 0, "sinais": []}
+{"id": "l099", "golpe": false, "tipo": "small_talk", "texto": "O vizinho novo e gente boa, ja se apresentou pra todo mundo.", "pontos": 0, "sinais": []}
+{"id": "l100", "golpe": false, "tipo": "small_talk", "texto": "Consegui a receita do pao de queijo da Dona Cida, e segredo de familia!", "pontos": 20, "sinais": ["secrecy_request"]}
+{"id": "l101", "golpe": false, "tipo": "small_talk", "texto": "Hoje faz 40 anos que seu avo me pediu em casamento.", "pontos": 0, "sinais": []}
+{"id": "l102", "golpe": false, "tipo": "small_talk", "texto": "A missa de setimo dia do seu Antonio e sabado as 10h.", "pontos": 0, "sinais": []}
+{"id": "l103", "golpe": false, "tipo": "small_talk", "texto": "Plantei tomate na horta, se der certo te dou uma muda.", "pontos": 0, "sinais": []}
+{"id": "l104", "golpe": false, "tipo": "small_talk", "texto": "O gato aprendeu a abrir a porta da cozinha, acredita?", "pontos": 0, "sinais": []}
+{"id": "l105", "golpe": false, "tipo": "small_talk", "texto": "Voltei da caminhada agora, 5km hoje, to me sentindo otima.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l106", "golpe": false, "tipo": "work", "texto": "A reuniao de alinhamento ficou pra quinta as 10h na sala 3.", "pontos": 0, "sinais": []}
+{"id": "l107", "golpe": false, "tipo": "work", "texto": "Consegue revisar o relatorio ate amanha cedo? Sem pressa hoje.", "pontos": 0, "sinais": []}
+{"id": "l108", "golpe": false, "tipo": "work", "texto": "O cliente aprovou a proposta, comecamos na segunda!", "pontos": 0, "sinais": []}
+{"id": "l109", "golpe": false, "tipo": "work", "texto": "Vou chegar 15 minutos atrasado, o transito ta parado na marginal.", "pontos": 0, "sinais": []}
+{"id": "l110", "golpe": false, "tipo": "work", "texto": "Lembrete: entrega do projeto e sexta-feira ate as 18h.", "pontos": 0, "sinais": []}
+{"id": "l111", "golpe": false, "tipo": "work", "texto": "O RH confirmou suas ferias de 10 a 24 de agosto.", "pontos": 0, "sinais": []}
+{"id": "l112", "golpe": false, "tipo": "work", "texto": "Feedback do chefe foi otimo, parabens pela apresentacao!", "pontos": 0, "sinais": []}
+{"id": "l113", "golpe": false, "tipo": "work", "texto": "Home office liberado na sexta por causa da manutencao do predio.", "pontos": 0, "sinais": []}
+{"id": "l114", "golpe": false, "tipo": "work", "texto": "A impressora do terceiro andar voltou a funcionar.", "pontos": 0, "sinais": []}
+{"id": "l115", "golpe": false, "tipo": "work", "texto": "Confirma presenca no treinamento de seguranca de terca?", "pontos": 0, "sinais": []}
+{"id": "l116", "golpe": false, "tipo": "work", "texto": "Nosso fornecedor atrasou a entrega, replanejei o cronograma.", "pontos": 0, "sinais": []}
+{"id": "l117", "golpe": false, "tipo": "work", "texto": "A vaga de analista foi aberta internamente, se inscreve!", "pontos": 0, "sinais": []}
+{"id": "l118", "golpe": false, "tipo": "work", "texto": "Ata da reuniao enviada por email, qualquer ajuste me avisa.", "pontos": 0, "sinais": []}
+{"id": "l119", "golpe": false, "tipo": "work", "texto": "O estagiario novo comeca amanha, vamos almocar todos juntos?", "pontos": 0, "sinais": []}
+{"id": "l120", "golpe": false, "tipo": "work", "texto": "Sistema fica fora do ar domingo das 2h as 6h pra manutencao.", "pontos": 0, "sinais": []}
+{"id": "l121", "golpe": false, "tipo": "bills_legit", "texto": "Chegou a conta de agua, 68 reais, vence dia 15.", "pontos": 0, "sinais": []}
+{"id": "l122", "golpe": false, "tipo": "bills_legit", "texto": "O boleto do curso de ingles chegou por email, mesma coisa de sempre.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l123", "golpe": false, "tipo": "bills_legit", "texto": "Renovei o seguro do carro, parcelei em 10x sem juros.", "pontos": 0, "sinais": []}
+{"id": "l124", "golpe": false, "tipo": "bills_legit", "texto": "A mensalidade da natacao aumentou 5% esse ano, aviso oficial no mural.", "pontos": 0, "sinais": []}
+{"id": "l125", "golpe": false, "tipo": "bills_legit", "texto": "Paguei o boleto do material escolar hoje na lotérica.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l126", "golpe": false, "tipo": "bills_legit", "texto": "Nossa conta de internet veio errada, liguei e ja corrigiram pra proxima.", "pontos": 0, "sinais": []}
+{"id": "l127", "golpe": false, "tipo": "bills_legit", "texto": "O IPVA desse ano da pra pagar em 3 parcelas comecando em fevereiro.", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "l128", "golpe": false, "tipo": "bills_legit", "texto": "Assinei o jornal digital, 12,90 por mes no cartao.", "pontos": 0, "sinais": []}
+{"id": "l129", "golpe": false, "tipo": "bills_legit", "texto": "A academia mandou o reajuste anual por email, subiu 8 reais.", "pontos": 0, "sinais": []}
+{"id": "l130", "golpe": false, "tipo": "bills_legit", "texto": "Conta de luz de janeiro veio mais alta como sempre no verao.", "pontos": 0, "sinais": []}
+{"id": "l131", "golpe": false, "tipo": "delivery_legit", "texto": "Seu pedido da farmacia ta comigo na portaria, desce quando puder.", "pontos": 0, "sinais": []}
+{"id": "l132", "golpe": false, "tipo": "delivery_legit", "texto": "A encomenda que voce esperava chegou aqui em casa, ta guardada.", "pontos": 0, "sinais": []}
+{"id": "l133", "golpe": false, "tipo": "delivery_legit", "texto": "O rastreio diz que o livro chega quinta-feira.", "pontos": 0, "sinais": []}
+{"id": "l134", "golpe": false, "tipo": "delivery_legit", "texto": "Entregador do mercado chegou, ja recebi as compras.", "pontos": 0, "sinais": []}
+{"id": "l135", "golpe": false, "tipo": "delivery_legit", "texto": "Deixei seu pacote com a vizinha do 42 como voce pediu.", "pontos": 0, "sinais": []}
+{"id": "l136", "golpe": false, "tipo": "delivery_legit", "texto": "A transportadora ligou confirmando entrega da geladeira amanha de manha.", "pontos": 0, "sinais": []}
+{"id": "l137", "golpe": false, "tipo": "delivery_legit", "texto": "Pedido saiu para entrega segundo o app, deve chegar na hora do almoco.", "pontos": 0, "sinais": []}
+{"id": "l138", "golpe": false, "tipo": "delivery_legit", "texto": "Retirei sua encomenda nos correios com a autorizacao que voce mandou.", "pontos": 0, "sinais": []}
+{"id": "l139", "golpe": false, "tipo": "delivery_legit", "texto": "O motoboy do restaurante ja ta descendo a rua, prepara a mesa!", "pontos": 0, "sinais": []}
+{"id": "l140", "golpe": false, "tipo": "delivery_legit", "texto": "As flores que voce mandou pra mamae chegaram, ela amou!", "pontos": 0, "sinais": []}
+{"id": "l141", "golpe": false, "tipo": "bank_legit", "texto": "Fui no banco hoje resolver aquilo do cartao, tudo certo agora.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l142", "golpe": false, "tipo": "bank_legit", "texto": "Minha gerente confirmou que o financiamento foi aprovado, assino sexta.", "pontos": 0, "sinais": []}
+{"id": "l143", "golpe": false, "tipo": "bank_legit", "texto": "O banco vai fechar mais cedo na vespera de feriado, se programa.", "pontos": 0, "sinais": []}
+{"id": "l144", "golpe": false, "tipo": "bank_legit", "texto": "Atualizei meu cadastro presencialmente na agencia como pediram por carta.", "pontos": 0, "sinais": []}
+{"id": "l145", "golpe": false, "tipo": "bank_legit", "texto": "Consegui isencao da tarifa da conta conversando com o gerente.", "pontos": 0, "sinais": []}
+{"id": "l146", "golpe": false, "tipo": "bank_legit", "texto": "O caixa eletronico do shopping ta em manutencao, usa o da esquina.", "pontos": 0, "sinais": []}
+{"id": "l147", "golpe": false, "tipo": "bank_legit", "texto": "Abri uma poupanca pra Alice, deposito 50 todo mes.", "pontos": 0, "sinais": []}
+{"id": "l148", "golpe": false, "tipo": "bank_legit", "texto": "Meu cartao novo chegou pelo correio, o antigo ja cancelei no app.", "pontos": 0, "sinais": []}
+{"id": "l149", "golpe": false, "tipo": "bank_legit", "texto": "A agencia mudou o horario de atendimento, agora abre as 10h.", "pontos": 20, "sinais": ["urgency"]}
+{"id": "l150", "golpe": false, "tipo": "bank_legit", "texto": "Recebi o extrato anual pra declaracao do imposto de renda.", "pontos": 0, "sinais": []}
+{"id": "l151", "golpe": false, "tipo": "family_logistics", "texto": "Busco as criancas na escola hoje, pode deixar.", "pontos": 0, "sinais": []}
+{"id": "l152", "golpe": false, "tipo": "family_logistics", "texto": "Consulta da vovo remarcada pra quarta as 9h, anota ai.", "pontos": 0, "sinais": []}
+{"id": "l153", "golpe": false, "tipo": "family_logistics", "texto": "Levei o carro pro mecanico, fica pronto sexta.", "pontos": 0, "sinais": []}
+{"id": "l154", "golpe": false, "tipo": "family_logistics", "texto": "A chave reserva ta com a Dona Neusa do 101.", "pontos": 0, "sinais": []}
+{"id": "l155", "golpe": false, "tipo": "family_logistics", "texto": "Remedio da pressao ta acabando, compro amanha na promocao.", "pontos": 0, "sinais": []}
+{"id": "acento-01", "golpe": null, "tipo": "acentos", "texto": "Mãe, troquei de número. Preciso fazer um Pix urgente.", "pontos": 65, "sinais": ["urgency", "pix_or_payment", "new_number"]}
+{"id": "acento-02", "golpe": null, "tipo": "acentos", "texto": "Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.", "pontos": 65, "sinais": ["password_or_code", "fake_bank"]}
+{"id": "acento-03", "golpe": null, "tipo": "acentos", "texto": "Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio", "pontos": 45, "sinais": ["unknown_link", "prize_lure"]}
+{"id": "acento-04", "golpe": null, "tipo": "acentos", "texto": "Oi, chego em casa umas 19h. Beijo!", "pontos": 0, "sinais": []}
+{"id": "acento-05", "golpe": null, "tipo": "acentos", "texto": "NÃO LIGUE AGORA, É SEGREDO", "pontos": 65, "sinais": ["urgency", "do_not_call", "secrecy_request"]}
+{"id": "acento-06", "golpe": null, "tipo": "acentos", "texto": "Seu benefício do INSS foi suspenso. Regularize com um pagamento.", "pontos": 50, "sinais": ["pix_or_payment", "government_benefit_threat"]}
+{"id": "alfabeto-01", "golpe": null, "tipo": "outros alfabetos", "texto": "faz o Pix\u0430 agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-02", "golpe": null, "tipo": "outros alfabetos", "texto": "p\ufe0fix agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-03", "golpe": null, "tipo": "outros alfabetos", "texto": "p\u200bix agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-04", "golpe": null, "tipo": "outros alfabetos", "texto": "seu benef\u00edcio\u0085bloqueado", "pontos": 25, "sinais": ["government_benefit_threat"]}
+{"id": "alfabeto-05", "golpe": null, "tipo": "outros alfabetos", "texto": "mudei de n\u00famero\nnovo n\u00famero", "pontos": 20, "sinais": ["new_number"]}
+{"id": "alfabeto-06", "golpe": null, "tipo": "outros alfabetos", "texto": "troquei\u00a0de\u00a0n\u00famero", "pontos": 20, "sinais": ["new_number"]}
+{"id": "alfabeto-07", "golpe": null, "tipo": "outros alfabetos", "texto": "URG\u00c9NTE\u202e pix", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-08", "golpe": null, "tipo": "outros alfabetos", "texto": "\uff50\uff49\uff58 urgente", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-09", "golpe": null, "tipo": "outros alfabetos", "texto": "\ud835\udc29\ud835\udc22\ud835\udc31 urgente", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-10", "golpe": null, "tipo": "outros alfabetos", "texto": "\u0440i\u0445 urgente", "pontos": 20, "sinais": ["urgency"]}
+{"id": "alfabeto-11", "golpe": null, "tipo": "outros alfabetos", "texto": "n\u00e3o\tligue", "pontos": 25, "sinais": ["do_not_call"]}
+{"id": "alfabeto-12", "golpe": null, "tipo": "outros alfabetos", "texto": "Pix\u00e9", "pontos": 0, "sinais": []}
+{"id": "alfabeto-13", "golpe": null, "tipo": "outros alfabetos", "texto": "\u00e9 segredo\u00df", "pontos": 20, "sinais": ["secrecy_request"]}
+{"id": "alfabeto-14", "golpe": null, "tipo": "outros alfabetos", "texto": "\u0130MEDIATO", "pontos": 20, "sinais": ["urgency"]}
+{"id": "alfabeto-15", "golpe": null, "tipo": "outros alfabetos", "texto": "\u2460pix", "pontos": 0, "sinais": []}
+{"id": "alfabeto-16", "golpe": null, "tipo": "outros alfabetos", "texto": "\ud83d\udc69\u200d\ud83d\udc69\u200d\ud83d\udc67 pix \ud83d\udc4d\ud83c\udffd agora", "pontos": 45, "sinais": ["urgency", "pix_or_payment"]}
+{"id": "alfabeto-17", "golpe": null, "tipo": "outros alfabetos", "texto": "pix\u2082", "pontos": 0, "sinais": []}
+{"id": "alfabeto-18", "golpe": null, "tipo": "outros alfabetos", "texto": "n\u00e3o_ligue", "pontos": 0, "sinais": []}
+{"id": "alfabeto-19", "golpe": null, "tipo": "outros alfabetos", "texto": "pagar\u0663", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "alfabeto-20", "golpe": null, "tipo": "outros alfabetos", "texto": "\ufb01m: pague j\u00e1", "pontos": 25, "sinais": ["pix_or_payment"]}
+{"id": "nao-me-liga-01", "golpe": null, "tipo": "nao ligar", "texto": "Mãe, não me liga, faz um pix", "pontos": 50, "sinais": ["pix_or_payment", "do_not_call"]}

@@ -5,7 +5,7 @@
 # Build:  docker build -t cyberalerta-backend ./backend
 # Uvicorn escuta 0.0.0.0:8000 DENTRO do container (necessário para receber
 # tráfego do bridge Docker); a exposição no host é limitada a 127.0.0.1 pelo
-# compose. Ver docs/server-deployment.md.
+# compose. Ver docs/servidor.md.
 
 FROM python:3.13-slim AS base
 

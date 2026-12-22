@@ -153,7 +153,8 @@ class SQLiteAuthRepository:
                 mfa_secret TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
-                last_login_at TEXT
+                last_login_at TEXT,
+                session_version INTEGER NOT NULL DEFAULT 0
             )
             """
         )
@@ -164,6 +165,8 @@ class SQLiteAuthRepository:
         }
         if "organization_id" not in existing_columns:
             self._execute("ALTER TABLE users ADD COLUMN organization_id TEXT")
+        if "session_version" not in existing_columns:
+            self._execute("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0")
         self._execute(
             """
             CREATE TABLE IF NOT EXISTS oauth_accounts (
@@ -211,8 +214,9 @@ class SQLiteAuthRepository:
             """
             INSERT INTO users (
                 id, email, password_hash, full_name, role, organization_id, is_active, is_admin,
-                mfa_enabled, mfa_secret, created_at, updated_at, last_login_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                mfa_enabled, mfa_secret, created_at, updated_at, last_login_at,
+                session_version
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             self._user_params(stored),
         )
@@ -224,7 +228,8 @@ class SQLiteAuthRepository:
             """
             UPDATE users SET
                 email = ?, password_hash = ?, full_name = ?, role = ?, organization_id = ?, is_active = ?,
-                is_admin = ?, mfa_enabled = ?, mfa_secret = ?, updated_at = ?, last_login_at = ?
+                is_admin = ?, mfa_enabled = ?, mfa_secret = ?, updated_at = ?, last_login_at = ?,
+                session_version = ?
             WHERE id = ?
             """,
             (
@@ -239,6 +244,7 @@ class SQLiteAuthRepository:
                 stored.mfa_secret,
                 stored.updated_at.isoformat(),
                 stored.last_login_at.isoformat() if stored.last_login_at else None,
+                stored.session_version,
                 stored.id,
             ),
         )
@@ -364,6 +370,7 @@ class SQLiteAuthRepository:
             user.created_at.isoformat(),
             user.updated_at.isoformat(),
             user.last_login_at.isoformat() if user.last_login_at else None,
+            user.session_version,
         )
 
     def _row_to_user(self, row: sqlite3.Row) -> AuthUser:

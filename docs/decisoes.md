@@ -116,9 +116,73 @@ Registro curto do que foi decidido e por quê. Ordem cronológica. Não reescrev
 
 ---
 
+## ADR-013 — O app Android funciona sozinho
+
+**Decisão:** o app passa a ler as notificações do WhatsApp e analisar no próprio aparelho, sem permissão de internet. Saem o Firebase, o pareamento e o backend de dispositivos.
+
+**Por quê:** o app só recebia push. Dependia de projeto no Firebase, servidor no ar e de um IP fixo no código, então nunca funcionou fora do emulador.
+
+**Consequência:** ele vê o que está na notificação e nada além disso. O app não envia mensagem: abre o WhatsApp com o texto pronto.
+
+---
+
+## ADR-014 — Um arquivo de regras para três linguagens
+
+**Decisão:** sinais, pesos, limites e conselhos ficam em `regras.json`. Python, Kotlin e JavaScript só fazem a conta. `conferencia.jsonl` guarda mensagens com os pontos esperados, e cada linguagem tem um teste que passa por todas.
+
+**Por quê:** a mesma mensagem não pode ser golpe no celular e normal no site.
+
+---
+
+## ADR-015 — Sai o que não decidia nada
+
+**Decisão:** saem o pipeline com LLM, a Policy Engine, os agentes controlados, a inteligência de padrões, o n8n, a casca Windows, 14 telas e o modelo de eventos. Substitui a ADR-002 na parte da LLM.
+
+**Por quê:** a LLM rodava desligada e em sombra. As telas mostravam conteúdo fixo. Era muito código para ler e manter que não mudava o que acontecia com uma mensagem.
+
+**Consequência:** o caso passou a ser um registro só. Casos de instalações antigas não aparecem no painel novo, e a autorização precisa ser dada de novo. O código antigo continua no git, em `git show 520747e`.
+
+---
+
+## ADR-016 — O site é a ferramenta
+
+**Decisão:** a página pública analisa a mensagem no navegador. A home do Next, que repetia a apresentação, saiu.
+
+**Por quê:** quem chega pelo link quer testar, não ler sobre. E assim funciona em qualquer celular sem instalar nada.
+
+---
+
+## ADR-017 — O app é automático, e prova que está funcionando
+
+**Decisão:** a tela inicial serve para ligar a proteção e ver que ela está ligada. Analisar uma mensagem à mão virou um link no fim, para o que chega por SMS ou e-mail.
+
+**Por quê:** com o campo de colar em primeiro lugar, o app parecia exigir que a pessoa copiasse cada mensagem suspeita. Quem está caindo num golpe não faz isso.
+
+**Consequência:** o botão **Testar agora** publica uma notificação de conversa que passa pelo Android e volta pelo mesmo serviço que lê o WhatsApp. Se o fabricante do celular bloquear o serviço, o aviso não aparece e a pessoa descobre antes de precisar. O app guarda quantas mensagens leu, nunca o texto das comuns.
+
+---
+
+## ADR-018 — O envio real depende do `.env`, e não só do botão
+
+**Decisão:** a trava vale na hora do envio. Sem `AUTH_REQUIRE_SENSITIVE_ROUTES=true` e `EVOLUTION_WEBHOOK_SECRET`, nada sai, mesmo que `DRY_RUN` e `BETA_REAL_SEND_ENABLED` digam que sim. Se o `.env` disser que o envio está desligado, o painel não consegue ligar.
+
+**Por quê:** uma revisão mostrou que, sem login, qualquer programa na rede podia desligar o `DRY_RUN` e trocar o contato de confiança pelo número do golpista. E o que era salvo no painel ganhava do `.env`, então `DRY_RUN=true` não desligava nada depois de um reinício.
+
+**Também:** o aviso não sai se a mensagem veio do próprio contato, saem no máximo 5 avisos a cada 10 minutos, e outro site aberto no navegador não consegue mudar nada na API.
+
+---
+
+## ADR-019 — As regras só veem ASCII
+
+**Decisão:** antes das regras, a mensagem perde acentos e caracteres invisíveis, e o que não for ASCII vira espaço.
+
+**Por quê:** as classes de letra das regex tratam outros alfabetos de um jeito em Python e de outro em JavaScript e no Android. Em 20 mil textos embaralhados, um em cada quatro dava pontos diferentes. Com a mudança, nenhum.
+
+---
+
 ## Em aberto
 
-- Migrar de Evolution API (não oficial) para WhatsApp Cloud API (Meta).
-- Persistência: SQLite → Postgres com migrações.
-- Rate limit e idempotência: memória → Redis.
-- Observabilidade: logging estruturado + tracing.
+- Conta com código no login não consegue entrar pelo Google.
+- Trocar a Evolution API pela API oficial do WhatsApp.
+- Testar as regras com golpes reais, com autorização de quem recebeu.
+- Assinar o APK e publicar uma versão.

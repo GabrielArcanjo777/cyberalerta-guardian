@@ -2,10 +2,19 @@ import uuid
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
-from starlette.responses import Response
+from starlette.responses import JSONResponse, Response
 
 from .config import config
-from .request_context import set_request_id, set_n8n_execution_id
+
+
+class SameOriginMiddleware(BaseHTTPMiddleware):
+    """Página de outro site não pode mudar nada aqui pelo navegador de quem está com o painel aberto."""
+
+    async def dispatch(self, request: Request, call_next):
+        origin = request.headers.get("Origin")
+        if request.method not in ("GET", "HEAD", "OPTIONS") and origin and origin not in config.cors_allowed_origins:
+            return JSONResponse({"detail": "Origem não autorizada."}, status_code=403)
+        return await call_next(request)
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -27,12 +36,6 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 class RequestContextHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
-        set_request_id(request, request_id)
-
-        n8n_execution_id = request.headers.get("X-N8N-Execution-ID")
-        if n8n_execution_id:
-            set_n8n_execution_id(request, n8n_execution_id)
-
         response: Response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
         return response

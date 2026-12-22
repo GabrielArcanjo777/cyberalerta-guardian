@@ -25,6 +25,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDAS = [
     RAIZ / "frontend" / "app" / "fonts" / "pausa.woff2",
     RAIZ / "docs" / "assets" / "pausa.woff2",
+    # O Android não lê woff2.
+    RAIZ / "apps" / "android" / "app" / "src" / "main" / "res" / "font" / "pausa.ttf",
 ]
 
 T = 112  # espessura do traço
@@ -76,52 +78,61 @@ def haste(x, y0, y1):
     return traco((x, y0), (x, y1))
 
 
+def diagonal(*pontos, folga=90):
+    """Traço inclinado com as pontas esticadas, para o recorte sair reto."""
+    pontos = list(pontos)
+    for ponta, vizinho in ((0, 1), (-1, -2)):
+        (x, y), (vx, vy) = pontos[ponta], pontos[vizinho]
+        d = math.hypot(x - vx, y - vy)
+        pontos[ponta] = (x + (x - vx) * folga / d, y + (y - vy) * folga / d)
+    return traco(*pontos)
+
+
 def minusculas():
     w = 470  # largura das redondas
     r = w / 2
     g = {}
     bojo = oval(w, X)
     dir_ = w - M
+    # A pausa vai do topo até a metade, onde a barriga encosta de vez na haste.
+    corte_dir = bojo.difference(box(w - T - CORTE, X / 2, w - T, X + 10))
+    corte_esq = bojo.difference(box(T, X / 2, T + CORTE, X + 10))
     g["o"] = corta(bojo, r + 128, X - 62, -42)
-    g["a"] = une(corta(bojo, w - JUNTA, X - M), haste(dir_, 0, X))
-    g["d"] = une(corta(bojo, w - JUNTA, X - M), haste(dir_, 0, ASC))
-    g["q"] = une(corta(bojo, w - JUNTA, X - M), haste(dir_, DESC, X))
-    g["b"] = une(corta(bojo, JUNTA, X - M), haste(M, 0, ASC))
-    g["p"] = une(corta(bojo, JUNTA, X - M), haste(M, DESC, X))
+    g["a"] = une(corte_dir, haste(dir_, 0, X))
+    g["d"] = une(corte_dir, haste(dir_, 0, ASC))
+    g["q"] = une(corte_dir, haste(dir_, DESC, X))
+    g["b"] = une(corte_esq, haste(M, 0, ASC))
+    g["p"] = une(corte_esq, haste(M, DESC, X))
     g["g"] = une(
-        corta(bojo, w - JUNTA, X - M),
+        corte_dir,
         traco((dir_, X), (dir_, -30), *arco(r, -30, r - M, 110, 0, -150)),
     )
     g["c"] = traco(*arco(r, X / 2, r - M, X / 2 - M, 44, 316))
     g["e"] = corta(
-        une(traco(*arco(r, X / 2, r - M, X / 2 - M, 0, 318)), traco((M, X / 2 - 8), (w - 6, X / 2 - 8), t=T * 0.84)),
-        JUNTA + 8, X / 2 - 8,
+        une(traco(*arco(r, X / 2, r - M, X / 2 - M, 0, 318)), traco((M, X / 2 - 8), (w, X / 2 - 8), t=T * 0.84)),
+        JUNTA, X / 2 - 8, comprimento=T * 0.86,
     )
-    arco_n = traco((M, X * 0.5), *arco(215, X * 0.56, 165, X * 0.44 - M, 180, 0), (380, 0))
+    arco_n = traco((M, X * 0.5), *arco(218, X * 0.56, 162, X * 0.44 - M, 180, 0), (380, 0))
     g["n"] = une(haste(M, 0, X), corta(arco_n, JUNTA, X - 66, 0, CORTE))
     g["h"] = une(haste(M, 0, ASC), corta(arco_n, JUNTA, X - 66, 0, CORTE))
-    g["u"] = affinity.rotate(g["n"], 180, origin=(215, X / 2))
-    m1 = traco((M, X * 0.5), *arco(190, X * 0.56, 140, X * 0.44 - M, 180, 0), (330, 0))
-    m2 = affinity.translate(m1, 280)
-    g["m"] = une(haste(M, 0, X), corta(m1, JUNTA, X - 66), corta(m2, 280 + JUNTA, X - 66))
-    g["r"] = une(haste(M, 0, X), corta(traco((M, X * 0.5), *arco(205, X * 0.56, 155, X * 0.44 - M, 180, 62)), JUNTA, X - 66))
+    g["u"] = affinity.rotate(g["n"], 180, origin=(218, X / 2))
+    m1 = traco((M, X * 0.5), *arco(196, X * 0.56, 140, X * 0.44 - M, 180, 0), (336, 0))
+    m2 = affinity.translate(m1, 280).difference(box(270, X * 0.5, 280 + T + CORTE, X + 10))
+    g["m"] = une(haste(M, 0, X), corta(m1, JUNTA, X - 66), m2)
+    g["r"] = une(haste(M, 0, X), corta(traco((M, X * 0.5), *arco(211, X * 0.56, 155, X * 0.44 - M, 180, 62)), JUNTA, X - 66))
     g["i"] = une(haste(M, 0, X), ponto(M, X + 128))
     g["j"] = une(traco((110, X), (110, -40), *arco(20, -40, 90, 100, 0, -100)), ponto(110, X + 128))
     g["l"] = haste(M, 0, ASC)
     g["k"] = une(haste(M, 0, ASC), une(traco((400, X + 30), (90, 190)), traco((205, 300), (420, -30))).intersection(box(T + CORTE, 0, 600, X)))
-    g["f"] = une(traco((130, 0), (130, 560), *arco(255, 560, 125, ASC - M - 560, 180, 78)), traco((10, X - M), (290, X - M)))
-    g["t"] = une(traco((130, 660), (130, 170), *arco(260, 170, 130, 170 - M, 180, 285)), traco((10, X - M), (310, X - M)))
-    g["s"] = traco(
-        *arco(200, X * 0.735, 150, X * 0.265 - M / 1.15, 35, 180)[:],
-        *arco(200, X * 0.735, 150, X * 0.265 - M / 1.15, 180, 262)[8:],
-        *arco(200, X * 0.265, 150, X * 0.265 - M / 1.15, 82, 0)[8:],
-        *arco(200, X * 0.265, 150, X * 0.265 - M / 1.15, 0, -145),
-    )
+    g["f"] = une(traco((130, 0), (130, 560), *arco(255, 560, 125, ASC - M - 560, 180, 90), (300, ASC - M)), traco((10, X - M), (290, X - M)))
+    g["t"] = une(traco((130, 660), (130, 170), *arco(260, 170, 130, 170 - M, 180, 270), (315, M)), traco((10, X - M), (310, X - M)))
+    meia = (X / 2 - M) / 2
+    g["s"] = traco(*arco(200, X / 2 + meia, 144, meia, 32, 270), *arco(200, X / 2 - meia, 144, meia, 90, -148)[1:])
     corte = box(-100, 0, 1200, X)
-    g["v"] = traco((40, X + 20), (225, 30), (410, X + 20)).intersection(corte)
-    g["w"] = traco((40, X + 20), (190, 30), (345, X - 20), (500, 30), (650, X + 20)).intersection(corte)
-    g["x"] = une(traco((30, -20), (410, X + 20)), traco((30, X + 20), (410, -20))).intersection(corte)
-    g["y"] = une(traco((40, X + 20), (232, 40)), traco((420, X + 20), (150, DESC - 40))).intersection(box(-100, DESC, 800, X))
+    g["v"] = diagonal((40, X + 20), (225, 30), (410, X + 20)).intersection(corte)
+    g["w"] = diagonal((40, X + 20), (190, 30), (345, X - 20), (500, 30), (650, X + 20)).intersection(corte)
+    g["x"] = une(diagonal((30, -20), (410, X + 20)), diagonal((30, X + 20), (410, -20))).intersection(corte)
+    g["y"] = une(traco((14, X + 82), (232, 40)), diagonal((420, X + 20), (150, DESC - 40))).intersection(box(-100, DESC, 800, X))
     g["z"] = une(traco((20, X - M), (400, X - M)), traco((10, M), (400, M)), traco((350, X - M), (60, M)))
     return g
 
@@ -136,7 +147,7 @@ def maiusculas():
     g["O"] = corta(anel, r + 178, H - 84, -44)
     g["Q"] = une(g["O"], traco((r + 60, 190), (w - 10, -40)))
     g["C"] = traco(*arco(r, H / 2, r - M, H / 2 - M, 46, 314))
-    g["G"] = une(traco(*arco(r, H / 2, r - M, H / 2 - M, 46, 350)), traco((r + 20, H / 2 - 30), (w - 10, H / 2 - 30)), traco((w - M - 6, H / 2 - 30), (w - M - 6, 150)))
+    g["G"] = une(traco(*arco(r, H / 2, r - M, H / 2 - M, 46, 350)), traco((r + 20, H / 2 - 30), (w, H / 2 - 30)), traco((w - M, H / 2 - 30), (w - M, 150)))
     g["D"] = une(haste(M, 0, H), corta(traco((M, H - M), (270, H - M), *arco(270, H / 2, 280, H / 2 - M, 90, -90), (M, M)), JUNTA, H - M))
     g["A"] = une(
         traco((20, -30), (300, H + 10), (580, -30)),
@@ -144,8 +155,8 @@ def maiusculas():
     ).intersection(corte)
     g["B"] = une(
         haste(M, 0, H),
-        corta(traco((M, H - M), (290, H - M), *arco(290, 530, 150, 120, 90, -90), (M, 410)), JUNTA, H - M),
-        traco((M, 385), (310, 385), *arco(310, 217, 175, 167, 90, -90), (M, M)),
+        corta(traco((M, H - M), (290, H - M), *arco(290, 527, 150, 117, 90, -90), (M, 410)), JUNTA, H - M),
+        traco((M, 385), (310, 385), *arco(310, 220.5, 175, 164.5, 90, -90), (M, M)),
     )
     g["E"] = une(haste(M, 0, H), traco((M, H - M), (440, H - M)), corta(traco((M, H / 2 + 10), (400, H / 2 + 10)), JUNTA, H / 2 + 10), traco((M, M), (450, M)))
     g["F"] = une(haste(M, 0, H), traco((M, H - M), (440, H - M)), corta(traco((M, H / 2 - 10), (390, H / 2 - 10)), JUNTA, H / 2 - 10))
@@ -154,19 +165,17 @@ def maiusculas():
     g["J"] = traco((330, H), (330, 210), *arco(180, 210, 150, 210 - M, 0, -160))
     g["K"] = une(haste(M, 0, H), une(traco((520, H + 30), (90, 220)), traco((235, 390), (550, -30))).intersection(box(T + CORTE, 0, 900, H)))
     g["L"] = une(haste(M, 0, H), traco((M, M), (430, M)))
-    g["M"] = une(haste(M, 0, H), haste(650, 0, H), traco((60, H + 20), (350, 190), (640, H + 20))).intersection(corte)
-    g["N"] = une(haste(M, 0, H), haste(520, 0, H), traco((40, H + 20), (530, -20))).intersection(corte)
-    g["P"] = une(haste(M, 0, H), corta(traco((M, H - M), (300, H - M), *arco(300, 470, 170, 180, 90, -90), (M, 290)), JUNTA, H - M))
+    g["M"] = une(haste(M, 0, H), haste(650, 0, H), diagonal((60, H + 20), (350, 190), (640, H + 20))).intersection(corte)
+    g["N"] = une(haste(M, 0, H), haste(520, 0, H), diagonal((40, H + 20), (530, -20))).intersection(corte)
+    g["P"] = une(haste(M, 0, H), corta(traco((M, H - M), (300, H - M), *arco(300, 467, 170, 177, 90, -90), (M, 290)), JUNTA, H - M))
     g["R"] = une(g["P"], traco((270, 300), (500, -30)).intersection(corte))
-    g["S"] = traco(
-        *arco(255, H * 0.74, 200, H * 0.26 - M / 1.15, 38, 262),
-        *arco(255, H * 0.26, 205, H * 0.26 - M / 1.15, 82, -142)[4:],
-    )
+    meia = (H / 2 - M) / 2
+    g["S"] = traco(*arco(255, H / 2 + meia, 199, meia, 34, 270), *arco(255, H / 2 - meia, 199, meia, 90, -146)[1:])
     g["T"] = une(haste(260, 0, H), traco((0, H - M), (520, H - M)))
-    g["U"] = traco((M, H), (M, 260), *arco(280, 260, 230, 260 - M, 180, 360), (510, H))
-    g["V"] = traco((30, H + 30), (290, 30), (550, H + 30)).intersection(corte)
-    g["W"] = traco((30, H + 30), (225, 30), (440, H - 40), (655, 30), (850, H + 30)).intersection(corte)
-    g["X"] = une(traco((20, -30), (540, H + 30)), traco((20, H + 30), (540, -30))).intersection(corte)
+    g["U"] = traco((M, H), (M, 260), *arco(283, 260, 227, 260 - M, 180, 360), (510, H))
+    g["V"] = diagonal((30, H + 30), (290, 30), (550, H + 30)).intersection(corte)
+    g["W"] = diagonal((30, H + 30), (225, 30), (440, H - 40), (655, 30), (850, H + 30)).intersection(corte)
+    g["X"] = une(diagonal((20, -30), (540, H + 30)), diagonal((20, H + 30), (540, -30))).intersection(corte)
     g["Y"] = une(traco((20, H + 30), (275, 300), (530, H + 30)), haste(275, 0, 330)).intersection(corte)
     g["Z"] = une(traco((20, H - M), (510, H - M)), traco((10, M), (520, M)), traco((455, H - M), (70, M)))
     return g
@@ -325,9 +334,9 @@ def main() -> None:
     fb.setupPost()
     pares = "\n".join(f"  pos {a} {b} {v};" for (a, bs), v in KERN.items() for b in dict.fromkeys(bs))
     fb.addOpenTypeFeatures(f"feature kern {{\n{pares}\n}} kern;")
-    fb.font.flavor = "woff2"
     for saida in SAIDAS:
         saida.parent.mkdir(parents=True, exist_ok=True)
+        fb.font.flavor = "woff2" if saida.suffix == ".woff2" else None
         fb.font.save(saida)
         print(f"{saida.relative_to(RAIZ)}: {saida.stat().st_size / 1024:.1f} KB, {len(formas)} glifos")
 
