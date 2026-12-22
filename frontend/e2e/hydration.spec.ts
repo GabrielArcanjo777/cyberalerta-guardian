@@ -16,3 +16,16 @@ test('home hidrata sem erro e sem overlay de diagnóstico', async ({page}) => {
   expect(errors.filter(message => /hydrat/i.test(message))).toEqual([])
   await expect(page.getByText('Motion pref:')).toHaveCount(0)
 })
+
+test('script anti-flash mantém a preferência "system" antes da hidratação', async ({page}) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('cyberalerta-motion-preference', 'system')
+  })
+  // Sem os bundles do Next o React nunca hidrata: o que sobra em <html> é
+  // exatamente o que o script inline do layout decidiu no primeiro paint.
+  await page.route('**/_next/static/**/*.js', route => route.abort())
+
+  await page.goto('/')
+
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'system')
+})
