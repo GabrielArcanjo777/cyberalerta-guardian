@@ -25,6 +25,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 SAIDAS = [
     RAIZ / "frontend" / "app" / "fonts" / "pausa.woff2",
     RAIZ / "docs" / "assets" / "pausa.woff2",
+    # O Android não lê woff2.
+    RAIZ / "apps" / "android" / "app" / "src" / "main" / "res" / "font" / "pausa.ttf",
 ]
 
 T = 112  # espessura do traço
@@ -325,9 +327,9 @@ def main() -> None:
     fb.setupPost()
     pares = "\n".join(f"  pos {a} {b} {v};" for (a, bs), v in KERN.items() for b in dict.fromkeys(bs))
     fb.addOpenTypeFeatures(f"feature kern {{\n{pares}\n}} kern;")
-    fb.font.flavor = "woff2"
     for saida in SAIDAS:
         saida.parent.mkdir(parents=True, exist_ok=True)
+        fb.font.flavor = "woff2" if saida.suffix == ".woff2" else None
         fb.font.save(saida)
         print(f"{saida.relative_to(RAIZ)}: {saida.stat().st_size / 1024:.1f} KB, {len(formas)} glifos")
 

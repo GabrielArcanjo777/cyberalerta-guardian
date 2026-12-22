@@ -1,0 +1,155 @@
+{
+  "casoAPartirDe": 40,
+  "alertaAPartirDe": 65,
+  "regras": [
+    {
+      "id": "urgency",
+      "nome": "urgência",
+      "peso": 20,
+      "padroes": [
+        "\\burgent\\w*\\b",
+        "\\bimediat\\w*\\b",
+        "\\bagora\\b"
+      ]
+    },
+    {
+      "id": "pix_or_payment",
+      "nome": "Pix ou pagamento",
+      "peso": 25,
+      "padroes": [
+        "\\bpix\\b",
+        "\\bpagamento\\w*\\b",
+        "\\bpagar\\b",
+        "\\bpague\\b",
+        "\\bpago\\b",
+        "\\btransfer\\w*\\b",
+        "\\bboleto\\b"
+      ]
+    },
+    {
+      "id": "new_number",
+      "nome": "número novo",
+      "peso": 20,
+      "padroes": [
+        "\\bnumero novo\\b",
+        "\\bnovo numero\\b",
+        "\\btroquei de numero\\b",
+        "\\bmudei de numero\\b"
+      ],
+      "conselho": "Ligue para a pessoa no número antigo, o que você já tinha salvo."
+    },
+    {
+      "id": "do_not_call",
+      "nome": "pedido para não ligar",
+      "peso": 25,
+      "padroes": [
+        "\\bnao lig\\w*\\b",
+        "\\bnao telefon\\w*\\b"
+      ],
+      "conselho": "Quem pede para não ligar está fugindo da conferência. Ligue mesmo assim."
+    },
+    {
+      "id": "secrecy_request",
+      "nome": "pedido de segredo",
+      "peso": 20,
+      "padroes": [
+        "\\bnao (?:conte|contar|fale|avise)\\b",
+        "\\bsegredo\\b"
+      ],
+      "conselho": "Conte para alguém da família antes de fazer qualquer coisa."
+    },
+    {
+      "id": "emotional_pressure",
+      "nome": "pressão emocional",
+      "peso": 15,
+      "padroes": [
+        "\\bpor favor\\b",
+        "\\bdesesperad\\w*\\b",
+        "\\bemergencia\\b",
+        "\\bpreciso muito\\b",
+        "\\bconfia em mim\\b"
+      ]
+    },
+    {
+      "id": "unknown_link",
+      "nome": "link suspeito",
+      "peso": 20,
+      "padroes": [
+        "https?://",
+        "\\bwww\\.",
+        "\\blink\\b",
+        "\\b(?:bit\\.ly|tinyurl\\.com|cutt\\.ly|encurtador\\.com\\.br|is\\.gd|goo\\.gl|rebrand\\.ly)/"
+      ],
+      "conselho": "Não abra o link. Se precisar, digite o endereço do site no navegador."
+    },
+    {
+      "id": "password_or_code",
+      "nome": "código ou token",
+      "peso": 35,
+      "padroes": [
+        "\\bsenha\\b",
+        "\\bcodigo\\b",
+        "\\btoken\\b",
+        "\\botp\\b"
+      ],
+      "conselho": "Não passe senha nem código. Quem recebe o código entra na sua conta."
+    },
+    {
+      "id": "government_benefit_threat",
+      "nome": "ameaça com INSS ou benefício",
+      "peso": 25,
+      "padroes": [
+        "\\binss\\b",
+        "\\bbeneficio\\w*\\s+(?:bloquead\\w*|suspens\\w*|cancelad\\w*)\\b",
+        "\\baposentadoria\\s+(?:bloquead\\w*|suspens\\w*|cancelad\\w*)\\b",
+        "\\bcadastro\\s+unico\\b"
+      ],
+      "conselho": "Confira no aplicativo Meu INSS ou ligue para o 135."
+    },
+    {
+      "id": "fake_bank",
+      "nome": "falso banco",
+      "peso": 30,
+      "padroes": [
+        "\\b(?:seu|sua) (?:cartao|conta)\\b[^.!?]{0,30}\\b(?:bloquead|clonad|suspens|cancelad|desativad)\\w*"
+      ],
+      "conselho": "Ligue para o banco no número que está atrás do cartão."
+    },
+    {
+      "id": "prize_lure",
+      "nome": "promessa de prêmio",
+      "peso": 25,
+      "padroes": [
+        "\\bvoce (?:ganhou|foi (?:sortead|premiad|contemplad)\\w*)\\b",
+        "\\b(?:seu|receba|resgate)(?: o| seu)? premio\\b",
+        "\\bfoi (?:sortead|premiad)\\w*\\b"
+      ],
+      "conselho": "Você não ganha sorteio em que não entrou. Não pague taxa para receber prêmio."
+    },
+    {
+      "id": "fake_legal_threat",
+      "nome": "ameaça judicial",
+      "peso": 25,
+      "padroes": [
+        "\\bmandado de (?:prisao|captura)\\b",
+        "\\bintimacao judicial\\b",
+        "\\bprocesso judicial\\b",
+        "\\boficial de justica\\b"
+      ],
+      "conselho": "A Justiça não cobra Pix por mensagem. Confira no site do tribunal."
+    }
+  ],
+  "conselhos": {
+    "baixo": [
+      "Nenhum sinal forte de golpe. Na dúvida, ligue para a pessoa antes de pagar."
+    ],
+    "risco": [
+      "Não pague, não clique e não responda agora."
+    ],
+    "jaAconteceu": [
+      "Se já fez o Pix, ligue agora para o seu banco e peça a devolução pelo MED.",
+      "Se passou senha ou código, troque a senha e avise o banco.",
+      "Registre um boletim de ocorrência. Dá para fazer pela internet."
+    ]
+  }
+}
