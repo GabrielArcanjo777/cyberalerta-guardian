@@ -30,6 +30,12 @@ def _password_from_env() -> str | None:
 
 
 def main() -> int:
+    if config.storage_backend != "sqlite":
+        # Em memória a conta sumiria quando este script terminasse, sem chegar na API.
+        print("Nada foi criado: a conta precisa do SQLite para chegar na API.")
+        print("Use 'python iniciar.py --admin' na raiz do projeto, ou STORAGE_BACKEND=sqlite nos dois processos.")
+        return 1
+
     repository = get_auth_repository()
     service = AuthService(repository)
 
@@ -78,8 +84,6 @@ def main() -> int:
 
     service.create_user(email=email, full_name=name, password=password, role=UserRole.ADMIN, is_admin=True)
     print("Admin user created.")
-    if config.storage_backend != "sqlite":
-        print("Warning: STORAGE_BACKEND is not sqlite; this admin exists only in the current in-memory runtime.")
     return 0
 
 

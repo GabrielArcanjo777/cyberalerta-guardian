@@ -40,7 +40,7 @@ A divisão real do trabalho, o que está verificado e o que não está: [`docs/c
 - Login local com Argon2id, MFA/TOTP e RBAC.
 - App Android (Kotlin/Compose) que recebe push pelo contato de confiança.
 - Casca Windows em Tauri reaproveitando o painel.
-- CI no GitHub Actions: `ruff` + `pytest` (411 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (45 testes) e testes unitários do Android.
+- CI no GitHub Actions: `ruff` + `pytest` (411 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (46 testes) e testes unitários do Android.
 
 ## O que não funciona
 
@@ -79,27 +79,21 @@ Detalhe por componente e status real em [`docs/ARCHITECTURE.md`](docs/ARCHITECTU
 
 ## Como rodar
 
-Backend:
+Precisa de Python 3.11 ou mais novo e Node.js 22. Um comando instala o que falta, liga a API e o painel e abre o navegador:
 
-```powershell
-cd cyberalerta-guardian\backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m uvicorn main:app --reload --port 8000
+```bash
+git clone https://github.com/GabrielArcanjo777/cyberalerta-guardian
+cd cyberalerta-guardian
+python iniciar.py
 ```
 
-Interface:
+Na primeira vez leva alguns minutos. Depois:
 
-```powershell
-cd cyberalerta-guardian\frontend
-npm ci
-npm run dev
-```
+1. crie sua conta em `http://localhost:3000/login` (ela fica só no seu computador)
+2. autorize a análise em `http://localhost:3000/whatsapp-setup`
+3. clique em "Simular caso" em `http://localhost:3000/family-console`
 
-- `http://localhost:3000/assisted-demo` — três mensagens de exemplo e a conta de cada uma
-- `http://localhost:3000/before-pix` — analisa a mensagem que você colar
-- `http://localhost:8000/docs` — Swagger
+Dá para testar sem conta: `/assisted-demo` mostra a conta de três mensagens e `/before-pix` analisa a que você colar. A documentação da API fica em `http://localhost:8000/docs`.
 
 Fluxo principal num comando, em memória e sem rede (mensagem → sinais → caso → alerta **simulado** ao contato de confiança):
 
@@ -121,6 +115,7 @@ cd apps/android-companion && ./gradlew testDevDebugUnitTest  # Android (JDK 17)
 ## Estrutura
 
 ```text
+iniciar.py               instala e liga tudo
 backend/                 FastAPI — API, motor de risco, auth, devices
 frontend/                Next.js — painel web e demo assistida
 apps/android-companion/  Kotlin/Compose — app do contato de confiança

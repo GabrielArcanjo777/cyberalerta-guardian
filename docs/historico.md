@@ -94,3 +94,5 @@ Branch `demandas-003-004-e-telas`.
 - `/intake` ganhou backend (`/intake/redact-preview` e `/intake/analyze`), `/integrations` lê o estado real dos canais e `/ml-lab` saiu (redireciona para `/before-pix`).
 - Home, demo e página pública refeitas com exemplos reais. Fonte de títulos própria, a Pausa (`scripts/fonte/gerar_pausa.py`).
 - Saíram o `framer-motion`, os resultados simulados sem uso e cerca de 2 mil linhas de CSS.
+- `python iniciar.py` instala e liga tudo. Antes eram dois terminais, e o login do admin nunca funcionava seguindo o guia: a conta era criada na memória de outro processo.
+- Teste de ponta a ponta sem simular login nem API: conta nova, consentimento, golpe pelo webhook, caso no console e decisão (`frontend/e2e/consentimento.spec.ts`).
