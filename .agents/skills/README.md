@@ -22,7 +22,8 @@ O que um agente consegue executar neste repositório, e com qual comando. Se nã
 | Subir painel | `npm run dev` | `frontend/` |
 | Testes Android | `./gradlew testDevDebugUnitTest` | `apps/android-companion/` |
 | Avaliar dataset | `python scripts/evaluate_dataset.py` | `backend/` |
-| Criar admin | `python scripts/create_admin.py` | `backend/` |
+| Criar admin | `python scripts/create_admin.py` | raiz do repo |
+| Demo do fluxo (sem rede) | `python scripts/demo_fluxo.py` | `backend/` |
 
 ## Nunca executar sem humano
 
