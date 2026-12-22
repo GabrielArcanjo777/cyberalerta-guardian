@@ -113,14 +113,17 @@ class WatchTest {
     private fun post(tag: String, text: String) =
         shell("cmd notification post -S messaging --conversation Desconhecido --message Desconhecido:'$text' $tag x")
 
-    private fun warnings() = manager.activeNotifications.filter { it.notification.channelId == Notifier.CHANNEL }
+    /** Com vários avisos o Android cria sozinho uma notificação de resumo, que não conta. */
+    private fun warnings() = manager.activeNotifications.filter {
+        it.notification.channelId == Notifier.CHANNEL && it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0
+    }
 
     private fun waitUntil(failure: String, condition: () -> Boolean) {
         repeat(75) {
             if (condition()) return
             Thread.sleep(200)
         }
-        assertTrue("$failure. Avisos: ${app.store.warnings.value}", condition())
+        assertTrue("$failure. Lista: ${app.store.warnings.value}. Na tela: ${warnings()}", condition())
     }
 
     /** executeShellCommand não entende aspas: o comando vai por um sh de verdade. */
