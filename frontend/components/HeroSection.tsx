@@ -4,16 +4,15 @@ import Link from 'next/link'
 import {useEffect, useState} from 'react'
 import {usePrefersReducedMotion} from '@/components/usePrefersReducedMotion'
 import {useGuardianLocale, type Locale} from '@/lib/i18n'
+import {heroScenariosFor, type HeroScenario} from '@/lib/heroScenarios'
 import styles from './HeroSection.module.css'
 
 type HeroCopy = {
   aria:string
-  badge:string
   titleLines:string[]
   subtitle:string
   primaryCta:string
   secondaryCta:string
-  trustItems:string[]
   phoneTitle:string
   phoneInvariant:string
   phoneSubtitle:string
@@ -25,17 +24,10 @@ type HeroCopy = {
 const heroCopy:Record<Locale, HeroCopy> = {
   'pt-BR': {
     aria:'CyberAlerta — proteção contra golpes no WhatsApp',
-    badge:'PROTEÇÃO ANTI-GOLPE · WHATSAPP',
     titleLines:['Proteja sua', 'família de golpes', 'no WhatsApp'],
-    subtitle:'O sistema analisa as mensagens automaticamente, descarta as conversas normais e mostra no painel só os alertas de risco: Pix suspeito, link falso, falso banco e pedidos urgentes de dinheiro.',
+    subtitle:'O Guardian lê as mensagens de um número autorizado e avisa alguém de confiança quando encontra sinais de golpe: Pix urgente, falso banco, pedido de código.',
     primaryCta:'Ver demonstração',
     secondaryCta:'Conectar WhatsApp',
-    trustItems:[
-      'Análise em tempo real',
-      'Mensagens normais descartadas',
-      'Só alertas suspeitos no painel',
-      'Uso só com autorização',
-    ],
     phoneTitle:'Monitoramento Guardian',
     phoneInvariant:'Nenhuma resposta enviada ao remetente.',
     phoneSubtitle:'Somente leitura · análise silenciosa',
@@ -45,17 +37,10 @@ const heroCopy:Record<Locale, HeroCopy> = {
   },
   'en-US': {
     aria:'CyberAlerta — protection against WhatsApp scams',
-    badge:'ANTI-SCAM PROTECTION · WHATSAPP',
     titleLines:['Protect your', 'family from scams', 'on WhatsApp'],
-    subtitle:'The system analyzes messages automatically, discards normal conversations, and shows only risk alerts on the panel: suspicious Pix, fake links, fake bank and urgent money requests.',
+    subtitle:'Guardian reads messages from an authorized number and warns someone you trust when it finds scam signals: urgent Pix, fake bank, code requests.',
     primaryCta:'See demo',
     secondaryCta:'Connect WhatsApp',
-    trustItems:[
-      'Real-time analysis',
-      'Normal messages discarded',
-      'Only suspicious alerts on the panel',
-      'Authorized use only',
-    ],
     phoneTitle:'Guardian monitoring',
     phoneInvariant:'No reply sent to the sender.',
     phoneSubtitle:'Read-only · silent analysis',
@@ -63,21 +48,6 @@ const heroCopy:Record<Locale, HeroCopy> = {
     phoneCaptured:'Captured for analysis at 14:22',
     phoneFooter:'Only allowed destination: trusted contact',
   },
-}
-
-type Scenario = {tag:string; tone:'high'|'medium'; sent:string; outcome:string; alerted:boolean}
-
-const scenariosByLocale:Record<Locale, Scenario[]> = {
-  'pt-BR': [
-    {tag:'Golpe do Pix', tone:'high', alerted:true, sent:'Mãe, troquei de número. Preciso fazer um Pix urgente.', outcome:'Ação segura: alertar somente o contato de confiança. Risco alto — golpe do Pix; confirme por ligação antes de transferir.'},
-    {tag:'Falso banco', tone:'high', alerted:true, sent:'Banco XYZ: seu cartão foi bloqueado. Envie o código do SMS para desbloquear.', outcome:'Ação segura: alertar somente o contato de confiança. Risco alto — falso banco pedindo código de SMS.'},
-    {tag:'Link falso', tone:'medium', alerted:false, sent:'Você ganhou um prêmio! Resgate aqui: bit.ly/xz9-premio', outcome:'Ação segura: registrar no Guardian Console para revisão. Sem alerta e sem resposta ao remetente.'},
-  ],
-  'en-US': [
-    {tag:'Pix scam', tone:'high', alerted:true, sent:'Mom, I changed my number. I need to make an urgent Pix.', outcome:'Safe action: alert only the trusted contact. High risk — Pix scam; confirm by phone before any transfer.'},
-    {tag:'Fake bank', tone:'high', alerted:true, sent:'Bank XYZ: your card was blocked. Send the SMS code to unblock it.', outcome:'Safe action: alert only the trusted contact. High risk — fake bank asking for an SMS code.'},
-    {tag:'Fake link', tone:'medium', alerted:false, sent:'You won a prize! Claim here: bit.ly/xz9-prize', outcome:'Safe action: log it in the Guardian Console for review. No alert and no reply to the sender.'},
-  ],
 }
 
 function RadarBackdrop({reduceMotion}:{reduceMotion:boolean}){
@@ -99,8 +69,8 @@ function RadarBackdrop({reduceMotion}:{reduceMotion:boolean}){
   )
 }
 
-function SentinelMockup({reduceMotion, scenario, cycleKey, copy}:{reduceMotion:boolean; scenario:Scenario; cycleKey:number; copy:HeroCopy}){
-  const toneColor = scenario.tone === 'high' ? '#ff5c64' : '#f59e0b'
+function SentinelMockup({reduceMotion, scenario, cycleKey, copy}:{reduceMotion:boolean; scenario:HeroScenario; cycleKey:number; copy:HeroCopy}){
+  const toneColor = scenario.risk === 'high' ? '#ff5c64' : '#f59e0b'
   return (
     <div className={styles.mockupContainer} aria-hidden="true">
       <RadarBackdrop reduceMotion={reduceMotion} />
@@ -125,7 +95,7 @@ function SentinelMockup({reduceMotion, scenario, cycleKey, copy}:{reduceMotion:b
             </span>
             <div className={styles.inboundMessageCard}>
               <span className={styles.inboundLabel}>{copy.phoneInboundLabel}</span>
-              <span className={styles.inboundMessageText}>{scenario.sent}</span>
+              <span className={styles.inboundMessageText}>{scenario.message}</span>
               <span className={styles.inboundMeta}>{copy.phoneCaptured}</span>
             </div>
             <div
@@ -165,7 +135,7 @@ export default function HeroSection(){
   const reduceMotion = usePrefersReducedMotion()
   const [locale] = useGuardianLocale()
   const copy = heroCopy[locale]
-  const scenarios = scenariosByLocale[locale]
+  const scenarios = heroScenariosFor(locale)
   const [index, setIndex] = useState(0)
   const [mounted, setMounted] = useState(false)
 
@@ -185,13 +155,9 @@ export default function HeroSection(){
 
   return (
     <section id="plataforma" className={styles.hero} aria-label={copy.aria} data-mounted={mounted ? 'true' : undefined}>
-      <div className={styles.gridBg} aria-hidden="true" />
-      <div className={styles.glowBg} aria-hidden="true" />
-      <div className={styles.watermark} aria-hidden="true">CYBERALERTA</div>
 
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <div className={styles.badge}>{copy.badge}</div>
           <h1 className={styles.title}>
             {copy.titleLines.map((line, i)=>(
               <span key={line} className={styles.titleLine}>
@@ -208,9 +174,6 @@ export default function HeroSection(){
           <div className={styles.actions}>
             <Link href="/assisted-demo" className={styles.primaryCta}>{copy.primaryCta}</Link>
             <Link href="/whatsapp-setup" className={styles.secondaryCta}>{copy.secondaryCta}</Link>
-          </div>
-          <div className={styles.trustStrip}>
-            {copy.trustItems.map(label=><span key={label}>{label}</span>)}
           </div>
         </div>
 

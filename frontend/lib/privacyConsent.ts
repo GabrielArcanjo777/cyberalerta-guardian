@@ -68,9 +68,6 @@ export const mvpLimitationsList = [
   'Não prometemos conformidade legal completa (LGPD) neste MVP — apenas princípios de design.',
 ]
 
-export const intakePrivacyNotice =
-  'Encaminhe apenas o trecho suspeito, com seu consentimento. O MVP não conecta WhatsApp real e não monitora conversas. Não envie senhas, códigos, CPF ou documentos reais — se aparecerem na mensagem, o Guardian orientará a não compartilhar.'
-
 export const familyConsolePrivacyNotice =
   'Este painel é para proteção assistida, não vigilância. Você vê casos que foram compartilhados voluntariamente. Decisões críticas exigem confirmação humana; nenhum envio real ocorre no MVP.'
 

@@ -65,7 +65,7 @@ function AdminPanel({user}: {user: AuthUser}){
     <div className="space-y-6">
       <div className="flex flex-col gap-4 rounded-md border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-teal-700">Admin</p>
+          <p className="text-xs font-black text-teal-700">Admin</p>
           <h1 className="mt-2 text-2xl font-black text-slate-800">{user.full_name}</h1>
           <p className="mt-1 text-sm text-slate-600">{user.email} · {user.role} · MFA ativo</p>
         </div>

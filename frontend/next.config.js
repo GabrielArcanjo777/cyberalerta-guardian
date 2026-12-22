@@ -18,6 +18,11 @@ const nextConfig = {
         output: 'export',
         images: { unoptimized: true },
       }
-    : {}),
+    : {
+        // /ml-lab saiu: anunciava um modelo que não existe. A análise real é /before-pix.
+        redirects: async () => [
+          { source: '/ml-lab', destination: '/before-pix', permanent: true },
+        ],
+      }),
 }
 module.exports = nextConfig

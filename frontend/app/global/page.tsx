@@ -98,7 +98,6 @@ export default function GlobalApplicabilityPage(){
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Radar de proteção assistida"
         title="Visibilidade de ameaças para proteção pré-dano."
         description="Visão simulada de padrões de golpe: a pessoa protegida encaminha o risco, o Guardian analisa, o responsável acompanha e o Trust Lock pausa a ação antes do Pix, do clique ou do compartilhamento de credencial."
         detail="Foco em WhatsApp, Pix, engenharia social e pessoas vulneráveis — com canal simples para quem precisa de ajuda e console para família ou instituição."

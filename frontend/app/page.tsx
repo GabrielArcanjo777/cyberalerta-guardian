@@ -1,100 +1,72 @@
 "use client"
 
-import React from 'react'
 import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
-import TerminalLogPanel from '@/components/TerminalLogPanel'
-import DecisionPreview from '@/components/DecisionPreview'
-import {RevealGroup, RevealItem} from '@/components/Reveal'
-import {Locale, useGuardianLocale} from '@/lib/i18n'
-import {
-  Inbox, Filter, ShieldAlert, Fingerprint, Workflow, Send, CheckCircle,
-  Banknote, Link2, Landmark, Users, KeyRound, AlarmClock,
-} from 'lucide-react'
+import {heroScenariosFor} from '@/lib/heroScenarios'
+import {type Locale, useGuardianLocale} from '@/lib/i18n'
+import styles from './home.module.css'
 
-const PIPELINE_ICONS = [Inbox, Filter, ShieldAlert, Fingerprint, Workflow, Send, CheckCircle]
-const DETECT_ICONS = [Banknote, Link2, Landmark, Users, KeyRound, AlarmClock]
+type HomeCopy = {
+  examplesTitle:string
+  examplesNote:string
+  risk:Record<string, string>
+  alerted:string
+  reviewed:string
+  stepsTitle:string
+  steps:Array<{title:string; detail:string}>
+  limitsTitle:string
+  limits:string[]
+  tryTitle:string
+  tryAction:string
+  repoAction:string
+}
 
-const homeCopy:Record<Locale, {
-  terminalEyebrow:string
-  terminalTitle:string
-  terminalNote:string
-  detectEyebrow:string
-  detectTitle:string
-  detectItems:string[]
-  pipelineEyebrow:string
-  pipelineTitle:string
-  pipelineSteps:string[]
-  closingEyebrow:string
-  closingTitle:string
-  closingBody:string
-  closingPrimary:string
-  closingSecondary:string
-  statusNote:string
-}> = {
+const homeCopy:Record<Locale, HomeCopy> = {
   'pt-BR': {
-    terminalEyebrow:'EM TEMPO REAL',
-    terminalTitle:'Veja os alertas suspeitos chegando no painel',
-    terminalNote:'Dados de demonstração — ambiente local',
-    detectEyebrow:'O QUE DETECTAMOS',
-    detectTitle:'Os golpes mais comuns no WhatsApp',
-    detectItems:[
-      'Golpe do Pix',
-      'Link falso',
-      'Falso banco',
-      'Parente pedindo dinheiro',
-      'Código de verificação',
-      'Urgência e manipulação',
+    examplesTitle: 'O que acontece com cada mensagem',
+    examplesNote: 'São exemplos, mas o risco e o destino são os que o motor de regras devolve para estes textos.',
+    risk: {high: 'Risco alto', medium: 'Risco médio'},
+    alerted: 'Contato de confiança avisado',
+    reviewed: 'Vira caso para revisão, sem alerta',
+    stepsTitle: 'Como funciona',
+    steps: [
+      {title: 'A pessoa autoriza', detail: 'Sem consentimento ativo, a mensagem é descartada antes da análise.'},
+      {title: 'As regras leem a mensagem', detail: 'Cada sinal encontrado tem nome e peso. A soma é o risco.'},
+      {title: 'O caso aparece no console', detail: 'De 40 pontos para cima, com os sinais que pesaram.'},
+      {title: 'O contato de confiança é avisado', detail: 'Só no risco alto, a partir de 65 pontos. Quem mandou a mensagem nunca recebe resposta.'},
     ],
-    pipelineEyebrow:'COMO FUNCIONA',
-    pipelineTitle:'Do WhatsApp ao alerta, em segundos',
-    pipelineSteps:[
-      'Mensagem recebida',
-      'Conversa normal descartada',
-      'Risco classificado',
-      'Motivo identificado',
-      'Só o suspeito é salvo',
-      'Alerta enviado',
-      'Você decide',
+    limitsTitle: 'O que ainda não funciona',
+    limits: [
+      'A maioria dos golpes não gera alerta. No conjunto de teste, que é sintético, foram 20 de 150, sem alarme falso.',
+      'O WhatsApp usa a Evolution API, que não é oficial. O número pode ser bloqueado.',
+      'É um projeto de estudo que roda no seu computador. Não há serviço no ar.',
     ],
-    closingEyebrow:'PROTEÇÃO CONTÍNUA',
-    closingTitle:'Um alerta antes de alguém cair no golpe.',
-    closingBody:'O CyberAlerta analisa as mensagens recebidas, ignora as conversas normais e avisa você quando aparece um sinal de golpe — Pix urgente, link falso, falso banco ou pressão emocional. Com privacidade por padrão e uso só com autorização.',
-    closingPrimary:'Ver demonstração',
-    closingSecondary:'Conectar WhatsApp',
-    statusNote:'Demonstração local · WhatsApp via Evolution (não-oficial) · privacidade por padrão',
+    tryTitle: 'Teste com uma mensagem sua',
+    tryAction: 'Analisar uma mensagem',
+    repoAction: 'Ver o código',
   },
   'en-US': {
-    terminalEyebrow:'REAL TIME',
-    terminalTitle:'Watch suspicious alerts arrive on the panel',
-    terminalNote:'Demonstration data — local environment',
-    detectEyebrow:'WHAT WE DETECT',
-    detectTitle:'The most common WhatsApp scams',
-    detectItems:[
-      'Pix scam',
-      'Fake link',
-      'Fake bank',
-      'Relative asking for money',
-      'Verification code',
-      'Urgency & manipulation',
+    examplesTitle: 'What happens to each message',
+    examplesNote: 'These are examples, but the risk and the outcome are what the rule engine returns for these texts. The rules read Portuguese only.',
+    risk: {high: 'High risk', medium: 'Medium risk'},
+    alerted: 'Trusted contact alerted',
+    reviewed: 'Becomes a case for review, no alert',
+    stepsTitle: 'How it works',
+    steps: [
+      {title: 'The person gives consent', detail: 'Without active consent, the message is dropped before any analysis.'},
+      {title: 'The rules read the message', detail: 'Every signal found has a name and a weight. The sum is the risk.'},
+      {title: 'The case shows up in the console', detail: 'From 40 points up, with the signals that counted.'},
+      {title: 'The trusted contact is alerted', detail: 'Only for high risk, from 65 points. The sender never gets a reply.'},
     ],
-    pipelineEyebrow:'HOW IT WORKS',
-    pipelineTitle:'From WhatsApp to alert, in seconds',
-    pipelineSteps:[
-      'Message received',
-      'Normal chat discarded',
-      'Risk classified',
-      'Reason identified',
-      'Only the suspicious is saved',
-      'Alert sent',
-      'You decide',
+    limitsTitle: 'What does not work yet',
+    limits: [
+      'Most scams do not trigger an alert. On the synthetic test set it was 20 out of 150, with no false alarm.',
+      'WhatsApp runs on the unofficial Evolution API. The number can be blocked.',
+      'This is a study project that runs on your computer. There is no hosted service.',
     ],
-    closingEyebrow:'CONTINUOUS PROTECTION',
-    closingTitle:'An alert before someone falls for a scam.',
-    closingBody:'CyberAlerta analyzes incoming messages, ignores normal conversations, and warns you when a scam signal appears — urgent Pix, fake link, fake bank or emotional pressure. Privacy by default and authorized use only.',
-    closingPrimary:'See demo',
-    closingSecondary:'Connect WhatsApp',
-    statusNote:'Local demo · WhatsApp via Evolution (unofficial) · privacy by default',
+    tryTitle: 'Try it with your own message',
+    tryAction: 'Analyze a message',
+    repoAction: 'View the code',
   },
 }
 
@@ -103,86 +75,50 @@ export default function Home(){
   const copy = homeCopy[locale]
 
   return (
-    <div className="home-hermes-page">
+    <div className={styles.page}>
       <HeroSection />
 
-      {/* Terminal — alertas em tempo real */}
-      <section id="recursos" className="home-section home-terminal-section">
-        <RevealGroup amount={0.28} delayChildren={0.04} staggerChildren={0.09}>
-          <RevealItem className="home-section-label">
-            <span className="home-label">{copy.terminalEyebrow}</span>
-            <h2>{copy.terminalTitle}</h2>
-          </RevealItem>
-          <RevealItem>
-            <TerminalLogPanel />
-          </RevealItem>
-          <RevealItem className="home-demo-note">{copy.terminalNote}</RevealItem>
-        </RevealGroup>
+      <section id="exemplos" className={styles.section}>
+        <h2>{copy.examplesTitle}</h2>
+        <p className={styles.note}>{copy.examplesNote}</p>
+        <ul className={styles.examples}>
+          {heroScenariosFor(locale).map(scenario=> (
+            <li key={scenario.id}>
+              <blockquote lang="pt-BR">{scenario.message}</blockquote>
+              <p className={styles.verdict} data-risk={scenario.risk}>
+                <strong>{copy.risk[scenario.risk]}</strong>
+                <span>{scenario.alerted ? copy.alerted : copy.reviewed}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Decisão — 2 cards + trilha */}
-      <DecisionPreview />
-
-      {/* O que detectamos */}
-      <section id="solucoes" className="home-section home-pipeline-section">
-        <RevealGroup amount={0.24} delayChildren={0.04} staggerChildren={0.08}>
-          <RevealItem className="home-section-label">
-            <span className="home-label">{copy.detectEyebrow}</span>
-            <h2>{copy.detectTitle}</h2>
-          </RevealItem>
-          <RevealGroup className="home-pipeline" amount={0.28}>
-            {copy.detectItems.map((item, i)=> {
-              const Icon = DETECT_ICONS[i % DETECT_ICONS.length]
-              return (
-                <RevealItem key={item} className="home-pipeline-step">
-                  <span className="home-pipeline-icon-wrap">
-                    <Icon className="home-pipeline-icon" />
-                  </span>
-                  <span className="home-pipeline-label">{item}</span>
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </RevealGroup>
+      <section id="como-funciona" className={styles.section}>
+        <h2>{copy.stepsTitle}</h2>
+        <ol className={styles.steps}>
+          {copy.steps.map(step=> (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Como funciona */}
-      <section id="empresa" className="home-section home-pipeline-section">
-        <RevealGroup amount={0.24} delayChildren={0.04} staggerChildren={0.08}>
-          <RevealItem className="home-section-label">
-            <span className="home-label">{copy.pipelineEyebrow}</span>
-            <h2>{copy.pipelineTitle}</h2>
-          </RevealItem>
-          <RevealGroup className="home-pipeline" amount={0.28}>
-            {copy.pipelineSteps.map((step, i)=> {
-              const Icon = PIPELINE_ICONS[i % PIPELINE_ICONS.length]
-              return (
-                <RevealItem key={step} className="home-pipeline-step">
-                  <span className="home-pipeline-icon-wrap">
-                    <Icon className="home-pipeline-icon" />
-                  </span>
-                  <span className="home-pipeline-label">{step}</span>
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
-        </RevealGroup>
+      <section id="limites" className={styles.section}>
+        <h2>{copy.limitsTitle}</h2>
+        <ul className={styles.limits}>
+          {copy.limits.map(limit=> <li key={limit}>{limit}</li>)}
+        </ul>
       </section>
 
-      {/* Fechamento */}
-      <section id="contato" className="home-section home-closing">
-        <RevealGroup className="home-final-content" amount={0.24} delayChildren={0.04} staggerChildren={0.08}>
-          <RevealItem className="home-section-label">
-            <span className="home-label">{copy.closingEyebrow}</span>
-          </RevealItem>
-          <RevealItem><h2>{copy.closingTitle}</h2></RevealItem>
-          <RevealItem><p>{copy.closingBody}</p></RevealItem>
-          <RevealItem className="home-closing-actions">
-            <Link href="/assisted-demo" className="home-primary-cta">{copy.closingPrimary}</Link>
-            <Link href="/whatsapp-setup" className="home-secondary-cta">{copy.closingSecondary}</Link>
-          </RevealItem>
-          <RevealItem className="home-status-note">{copy.statusNote}</RevealItem>
-        </RevealGroup>
+      <section className={styles.closing}>
+        <h2>{copy.tryTitle}</h2>
+        <div className={styles.actions}>
+          <Link href="/before-pix">{copy.tryAction}</Link>
+          <a href="https://github.com/GabrielArcanjo777/cyberalerta-guardian">{copy.repoAction}</a>
+        </div>
       </section>
     </div>
   )

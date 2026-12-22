@@ -12,44 +12,37 @@ import {AuthUser} from '@/lib/types'
 const headerCopy = {
   'pt-BR': {
     nav: [
-      {href:'/#plataforma', label:'Plataforma'},
-      {href:'/#solucoes', label:'Soluções'},
-      {href:'/#recursos', label:'Recursos'},
-      {href:'/#empresa', label:'Empresa'},
-      {href:'/#contato', label:'Contato'},
+      {href:'/#exemplos', label:'Exemplos'},
+      {href:'/#como-funciona', label:'Como funciona'},
+      {href:'/#limites', label:'Limites'},
+      {href:'/before-pix', label:'Analisar mensagem'},
     ],
     navLabel:'Navegação principal',
     console:'Acessar Console',
     admin:'Admin',
-    download:'Baixar para Windows',
+    source:'Código no GitHub',
   },
   'en-US': {
     nav: [
-      {href:'/#plataforma', label:'Platform'},
-      {href:'/#solucoes', label:'Solutions'},
-      {href:'/#recursos', label:'Resources'},
-      {href:'/#empresa', label:'Company'},
-      {href:'/#contato', label:'Contact'},
+      {href:'/#exemplos', label:'Examples'},
+      {href:'/#como-funciona', label:'How it works'},
+      {href:'/#limites', label:'Limits'},
+      {href:'/before-pix', label:'Analyze a message'},
     ],
     navLabel:'Primary navigation',
     console:'Access Console',
     admin:'Admin',
-    download:'Download for Windows',
+    source:'Source on GitHub',
   },
 } satisfies Record<Locale, {
   nav:Array<{href:string; label:string}>
   navLabel:string
   console:string
   admin:string
-  download:string
+  source:string
 }>
 
-// Ainda nao existe instalador assinado publicado (Sprint 4 — certificado de
-// assinatura de codigo e um item de lead-time longo do Plano Mestre, Secao
-// 10.1/8.10, adquirido separadamente). Aponta pra Releases do repo publico
-// em vez de inventar uma URL de download que nao existe — funciona de
-// verdade assim que a primeira release for publicada la.
-const WINDOWS_DOWNLOAD_URL = 'https://github.com/GabrielArcanjo777/cyberalerta-guardian/releases'
+const REPOSITORY_URL = 'https://github.com/GabrielArcanjo777/cyberalerta-guardian'
 
 function ShieldMark(){
   return (
@@ -152,13 +145,13 @@ export default function Header(){
           )}
           {!isTauri && (
             <a
-              href={WINDOWS_DOWNLOAD_URL}
+              href={REPOSITORY_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="guardian-nav-link guardian-nav-mobile-only"
               onClick={()=>setMenuOpen(false)}
             >
-              {copy.download}
+              {copy.source}
             </a>
           )}
           <Link href={consoleHref} className="guardian-mobile-console" onClick={()=>setMenuOpen(false)}>
@@ -173,8 +166,8 @@ export default function Header(){
             </Link>
           )}
           {!isTauri && (
-            <a href={WINDOWS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className="guardian-ghost-link">
-              {copy.download}
+            <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="guardian-ghost-link">
+              {copy.source}
             </a>
           )}
           <Link href={consoleHref} className="guardian-console-link">

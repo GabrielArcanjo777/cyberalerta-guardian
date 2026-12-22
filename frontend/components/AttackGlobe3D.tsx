@@ -347,7 +347,7 @@ export default function AttackGlobe3D(){
           )}
         </div>
         <div className="border-t border-white/10 bg-slate-950/42 p-5 sm:p-6 lg:border-l lg:border-t-0 lg:p-7">
-          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-200">Módulo de visibilidade de ameaças</div>
+          <div className="text-[11px] font-bold text-blue-200">Módulo de visibilidade de ameaças</div>
           <h2 className="mt-3 text-xl font-semibold leading-tight text-white sm:text-2xl">
             Pressões de fraude simuladas na camada Guardian — antes do dano.
           </h2>
@@ -362,7 +362,7 @@ export default function AttackGlobe3D(){
               {label:'Pausas (demo)', value:'7'},
             ].map((metric)=> (
               <div key={metric.label} className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{metric.label}</div>
+                <div className="text-[10px] font-bold text-slate-400">{metric.label}</div>
                 <div className="mt-1 text-xl font-semibold text-white">{metric.value}</div>
               </div>
             ))}

@@ -7,7 +7,7 @@ test.describe('Landing page → WhatsApp setup', () => {
     await mockLogout(page)
     await page.goto('/')
 
-    await page.click('a.home-secondary-cta')
+    await page.getByRole('main').getByRole('link', {name: 'Conectar WhatsApp'}).click()
 
     // Lands on /whatsapp-setup. ProtectedRoute shows auth gate or renders content.
     // We verify the URL is correct — the auth gate is tested by other flows.
@@ -18,11 +18,11 @@ test.describe('Landing page → WhatsApp setup', () => {
     await mockAuth(page, 'viewer')
     await page.goto('/')
 
-    await page.click('a.home-secondary-cta')
+    await page.getByRole('main').getByRole('link', {name: 'Conectar WhatsApp'}).click()
 
     await expect(page).toHaveURL('/whatsapp-setup')
     // The setup page must show the QR/status section
-    await expect(page.locator('text=Conectar WhatsApp')).toBeVisible({timeout: 5000})
+    await expect(page.getByRole('heading', {name: 'Conectar WhatsApp'})).toBeVisible()
   })
 })
 
