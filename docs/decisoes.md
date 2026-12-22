@@ -86,6 +86,16 @@ Registro curto do que foi decidido e por quê. Ordem cronológica. Não reescrev
 
 ---
 
+## ADR-010 — O safety gate de envio vem antes da configuração do canal
+
+**Decisão:** no `EvolutionDemoAdapter`, `DRY_RUN`, `BETA_REAL_SEND_ENABLED` e a allowlist são avaliados **antes** de checar se a Evolution API está configurada. Se o gate bloqueia, o alerta é simulado (`simulated=true`, sem retry), mesmo sem instância configurada.
+
+**Por quê:** na demo local (padrão: `DRY_RUN=true`, sem Evolution) o alerta ao contato de confiança saía como `failed` e `retryable`, e o caso aparecia como "contato não avisado". O fluxo principal parecia quebrado justamente na postura segura.
+
+**Consequência:** nenhum gate foi afrouxado — a rede continua só sendo tocada com gate aberto **e** Evolution configurada. Com gate aberto e sem configuração, o resultado continua `failed` (`evolution_demo_not_configured`).
+
+---
+
 ## Em aberto
 
 - Migrar de Evolution API (não oficial) para WhatsApp Cloud API (Meta).

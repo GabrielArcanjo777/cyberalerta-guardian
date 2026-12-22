@@ -34,13 +34,14 @@ A divisão real do trabalho, o que está verificado e o que não está: [`docs/c
 - Login local com Argon2id, MFA/TOTP e RBAC.
 - App Android (Kotlin/Compose) que recebe push pelo contato de confiança.
 - Casca Windows em Tauri reaproveitando o painel.
-- CI no GitHub Actions: `ruff` + `pytest` (359 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (25 testes) e testes unitários do Android.
+- CI no GitHub Actions: `ruff` + `pytest` (371 testes) no backend, `tsc` + `eslint` no frontend, e2e com Playwright (28 testes) e testes unitários do Android.
 
 ## O que não funciona
 
 - O pipeline com LLM existe e foi testado, mas **não decide nada**. Quem cria caso e notifica é o motor de regras.
 - WhatsApp via Evolution API é integração não oficial. Risco real de bloqueio do número.
 - Multi-tenant incompleto: `devices` e `notifications` isolam por organização; `Case`, `ProtectedPerson` e `Guardian` não.
+- `/intake`, `/integrations` e `/ml-lab` chamam endpoints que não existem mais no backend (`/intake/*`, `/connectors/*`, `/analisar*`) e mostram resultado demonstrativo fixo, marcado como "Modo demonstração".
 - Persistência só em SQLite.
 - Rate limit e idempotência ficam em memória — não sobrevivem a restart nem a múltiplos workers.
 - Android e Windows com build de debug, sem assinatura.
@@ -89,6 +90,13 @@ npm run dev
 
 - `http://localhost:3000/assisted-demo` — demo guiada, sem dados reais
 - `http://localhost:8000/docs` — Swagger
+
+Fluxo principal num comando, em memória e sem rede (mensagem → sinais → caso → alerta **simulado** ao contato de confiança):
+
+```bash
+cd backend
+python scripts/demo_fluxo.py
+```
 
 Setup completo em [`docs/LOCAL_SETUP.md`](docs/LOCAL_SETUP.md).
 
