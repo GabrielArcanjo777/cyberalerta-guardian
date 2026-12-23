@@ -28,10 +28,29 @@ function pintar(texto, trechos = []) {
   fundo.replaceChildren(...partes)
 }
 
+/** Conta de zero até os pontos, junto com a régua. */
+let contagem
+function contar(pontos) {
+  cancelAnimationFrame(contagem)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) {
+    $('pontos').textContent = pontos
+    return
+  }
+  let inicio
+  const quadro = (agora) => {
+    inicio ??= agora
+    const tempo = Math.min((agora - inicio) / 500, 1)
+    $('pontos').textContent = Math.round(pontos * (1 - (1 - tempo) ** 3))
+    if (tempo < 1) contagem = requestAnimationFrame(quadro)
+  }
+  quadro(performance.now())
+}
+
 function lista(elemento, itens) {
   elemento.replaceChildren(
-    ...itens.map((item) => {
+    ...itens.map((item, ordem) => {
       const li = document.createElement('li')
+      li.style.setProperty('--ordem', ordem)
       li.append(...[item].flat())
       return li
     }),
@@ -49,7 +68,7 @@ function mostrar(analise) {
   resultado.dataset.nivel = analise.nivel
   resultado.style.setProperty('--pontos', analise.pontos)
   $('veredito').textContent = VEREDITO[analise.nivel]
-  $('pontos').textContent = analise.pontos
+  contar(analise.pontos)
   $('sinais-bloco').hidden = analise.sinais.length === 0
   lista($('sinais'), analise.sinais.map(({ nome, peso }) => [negrito(`+${peso}`), nome]))
   lista($('passos'), analise.passos)
@@ -99,6 +118,14 @@ function iniciar(analisar) {
   botao.disabled = false
   rodar()
 }
+
+const grade = document.querySelector('.medida .grid')
+grade.classList.add('espera')
+new IntersectionObserver(([item], olho) => {
+  if (!item.isIntersecting) return
+  grade.classList.replace('espera', 'visto')
+  olho.disconnect()
+}, { threshold: 0.3 }).observe(grade.parentElement)
 
 pintar(campo.value)
 carregarRegras().then(iniciar, () => {
